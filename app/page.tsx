@@ -106,6 +106,30 @@ export default function WorldFour() {
     await copyReminder();
   };
 
+  const finalNoteText = "A different kind of strength.\\n\\nA little reminder for you: you can be strong on the days you feel confident, and you can be gentle with yourself on the days you don't. You deserve patience, care and understanding, too. Keep being yourself, Tejaswinni. That's more than enough.";
+
+  const copyFinalNote = async () => {
+    try {
+      await navigator.clipboard.writeText(finalNoteText);
+      setFinalNoteStatus("copied");
+    } catch {
+      setFinalNoteStatus("error");
+    }
+  };
+
+  const shareFinalNote = async () => {
+    if (typeof navigator !== "undefined" && navigator.share) {
+      try {
+        await navigator.share({ title: "A note for Tejaswinni", text: finalNoteText });
+        setFinalNoteStatus("shared");
+        return;
+      } catch (error) {
+        if (error instanceof DOMException && error.name === "AbortError") return;
+      }
+    }
+    await copyFinalNote();
+  };
+
   const activateShield = () => {
     setShieldAwake(true);
     setActivationCount(v => v + 1);
@@ -113,6 +137,7 @@ export default function WorldFour() {
   };
   const [activeFile, setActiveFile] = useState<number | null>(null);
   const [finalNote, setFinalNote] = useState(false);
+  const [finalNoteStatus, setFinalNoteStatus] = useState<"idle" | "copied" | "shared" | "error">("idle");
   const [menuOpen, setMenuOpen] = useState(false);
   const reduced = useReducedMotion();
   useEffect(() => {
@@ -253,8 +278,8 @@ export default function WorldFour() {
       </section>
 
       <section className="w4-finale">
-        <div className="w4-finale-mark">★</div><div className="w4-finale-orbit" aria-hidden="true"><i/><i/><i/></div><div className="w4-section-stamp"><span>05</span><i/> THE NEXT CHAPTER</div><p className="w4-redline">A NOTE, JUST FOR YOU</p><h2>Tejaswinni,<br/><em>don't forget your strength.</em></h2><p className="w4-finale-copy">There are things I genuinely admire about you, even if I don't always know how to put them into words. I think there's strength in your maturity, in the way you can be soft and supportive, and in the person you are becoming. I hope you give yourself credit for those parts of you. You don't need a superpower or a shield for them to matter.</p><p className="w4-finale-line">You don't have to be a superhero to be strong.<br/><em>Just don't overlook the strength that's already yours.</em></p><button type="button" className="w4-final-button" onClick={() => setFinalNote(true)} aria-haspopup="dialog"><Heart size={15}/> OPEN THE FINAL TRANSMISSION <ArrowRight size={15}/></button>
-        <AnimatePresence>{finalNote && <motion.div className="w4-file-modal" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setFinalNote(false)}><motion.article role="dialog" aria-modal="true" aria-labelledby="w4-final-dialog-title" aria-describedby="w4-final-dialog-description" className="w4-file-paper final-paper" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 10 }} onClick={e => e.stopPropagation()}><button type="button" className="w4-close" onClick={() => setFinalNote(false)} aria-label="Close note"><X/></button><small>FINAL TRANSMISSION · FOR TEJASWINNI</small><div className="w4-paper-star">★</div><h3 id="w4-final-dialog-title">A different kind of strength.</h3><p id="w4-final-dialog-description">A little reminder for you: you can be strong on the days you feel confident, and you can be gentle with yourself on the days you don't. You deserve patience, care and understanding, too. Keep being yourself, Tejaswinni. That's more than enough.</p><span>ALWAYS ROOTING FOR YOU · END OF TRANSMISSION</span></motion.article></motion.div>}</AnimatePresence>
+        <div className="w4-finale-mark">★</div><div className="w4-finale-orbit" aria-hidden="true"><i/><i/><i/></div><div className="w4-section-stamp"><span>05</span><i/> THE NEXT CHAPTER</div><p className="w4-redline">A NOTE, JUST FOR YOU</p><h2>Tejaswinni,<br/><em>don't forget your strength.</em></h2><p className="w4-finale-copy">There are things I genuinely admire about you, even if I don't always know how to put them into words. I think there's strength in your maturity, in the way you can be soft and supportive, and in the person you are becoming. I hope you give yourself credit for those parts of you. You don't need a superpower or a shield for them to matter.</p><p className="w4-finale-line">You don't have to be a superhero to be strong.<br/><em>Just don't overlook the strength that's already yours.</em></p><button type="button" className="w4-final-button" onClick={() => { setFinalNoteStatus("idle"); setFinalNote(true); }} aria-haspopup="dialog"><Heart size={15}/> OPEN THE FINAL TRANSMISSION <ArrowRight size={15}/></button>
+        <AnimatePresence>{finalNote && <motion.div className="w4-file-modal" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setFinalNote(false)}><motion.article role="dialog" aria-modal="true" aria-labelledby="w4-final-dialog-title" aria-describedby="w4-final-dialog-description" className="w4-file-paper final-paper" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 10 }} onClick={e => e.stopPropagation()}><button type="button" className="w4-close" onClick={() => setFinalNote(false)} aria-label="Close note"><X/></button><small>FINAL TRANSMISSION · FOR TEJASWINNI</small><div className="w4-paper-star">★</div><h3 id="w4-final-dialog-title">A different kind of strength.</h3><p id="w4-final-dialog-description">A little reminder for you: you can be strong on the days you feel confident, and you can be gentle with yourself on the days you don't. You deserve patience, care and understanding, too. Keep being yourself, Tejaswinni. That's more than enough.</p><div className="w4-final-actions"><button type="button" onClick={copyFinalNote} className="w4-copy-reminder" aria-live="polite" aria-atomic="true">{finalNoteStatus === "copied" || finalNoteStatus === "shared" ? <Check size={14}/> : <Copy size={14}/>} {finalNoteStatus === "copied" ? "COPIED" : finalNoteStatus === "shared" ? "SHARED" : finalNoteStatus === "error" ? "COPY UNAVAILABLE" : "COPY THIS NOTE"}</button><button type="button" onClick={shareFinalNote} className="w4-share-reminder"><Share2 size={14}/> SHARE NOTE</button></div><span>ALWAYS ROOTING FOR YOU · END OF TRANSMISSION</span></motion.article></motion.div>}</AnimatePresence>
       </section>
       <footer className="w4-footer"><a href="#top" className="w4-footer-brand">★ <span>WORLD 04<small>THE STRENGTH WITHIN</small></span></a><span>AN UNOFFICIAL FAN-MADE TRIBUTE · NOT AFFILIATED WITH MARVEL</span><a href="#top" className="w4-back">BACK TO TOP ↑</a></footer>
     </main>
