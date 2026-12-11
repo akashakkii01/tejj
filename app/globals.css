@@ -323,3 +323,12 @@
  .w4-guide-tabs button,.w4-guide-tabs button svg{transition:none}
  .w4-guide-tabs button:hover,.w4-guide-tabs button.active{transform:none}
 }
+
+
+/* Field Guide — keep a reminder close */
+.w4-guide-actions{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.w4-copy-reminder{display:inline-flex;align-items:center;gap:8px;padding:10px 13px;border:1px solid #9b303b66;background:#a92d360d;color:#7e2630;font:8px var(--mono);letter-spacing:.13em;cursor:pointer;transition:background .2s ease,border-color .2s ease,transform .2s ease}
+.w4-copy-reminder:hover{background:#a92d3617;border-color:#a92d36aa;transform:translateY(-2px)}
+.w4-copy-reminder:focus-visible{outline:2px solid #a92d36;outline-offset:4px}
+@media(max-width:700px){.w4-guide-actions{align-items:flex-start;flex-direction:column;gap:15px}.w4-copy-reminder{min-height:40px}}
+@media(prefers-reduced-motion:reduce){.w4-copy-reminder{transition:none}.w4-copy-reminder:hover{transform:none}}
