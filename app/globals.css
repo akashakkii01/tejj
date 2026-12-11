@@ -198,3 +198,64 @@
   .w4.shield-active .w4-mjolnir-atmosphere .bolt{animation:none;opacity:.9}
   .w4.shield-active .w4-hammer-head{filter:brightness(1.55) drop-shadow(0 0 28px #b8e1ff)}
 }
+
+
+/* WORLD 04 — full cinematic hammer / storm / shield sequence */
+.w4-storm-flare{
+  position:fixed;inset:-10%;pointer-events:none;opacity:0;
+  background:radial-gradient(ellipse at 78% 26%,#a9d9ff55 0%,#4779a333 18%,transparent 48%),
+             linear-gradient(180deg,#07182b66,transparent 48%,#07182b33);
+  mix-blend-mode:screen;
+}
+.w4.shield-active .w4-storm-flare{animation:stormSkyPulse 3.1s ease-out both}
+.w4.shield-active .w4-hammer-head{animation:hammerRise 3.1s cubic-bezier(.2,.8,.2,1) both}
+.w4.shield-active .w4-hammer-handle{animation:handleRise 3.1s cubic-bezier(.2,.8,.2,1) both}
+.w4.shield-active .w4-mjolnir-atmosphere .bolt{
+  animation:stormStrike 1.05s ease-in-out 3 both;
+}
+.w4.shield-active .w4-mjolnir-atmosphere .bolt-one{animation-delay:.12s}
+.w4.shield-active .w4-mjolnir-atmosphere .bolt-two{animation-delay:.42s}
+.w4.shield-active .w4-mjolnir-atmosphere .bolt-three{animation-delay:.72s}
+.w4.shield-active .w4-shield{animation:shieldCinematicThrow 2.8s cubic-bezier(.16,.82,.18,1) both,shieldBreath 6s ease-in-out 2.8s infinite;z-index:6}
+.w4.shield-active .w4-shield:after{animation:shieldShockwave 1.4s ease-out .08s both}
+.w4.shield-active .w4-shield-stage:after{
+  content:"";position:absolute;inset:-35%;border:2px solid #d9efff88;border-radius:50%;
+  opacity:0;pointer-events:none;animation:heroShockwave 1.6s ease-out .38s both;
+}
+@keyframes stormSkyPulse{
+  0%,100%{opacity:0}
+  12%,26%{opacity:.9}
+  40%{opacity:.18}
+  54%{opacity:.72}
+  72%{opacity:.08}
+}
+@keyframes hammerRise{
+  0%,100%{transform:translateY(0) rotate(-16deg)}
+  22%,55%{transform:translateY(-34px) rotate(-20deg)}
+  72%{transform:translateY(-12px) rotate(-17deg)}
+}
+@keyframes handleRise{
+  0%,100%{transform:rotate(-16deg) translateY(0)}
+  22%,55%{transform:rotate(-20deg) translateY(-34px)}
+  72%{transform:rotate(-17deg) translateY(-12px)}
+}
+@keyframes stormStrike{
+  0%,100%{opacity:0;transform:scaleY(.35)}
+  12%,29%{opacity:1;transform:scaleY(1.08)}
+  42%{opacity:.08;transform:scaleY(.7)}
+  56%,66%{opacity:.8;transform:scaleY(1)}
+}
+@keyframes heroShockwave{
+  0%{opacity:.9;transform:scale(.42)}
+  100%{opacity:0;transform:scale(1.7)}
+}
+@media(max-width:700px){
+ .w4.shield-active .w4-shield{animation:shieldCinematicThrowMobile 2.8s cubic-bezier(.16,.82,.18,1) both,shieldBreath 6s ease-in-out 2.8s infinite}
+ .w4-storm-flare{background:radial-gradient(ellipse at 82% 25%,#a9d9ff66,transparent 55%),linear-gradient(180deg,#07182b55,transparent)}
+}
+@media(prefers-reduced-motion:reduce){
+ .w4.shield-active .w4-storm-flare{opacity:.55;animation:none}
+ .w4.shield-active .w4-hammer-head,.w4.shield-active .w4-hammer-handle{animation:none;filter:brightness(1.7) drop-shadow(0 0 28px #b8e1ff)}
+ .w4.shield-active .w4-mjolnir-atmosphere .bolt{animation:none;opacity:.85}
+ .w4.shield-active .w4-shield{animation:none;filter:drop-shadow(0 0 38px #b8e1ff)}
+}
