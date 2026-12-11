@@ -2,17 +2,17 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "The Multiverse — A Dreamverse World",
-  description: "A cinematic journey through dimensions, heroes, cosmic relics, and little discoveries.",
-  applicationName: "Dreamverse: The Multiverse",
-  themeColor: "#090817",
+  title: "The Multiverse — A Little Dreamverse World",
+  description: "A beautiful, interactive world made with care.",
+  applicationName: "A Universe Called Tejaswinni · World 04",
+  themeColor: "#fff8f3",
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#090817",
+  themeColor: "#fff8f3",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
