@@ -61,21 +61,19 @@
 @media(prefers-reduced-motion:reduce){.w4-steve-image,.w4-steve-scan{animation:none!important}}
 
 
-/* World 04 — Captain America becomes the environment, not a card */
+/* World 04 — full-bleed Captain America environment */
 .w4{background:transparent}
-.w4-world-backdrop{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#061321}
-.w4-world-backdrop img{position:absolute;max-width:none;object-fit:cover;filter:saturate(.78) contrast(1.08)}
-.w4-bg-steve{top:0;right:0;width:100%;height:100%;object-position:70% 12%;opacity:.30}
-.w4-bg-mjolnir{top:34%;left:0;width:100%;height:54%;object-position:50% 35%;opacity:.14;mix-blend-mode:screen;filter:saturate(.7) contrast(1.12)}
-.w4-bg-vignette{position:absolute;inset:0;background:linear-gradient(90deg,#061321f2 0%,#071525d9 42%,#0715258c 100%),linear-gradient(180deg,#06132144 0%,#06132122 35%,#061321c9 100%);}
-/* Let the Captain's imagery breathe through every chapter while keeping reading contrast. */
-.w4-hero{background:linear-gradient(90deg,#061321e8 0%,#08182bd1 50%,#0a1b2c8c 100%)}
-.w4-values{background:linear-gradient(135deg,#071727e8,#0b1c2be8)}
-.w4-softness{background:linear-gradient(130deg,#081827d9,#102944d9)}
-.w4-manifesto,.w4-archive,.w4-finale{background:rgba(233,229,219,.94)}
-.w4-manifesto-art{box-shadow:0 18px 55px #06132144}
+.w4-world-backdrop{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#061321}
+.w4-bg-captain{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 24%;filter:saturate(.88) contrast(1.08);opacity:.72}
+.w4-bg-vignette{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,12,23,.92) 0%,rgba(4,12,23,.66) 42%,rgba(4,12,23,.18) 100%),linear-gradient(180deg,rgba(4,12,23,.28),rgba(4,12,23,.58) 55%,rgba(4,12,23,.9));}
+.w4-hero{background:linear-gradient(90deg,rgba(4,12,23,.62),rgba(4,12,23,.22))}
+.w4-values{background:linear-gradient(135deg,rgba(5,17,31,.78),rgba(8,25,43,.66))}
+.w4-softness{background:linear-gradient(130deg,rgba(5,17,31,.78),rgba(10,35,57,.7))}
+.w4-manifesto,.w4-archive,.w4-finale{background:rgba(233,229,219,.88);backdrop-filter:blur(3px)}
+.w4-manifesto-art{box-shadow:0 18px 55px #06132166}
 @media(max-width:700px){
- .w4-bg-steve{object-position:64% 10%;opacity:.24}
- .w4-bg-mjolnir{top:42%;height:42%;object-position:54% 30%;opacity:.10}
- .w4-bg-vignette{background:linear-gradient(90deg,#061321eb,#071525b8),linear-gradient(180deg,#06132133,#061321d9)}
+ .w4-bg-captain{object-position:62% 20%;opacity:.62}
+ .w4-bg-vignette{background:linear-gradient(90deg,rgba(4,12,23,.74),rgba(4,12,23,.34)),linear-gradient(180deg,rgba(4,12,23,.25),rgba(4,12,23,.75))}
+ .w4-hero{background:linear-gradient(90deg,rgba(4,12,23,.5),rgba(4,12,23,.18))}
+ .w4-manifesto,.w4-archive,.w4-finale{background:rgba(233,229,219,.9)}
 }
