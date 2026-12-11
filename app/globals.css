@@ -17,7 +17,7 @@
 
 /* World 04 cinematic motion layer */
 .w4-ambient{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1;opacity:.8}
-.w4-ambient span{position:absolute;left:calc((var(--i) * 47 + 3) % 100 * 1%);top:calc((var(--i) * 29 + 7) % 100 * 1%);width:2px;height:2px;border-radius:50%;background:#e5d3a8;box-shadow:0 0 9px 2px #d9c28a55;animation:particleDrift calc(8s + (var(--i) * .7s)) ease-in-out infinite;animation-delay:calc(var(--i) * -.55s)}
+.w4-ambient span{position:absolute;left:calc(var(--i) * 4.5%);top:calc(var(--i) * 3.9%);width:2px;height:2px;border-radius:50%;background:#e5d3a8;box-shadow:0 0 9px 2px #d9c28a55;animation:particleDrift calc(8s + (var(--i) * .7s)) ease-in-out infinite;animation-delay:calc(var(--i) * -.55s)}
 @keyframes particleDrift{0%,100%{transform:translate3d(0,15px,0) scale(.6);opacity:.12}50%{transform:translate3d(18px,-45px,0) scale(1.5);opacity:.85}}
 .w4-shield-stage{perspective:1000px}
 .w4-shield{transform-style:preserve-3d;will-change:transform;animation:shieldBreath 6s ease-in-out infinite}
