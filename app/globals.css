@@ -101,9 +101,9 @@
 .w4-shield:after{content:"";position:absolute;inset:-18%;border:2px solid #d8edff;border-radius:50%;opacity:0;transform:scale(.72);pointer-events:none}
 .w4-shield.awake{animation:shieldCinematicThrow 1.65s cubic-bezier(.2,.78,.18,1) both,shieldBreath 6s ease-in-out 1.65s infinite;z-index:5}
 .w4-shield.awake:after{animation:shieldShockwave 1.25s ease-out both}
-.w4-shield-stage:has(.w4-shield.awake) .w4-shield-aura{animation:shieldLaunchAura 1.65s ease-out both}
-.w4-shield-stage:has(.w4-shield.awake) .w4-shield-orbit{animation-duration:1.2s;filter:brightness(2.5);border-color:#d9efff99}
-.w4-shield-stage:has(.w4-shield.awake):before{content:"";position:absolute;inset:-20%;border-radius:50%;background:radial-gradient(circle,#d7efff55,transparent 58%);animation:shieldStageFlash 1.2s ease-out both;pointer-events:none}
+.w4.shield-active .w4-shield-stage .w4-shield-aura{animation:shieldLaunchAura 1.65s ease-out both}
+.w4.shield-active .w4-shield-stage .w4-shield-orbit{animation-duration:1.2s;filter:brightness(2.5);border-color:#d9efff99}
+.w4.shield-active .w4-shield-stage:before{content:"";position:absolute;inset:-20%;border-radius:50%;background:radial-gradient(circle,#d7efff55,transparent 58%);animation:shieldStageFlash 1.2s ease-out both;pointer-events:none}
 @keyframes shieldCinematicThrow{
   0%{transform:translate3d(0,0,0) rotate(0) scale(1);filter:drop-shadow(0 0 0 #9ed7ff)}
   18%{transform:translate3d(22px,-24px,0) rotate(110deg) scale(1.08);filter:drop-shadow(0 0 24px #a8ddff)}
@@ -127,27 +127,27 @@
 }
 @media(prefers-reduced-motion:reduce){
  .w4-shield.awake{animation:none!important;filter:drop-shadow(0 0 22px #a8ddff)}
- .w4-shield.awake:after,.w4-shield-stage:has(.w4-shield.awake):before{animation:none!important}
+ .w4-shield.awake:after,.w4.shield-active .w4-shield-stage:before{animation:none!important}
 }
 
 
 /* Shield activation awakens Mjolnir — linked storm response */
-.w4:has(.w4-shield.awake) .w4-mjolnir-atmosphere{opacity:.72;transition:opacity .25s ease}
-.w4:has(.w4-shield.awake) .w4-hammer-head{
+.w4.shield-active .w4-mjolnir-atmosphere{opacity:.72;transition:opacity .25s ease}
+.w4.shield-active .w4-hammer-head{
   animation:mjolnirAwaken 1.65s ease-out both;
 }
-.w4:has(.w4-shield.awake) .w4-hammer-handle{
+.w4.shield-active .w4-hammer-handle{
   animation:mjolnirHandlePulse 1.65s ease-out both;
 }
-.w4:has(.w4-shield.awake) .w4-mjolnir-atmosphere .bolt{
+.w4.shield-active .w4-mjolnir-atmosphere .bolt{
   animation-name:stormSurge;
   animation-duration:1.65s;
   animation-iteration-count:1;
   opacity:0;
 }
-.w4:has(.w4-shield.awake) .w4-mjolnir-atmosphere .bolt-one{animation-delay:.12s}
-.w4:has(.w4-shield.awake) .w4-mjolnir-atmosphere .bolt-two{animation-delay:.38s}
-.w4:has(.w4-shield.awake) .w4-mjolnir-atmosphere .bolt-three{animation-delay:.62s}
+.w4.shield-active .w4-mjolnir-atmosphere .bolt-one{animation-delay:.12s}
+.w4.shield-active .w4-mjolnir-atmosphere .bolt-two{animation-delay:.38s}
+.w4.shield-active .w4-mjolnir-atmosphere .bolt-three{animation-delay:.62s}
 @keyframes mjolnirAwaken{
   0%{filter:drop-shadow(0 12px 25px #0008);box-shadow:0 0 35px #9fcfff55,inset 0 0 18px #eaf5ff55}
   28%,58%{filter:drop-shadow(0 0 32px #b8e1ff);box-shadow:0 0 70px #9fcfffcc,inset 0 0 34px #fff}
@@ -163,8 +163,38 @@
   48%{opacity:.12;transform:scaleY(.8)}
 }
 @media(prefers-reduced-motion:reduce){
-  .w4:has(.w4-shield.awake) .w4-hammer-head,
-  .w4:has(.w4-shield.awake) .w4-hammer-handle,
-  .w4:has(.w4-shield.awake) .w4-mjolnir-atmosphere .bolt{animation:none!important}
-  .w4:has(.w4-shield.awake) .w4-mjolnir-atmosphere{opacity:.32}
+  .w4.shield-active .w4-hammer-head,
+  .w4.shield-active .w4-hammer-handle,
+  .w4.shield-active .w4-mjolnir-atmosphere .bolt{animation:none!important}
+  .w4.shield-active .w4-mjolnir-atmosphere{opacity:.32}
+}
+
+
+/* Reliable activation state: explicit React class, high-visibility feedback */
+.w4-mjolnir-atmosphere{opacity:.48;transition:opacity .35s ease}
+.w4-hammer-head,.w4-hammer-handle{transition:filter .35s ease,box-shadow .35s ease}
+.w4.shield-active .w4-mjolnir-atmosphere{opacity:.96}
+.w4.shield-active .w4-hammer-head{
+  filter:drop-shadow(0 0 28px #b8e1ff) brightness(1.55);
+  box-shadow:0 0 85px #9fcfffdd,inset 0 0 36px #fff;
+}
+.w4.shield-active .w4-hammer-handle{
+  filter:brightness(1.8) drop-shadow(0 0 24px #c9e8ff);
+}
+.w4.shield-active .w4-mjolnir-atmosphere .bolt{
+  opacity:.9;
+  animation:stormSurge 1.1s ease-in-out infinite;
+}
+.w4.shield-active .w4-mjolnir-atmosphere .bolt-two{animation-delay:.2s}
+.w4.shield-active .w4-mjolnir-atmosphere .bolt-three{animation-delay:.4s}
+.w4.shield-active .w4-shield{
+  filter:drop-shadow(0 0 42px #b8e1ff);
+}
+.w4.shield-active .w4-shield-stage .w4-shield-orbit{
+  filter:brightness(2.4);
+  border-color:#d9efffbb;
+}
+@media(prefers-reduced-motion:reduce){
+  .w4.shield-active .w4-mjolnir-atmosphere .bolt{animation:none;opacity:.9}
+  .w4.shield-active .w4-hammer-head{filter:brightness(1.55) drop-shadow(0 0 28px #b8e1ff)}
 }
