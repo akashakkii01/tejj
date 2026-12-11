@@ -2,10 +2,10 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "The Multiverse — A Little World for Tejaswinni",
-  description: "A little universe of stories, discoveries and thoughtful moments, made with care for Tejaswinni.",
-  applicationName: "A Universe Called Tejaswinni · World 04",
-  themeColor: "#fff8f3",
+  title: "Her Power, Her Universe — World 04",
+  description: "A Marvel-inspired tribute to Tejaswinni, celebrating her strength, grace, wisdom and the hero she admires.",
+  applicationName: "Tejaswinni · World 04",
+  themeColor: "#082526",
 };
 
 export const viewport: Viewport = {
