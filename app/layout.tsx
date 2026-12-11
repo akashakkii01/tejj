@@ -5,7 +5,6 @@ export const metadata: Metadata = {
   title: "The Strength Within — World 04",
   description: "A Marvel-inspired tribute to Tejaswinni, a cinematic Captain America-inspired tribute celebrating Tejaswinni’s courage, kindness, independence and inner strength.",
   applicationName: "Tejaswinni · World 04",
-  themeColor: "#071321",
 };
 
 export const viewport: Viewport = {
