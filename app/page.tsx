@@ -2,43 +2,101 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowDown, ArrowLeft, ArrowRight, Heart, Sparkles, X } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, ChevronDown, Compass, FileText, Heart, LockKeyhole, Shield, Sparkles, Star, X } from "lucide-react";
 
-const powers = [
-  {name:"Quiet Strength",mark:"✧",line:"A strength that doesn't need to be loud.",note:"There is a kind of strength that doesn't need an audience. It lives in the way someone keeps showing up, keeps learning, and keeps moving forward. I hope you recognise that strength in yourself, Tejaswinni."},
-  {name:"Grace",mark:"❋",line:"Softness is not the opposite of strength.",note:"You can be gentle and still have a strong spirit. You can care deeply and still have your own boundaries. Never let the world convince you that being soft makes you any less powerful."},
-  {name:"Wisdom",mark:"◇",line:"The power to understand beyond the obvious.",note:"Maturity isn't about having every answer. It's in the thought you give to things, the perspective you build, and the way you learn from life. That's a quality I genuinely admire in you."},
-  {name:"Compassion",mark:"♡",line:"A heart can be a force of its own.",note:"There is beauty in someone who makes room for understanding. Kindness doesn't have to be grand to matter. Sometimes its quietest forms leave the deepest impression."},
-  {name:"Becoming",mark:"✦",line:"Your story is still beautifully unfolding.",note:"You don't have to be the finished version of yourself. You are allowed to change your mind, take your time, rest, begin again and become whoever you want to be."}
+const values = [
+  { id: "courage", name: "Courage", code: "01", symbol: "✦", line: "Doing the right thing, even when it is difficult.", detail: "Courage isn't the absence of fear. It's the quiet decision to keep going, to speak honestly, and to stand by what matters. Steve Rogers showed that a person's size never defines the size of their heart." },
+  { id: "integrity", name: "Integrity", code: "02", symbol: "◇", line: "Staying true to yourself when nobody is watching.", detail: "The strongest compass is the one you carry within. Integrity is choosing what feels right over what simply feels easy, and letting your actions speak before your words do." },
+  { id: "kindness", name: "Kindness", code: "03", symbol: "♡", line: "Never mistaking gentleness for weakness.", detail: "A kind heart is not a fragile thing. It takes strength to stay thoughtful, to make room for another perspective, and to meet the world without losing your softness." },
+  { id: "resilience", name: "Resilience", code: "04", symbol: "✧", line: "Finding your feet and beginning again.", detail: "Even heroes have chapters they never planned. Resilience is giving yourself permission to pause, learn, change direction and begin again in your own time." },
+  { id: "hope", name: "Hope", code: "05", symbol: "★", line: "Believing tomorrow can still be better.", detail: "Hope is not pretending everything is perfect. It is keeping a little light for the road ahead, and remembering that your story is still unfolding." }
 ];
 
-export default function WorldFour(){
- const [active,setActive]=useState(0); const [shield,setShield]=useState(false); const [note,setNote]=useState(false); const reduced=useReducedMotion();
- return <main className="w4">
-  <div className="w4-noise"/>
-  <section className="w4-hero" id="top">
-   <div className="w4-stars">{Array.from({length:34},(_,i)=><i key={i} style={{left:`${(i*37.7)%100}%`,top:`${(i*61.3)%100}%`,animationDelay:`${i%8*.7}s`}}/>)}</div>
-   <motion.div className="w4-hero-copy" initial={reduced?false:{opacity:0,y:30}} animate={{opacity:1,y:0}} transition={{duration:1}}>
-    <span className="w4-kicker"><i/> WORLD 04 · A TRIBUTE TO TEJASWINNI <i/></span>
-    <p className="w4-overline">IN A MULTIVERSE OF EXTRAORDINARY HEROES</p>
-    <h1>HER POWER,<br/><em>HER UNIVERSE.</em></h1>
-    <p className="w4-lead">Every universe has its heroes. This one celebrates a strength that is beautifully, unmistakably her own.</p>
-    <a className="w4-cta" href="#powers">DISCOVER HER POWERS <span><ArrowDown size={16}/></span></a>
-   </motion.div>
-   <motion.div className="w4-emblem" initial={reduced?false:{opacity:0,scale:.7,rotate:-15}} animate={{opacity:1,scale:1,rotate:0}} transition={{duration:1.4,delay:.2}}><div className="w4-orbit one"/><div className="w4-orbit two"/><div className="w4-core"><b>✧</b><span>TW</span></div><small>ONE OF ONE · EARTH 616</small></motion.div>
-   <div className="w4-hero-foot"><span>MADE WITH CARE, FOR YOU</span><span>TEJASWINNI · 04</span></div>
-  </section>
-  <section className="w4-intro"><span className="w4-index">THE IDEA · 01</span><div><span className="w4-kicker dark">A DIFFERENT KIND OF HERO STORY</span><h2>Not every superpower<br/>needs to <em>look like one.</em></h2><p>Some powers live in a person's character — in her courage, her perspective, her softness and the way she keeps becoming herself. This world is a little reminder of those things.</p></div><span className="w4-flower">✳</span></section>
-  <section className="w4-powers" id="powers"><div className="w4-heading"><span className="w4-kicker"><i/> CHAPTER 01 · HER INNER UNIVERSE <i/></span><h2>Five powers.<br/><em>One extraordinary girl.</em></h2><p>Choose a constellation. Each one holds a little thought I wanted you to know.</p></div>
-   <div className="w4-power-layout"><div className="w4-power-list">{powers.map((p,i)=><motion.button key={p.name} className={active===i?"chosen":""} onClick={()=>setActive(i)} whileHover={{x:5}}><small>0{i+1}</small><span>{p.mark}</span><div><b>{p.name}</b><em>{p.line}</em></div><ArrowRight size={16}/></motion.button>)}</div>
-    <AnimatePresence mode="wait"><motion.article className="w4-reveal" key={active} initial={{opacity:0,y:15,filter:"blur(5px)"}} animate={{opacity:1,y:0,filter:"blur(0px)"}} exit={{opacity:0,y:-8}} transition={{duration:.35}}><small>A LITTLE THOUGHT FOR YOU · 0{active+1}</small><h3>{powers[active].name}</h3><p>{powers[active].note}</p><span>✧</span></motion.article></AnimatePresence>
-   </div>
-  </section>
-  <section className="w4-captain"><div className="w4-shield-scene"><div className="w4-shield-glow"/><button className={shield?"awake":""} onClick={()=>setShield(v=>!v)} aria-label="Reveal the shield's message"><i/><b>★</b></button><small>{shield?"A LEGACY OF COURAGE":"TOUCH THE SHIELD"}</small></div><div className="w4-captain-copy"><span className="w4-kicker dark">CHAPTER 02 · A HERO SHE LOVES</span><p className="w4-captain-label">THE FIRST AVENGER · STEVE ROGERS</p><h2>It's not the shield<br/>that makes a hero.</h2><p>Steve Rogers reminds us that heroism isn't measured only by strength. It's also about courage, integrity, standing by what matters and staying true to yourself.</p><blockquote>Sometimes the bravest thing is simply choosing to stay kind, even when life asks a lot of you.</blockquote><p className="personal">And Tejaswinni, that's the kind of strength this little universe wanted to celebrate in you.</p>{shield&&<motion.div className="w4-shield-note" initial={{opacity:0,y:8}} animate={{opacity:1,y:0}}>A shield can protect a hero. Character is what makes one. <Sparkles size={15}/></motion.div>}</div></section>
-  <section className="w4-soft"><span className="w4-kicker"><i/> CHAPTER 03 · A REMINDER <i/></span><h2>You can be strong<br/><em>and still be soft.</em></h2><p>You don't have to carry everything. You don't have to prove anything every day. You deserve the same gentleness, patience and understanding that you give to the world around you.</p><span className="soft-star">✧</span></section>
-  <section className="w4-ending"><span className="w4-kicker dark">A NOTE, JUST FOR YOU</span><b className="end-star">✧</b><h2>For Tejaswinni,</h2><p>In a universe full of heroes with extraordinary abilities, I hope you never overlook the beautiful strength you already carry. Your maturity, your gentle spirit and your own way of seeing the world are worth celebrating.</p><p className="end-emphasis">You don't need to be anyone else's version of a hero.<br/><em>Your story belongs to you.</em></p><button className="w4-note-btn" onClick={()=>setNote(true)}><Heart size={15}/> OPEN ONE LAST LITTLE NOTE <ArrowRight size={15}/></button>
-   <AnimatePresence>{note&&<motion.div className="w4-modal" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onClick={()=>setNote(false)}><motion.div className="w4-paper" initial={{opacity:0,y:20,scale:.96}} animate={{opacity:1,y:0,scale:1}} exit={{opacity:0,y:10}} onClick={e=>e.stopPropagation()}><button onClick={()=>setNote(false)} aria-label="Close"><X/></button><small>✧ A LITTLE NOTE FOR YOU ✧</small><h3>Keep being you.</h3><p>May you always have the courage to choose your own path, the space to rest when you need it, and a thousand reasons to smile along the way.</p><span>WITH WARMTH · ALWAYS ROOTING FOR YOU</span></motion.div></motion.div>}</AnimatePresence>
-  </section>
-  <footer className="w4-footer"><span>WORLD 04 · THE POWER WITHIN</span><span>CREATED FOR TEJASWINNI ♡</span><a href="#top"><ArrowLeft size={14}/> BACK TO THE BEGINNING</a></footer>
- </main>
+const files = [
+  { code: "A-01", title: "The First Avenger", type: "CHARACTER DOSSIER", copy: "Steve Rogers was never extraordinary because of the serum. His defining quality was the person he chose to be before anyone handed him a shield.", tag: "THE MAN BEHIND THE SHIELD" },
+  { code: "A-02", title: "The Vibranium Promise", type: "ARTIFACT RECORD", copy: "A shield is a symbol of protection, but its meaning comes from the person carrying it. The strongest symbol is only as good as the values behind it.", tag: "LEGACY / SYMBOLISM" },
+  { code: "A-03", title: "The Compass Within", type: "FIELD NOTE", copy: "The world may change its rules. Your values can still be your north. Keep the qualities that make you you.", tag: "PERSONAL REMINDER" }
+];
+
+export default function WorldFour() {
+  const [activeValue, setActiveValue] = useState(0);
+  const [shieldAwake, setShieldAwake] = useState(false);
+  const [activeFile, setActiveFile] = useState<number | null>(null);
+  const [finalNote, setFinalNote] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const reduced = useReducedMotion();
+
+  return (
+    <main className="w4" id="top">
+      <div className="w4-grain" aria-hidden="true" />
+      <div className="w4-progress"><motion.span initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: false }} /></div>
+      <header className="w4-nav">
+        <a className="w4-brand" href="#top" aria-label="World 04 home"><span className="w4-brand-star">★</span><span>WORLD <b>04</b><small>THE CAPTAIN'S LEGACY</small></span></a>
+        <nav className={menuOpen ? "w4-links open" : "w4-links"} aria-label="Main navigation">
+          <a href="#legacy" onClick={() => setMenuOpen(false)}>THE LEGACY</a>
+          <a href="#values" onClick={() => setMenuOpen(false)}>THE VALUES</a>
+          <a href="#archive" onClick={() => setMenuOpen(false)}>THE ARCHIVE</a>
+        </nav>
+        <button className="w4-menu" onClick={() => setMenuOpen(v => !v)} aria-label="Toggle navigation">{menuOpen ? <X size={18}/> : <Compass size={18}/>}</button>
+      </header>
+
+      <section className="w4-hero">
+        <div className="w4-hero-grid" aria-hidden="true" />
+        <div className="w4-hero-copy">
+          <motion.div className="w4-classified" initial={reduced ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .7 }}>
+            <span className="w4-live-dot" /> A SPECIAL TRANSMISSION <i /> EARTH-616
+          </motion.div>
+          <motion.p className="w4-eyebrow" initial={reduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .25 }}>SOME LEGACIES ARE BUILT ON CHARACTER</motion.p>
+          <motion.h1 initial={reduced ? false : { opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .9, delay: .2 }}>THE CAPTAIN'S<br/><em>LEGACY.</em></motion.h1>
+          <motion.p className="w4-hero-lead" initial={reduced ? false : { opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .5 }}>A universe inspired by the hero she admires — and a little tribute to the strength, kindness and courage that make Tejaswinni entirely herself.</motion.p>
+          <motion.a className="w4-primary" href="#legacy" initial={reduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .8 }}>ENTER THE UNIVERSE <span><ArrowDown size={16}/></span></motion.a>
+          <div className="w4-hero-meta"><span>FILE NO. 04-616-TW</span><span>CREATED ESPECIALLY FOR TEJASWINNI</span></div>
+        </div>
+        <motion.div className="w4-shield-stage" initial={reduced ? false : { opacity: 0, scale: .76, rotate: -18 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: 1.35, delay: .15, ease: [.16, 1, .3, 1] }}>
+          <div className="w4-shield-orbit orbit-a" /><div className="w4-shield-orbit orbit-b" />
+          <button className={shieldAwake ? "w4-shield awake" : "w4-shield"} onClick={() => setShieldAwake(v => !v)} aria-label="Activate Captain's shield">
+            <span className="w4-shield-ring ring-one"/><span className="w4-shield-ring ring-two"/><span className="w4-shield-ring ring-three"/><span className="w4-shield-star">★</span>
+          </button>
+          <div className="w4-shield-caption"><span>{shieldAwake ? "SIGNAL ACTIVATED" : "VIBRANIUM ARTIFACT"}</span><i /> <span>CLICK TO ACTIVATE</span></div>
+          <AnimatePresence>{shieldAwake && <motion.div className="w4-shield-signal" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 10 }}>THE SYMBOL IS ONLY AS STRONG AS THE HEART BEHIND IT.</motion.div>}</AnimatePresence>
+        </motion.div>
+        <div className="w4-side-index">MARVEL-INSPIRED TRIBUTE <b>✦</b> 2026</div>
+      </section>
+
+      <section className="w4-manifesto" id="legacy">
+        <div className="w4-section-stamp"><span>01</span><i/> THE LEGACY</div>
+        <div className="w4-manifesto-body">
+          <p className="w4-redline">STEVE ROGERS · THE FIRST AVENGER</p>
+          <h2>It was never<br/>just about <em>the shield.</em></h2>
+          <p className="w4-manifesto-copy">Before the stars, stripes and super-soldier serum, there was a person who believed in standing up for what was right. Steve Rogers reminds us that heroism begins with character — with courage, loyalty, compassion and the choice to keep your principles.</p>
+          <div className="w4-quote"><span>“</span><p>The measure of a hero isn't the power they hold. It's what they choose to do with it.</p><small>A THOUGHT INSPIRED BY THE CAPTAIN'S LEGACY</small></div>
+        </div>
+        <div className="w4-manifesto-art" aria-hidden="true"><div className="w4-starburst">★</div><span>NOT THE SERUM.</span><b>THE<br/>PERSON.</b><i>EST. 1941 · BROOKLYN, NY</i></div>
+      </section>
+
+      <section className="w4-values" id="values">
+        <div className="w4-section-head"><div className="w4-section-stamp"><span>02</span><i/> THE CODE</div><p className="w4-redline">FIVE VALUES. ONE UNMISTAKABLE SPIRIT.</p><h2>A hero's strength<br/>is measured <em>within.</em></h2><p>Explore five qualities that make the Captain's legacy timeless — and deserve to be celebrated in every person.</p></div>
+        <div className="w4-values-layout">
+          <div className="w4-value-tabs" role="tablist" aria-label="Captain's values">{values.map((v, i) => <button key={v.id} role="tab" aria-selected={activeValue === i} className={activeValue === i ? "selected" : ""} onClick={() => setActiveValue(i)}><small>{v.code}</small><span>{v.symbol}</span><b>{v.name}</b><ArrowRight size={15}/></button>)}</div>
+          <AnimatePresence mode="wait"><motion.article className="w4-value-detail" key={activeValue} role="tabpanel" initial={reduced ? false : { opacity: 0, y: 14, filter: "blur(5px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} exit={{ opacity: 0, y: -8 }} transition={{ duration: .35 }}><span className="w4-detail-number">0{activeValue + 1} / 05</span><div className="w4-detail-symbol">{values[activeValue].symbol}</div><p className="w4-redline">A VALUE WORTH KEEPING</p><h3>{values[activeValue].name}</h3><h4>{values[activeValue].line}</h4><p>{values[activeValue].detail}</p><div className="w4-detail-foot"><span>THE CAPTAIN'S CODE</span><span>✦ ✦ ✦</span></div></motion.article></AnimatePresence>
+        </div>
+      </section>
+
+      <section className="w4-archive" id="archive">
+        <div className="w4-archive-head"><div><div className="w4-section-stamp"><span>03</span><i/> CLASSIFIED ARCHIVE</div><h2>Some things<br/>are worth <em>remembering.</em></h2></div><p>Three files from the Captain's world. Open each one to uncover a thought behind the symbol.</p></div>
+        <div className="w4-file-grid">{files.map((file, i) => <button className="w4-file" key={file.code} onClick={() => setActiveFile(i)}><div className="w4-file-top"><span><FileText size={15}/> {file.code}</span><LockKeyhole size={15}/></div><div className="w4-file-emblem">{i === 0 ? "★" : i === 1 ? "◉" : "✦"}</div><small>{file.type}</small><b>{file.title}</b><span className="w4-file-open">OPEN FILE <ArrowUpRight size={14}/></span></button>)}</div>
+        <AnimatePresence>{activeFile !== null && <motion.div className="w4-file-modal" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setActiveFile(null)}><motion.article className="w4-file-paper" initial={{ opacity: 0, y: 20, scale: .97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 10 }} onClick={e => e.stopPropagation()}><button className="w4-close" onClick={() => setActiveFile(null)} aria-label="Close file"><X/></button><small>{files[activeFile].type} · {files[activeFile].code}</small><h3>{files[activeFile].title}</h3><p>{files[activeFile].copy}</p><span>{files[activeFile].tag}</span></motion.article></motion.div>}</AnimatePresence>
+      </section>
+
+      <section className="w4-softness">
+        <div className="w4-soft-emblem">✦</div><p className="w4-redline">A REMINDER FOR THE ROAD AHEAD</p><h2>You can be strong<br/>and still be <em>soft.</em></h2><p>You don't have to carry everything. You don't have to prove your strength every day. You deserve the same patience, understanding and kindness that you give to the world around you.</p><span className="w4-soft-rule"/> <small>STRENGTH AND SOFTNESS CAN EXIST IN THE SAME HEART.</small>
+      </section>
+
+      <section className="w4-finale">
+        <div className="w4-finale-mark">★</div><div className="w4-section-stamp"><span>04</span><i/> THE NEXT CHAPTER</div><p className="w4-redline">A NOTE, JUST FOR YOU</p><h2>Tejaswinni,<br/><em>your story is yours.</em></h2><p className="w4-finale-copy">In a universe full of extraordinary heroes, I hope you never overlook the strength you already carry. Your own perspective, your kindness and the person you are becoming deserve to be celebrated — without needing to be anyone else.</p><p className="w4-finale-line">No shield required. No role to play.<br/><em>Just keep being wonderfully yourself.</em></p><button className="w4-final-button" onClick={() => setFinalNote(true)}><Heart size={15}/> OPEN THE FINAL TRANSMISSION <ArrowRight size={15}/></button>
+        <AnimatePresence>{finalNote && <motion.div className="w4-file-modal" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setFinalNote(false)}><motion.article className="w4-file-paper final-paper" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 10 }} onClick={e => e.stopPropagation()}><button className="w4-close" onClick={() => setFinalNote(false)} aria-label="Close note"><X/></button><small>FINAL TRANSMISSION · FOR TEJASWINNI</small><div className="w4-paper-star">★</div><h3>Keep your compass.</h3><p>May you always have the courage to choose your own path, the space to rest when you need it, and a thousand reasons to smile along the way. The world is big. Your possibilities are bigger.</p><span>ALWAYS ROOTING FOR YOU · END OF TRANSMISSION</span></motion.article></motion.div>}</AnimatePresence>
+      </section>
+      <footer className="w4-footer"><a href="#top" className="w4-footer-brand">★ <span>WORLD 04<small>THE CAPTAIN'S LEGACY</small></span></a><span>AN UNOFFICIAL FAN-MADE TRIBUTE · NOT AFFILIATED WITH MARVEL</span><a href="#top" className="w4-back">BACK TO TOP ↑</a></footer>
+    </main>
+  );
 }
