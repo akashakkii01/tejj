@@ -61,19 +61,19 @@
 @media(prefers-reduced-motion:reduce){.w4-steve-image,.w4-steve-scan{animation:none!important}}
 
 
-/* World 04 — full-bleed Captain America environment */
+/* World 04 — visible full-bleed Captain America background */
 .w4{background:transparent}
 .w4-world-backdrop{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#061321}
-.w4-bg-captain{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 24%;filter:saturate(.88) contrast(1.08);opacity:.72}
-.w4-bg-vignette{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,12,23,.92) 0%,rgba(4,12,23,.66) 42%,rgba(4,12,23,.18) 100%),linear-gradient(180deg,rgba(4,12,23,.28),rgba(4,12,23,.58) 55%,rgba(4,12,23,.9));}
-.w4-hero{background:linear-gradient(90deg,rgba(4,12,23,.62),rgba(4,12,23,.22))}
-.w4-values{background:linear-gradient(135deg,rgba(5,17,31,.78),rgba(8,25,43,.66))}
-.w4-softness{background:linear-gradient(130deg,rgba(5,17,31,.78),rgba(10,35,57,.7))}
-.w4-manifesto,.w4-archive,.w4-finale{background:rgba(233,229,219,.88);backdrop-filter:blur(3px)}
+.w4-bg-captain{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;filter:saturate(1.02) contrast(1.06);opacity:.94}
+.w4-bg-vignette{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,12,23,.76) 0%,rgba(4,12,23,.46) 48%,rgba(4,12,23,.12) 100%),linear-gradient(180deg,rgba(4,12,23,.16),rgba(4,12,23,.36) 55%,rgba(4,12,23,.72));}
+.w4-hero{background:linear-gradient(90deg,rgba(4,12,23,.48),rgba(4,12,23,.12))}
+.w4-values{background:linear-gradient(135deg,rgba(5,17,31,.68),rgba(8,25,43,.52))}
+.w4-softness{background:linear-gradient(130deg,rgba(5,17,31,.68),rgba(10,35,57,.52))}
+.w4-manifesto,.w4-archive,.w4-finale{background:rgba(233,229,219,.86);backdrop-filter:blur(2px)}
 .w4-manifesto-art{box-shadow:0 18px 55px #06132166}
 @media(max-width:700px){
- .w4-bg-captain{object-position:62% 20%;opacity:.62}
- .w4-bg-vignette{background:linear-gradient(90deg,rgba(4,12,23,.74),rgba(4,12,23,.34)),linear-gradient(180deg,rgba(4,12,23,.25),rgba(4,12,23,.75))}
- .w4-hero{background:linear-gradient(90deg,rgba(4,12,23,.5),rgba(4,12,23,.18))}
+ .w4-bg-captain{object-position:55% 20%;opacity:.92}
+ .w4-bg-vignette{background:linear-gradient(90deg,rgba(4,12,23,.58),rgba(4,12,23,.22)),linear-gradient(180deg,rgba(4,12,23,.14),rgba(4,12,23,.58))}
+ .w4-hero{background:linear-gradient(90deg,rgba(4,12,23,.32),rgba(4,12,23,.08))}
  .w4-manifesto,.w4-archive,.w4-finale{background:rgba(233,229,219,.9)}
 }
