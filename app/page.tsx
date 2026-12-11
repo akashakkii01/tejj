@@ -101,7 +101,7 @@ export default function WorldFour() {
           <button key={activationCount} className={shieldAwake ? "w4-shield awake" : "w4-shield"} onClick={activateShield} aria-label="Activate Captain's shield">
             <span className="w4-shield-ring ring-one"/><span className="w4-shield-ring ring-two"/><span className="w4-shield-ring ring-three"/><span className="w4-shield-star">★</span>
           </button>
-          <div className="w4-shield-caption"><span>{shieldAwake ? `SIGNAL ACTIVATED · ${String(activationCount).padStart(2, "0")}` : "VIBRANIUM ARTIFACT"}</span><i /> <span>CLICK TO ACTIVATE</span></div>
+          <div className="w4-shield-caption"><span>{shieldAwake ? `SIGNAL ACTIVATED · ${String(activationCount).padStart(2, "0")}` : "VIBRANIUM ARTIFACT"}</span><i /> <span>{shieldAwake ? "TAP TO REPLAY SEQUENCE" : "CLICK TO ACTIVATE"}</span></div>
           <button className="w4-sound-toggle" type="button" onClick={() => setSoundEnabled(v => !v)} aria-label={soundEnabled ? "Mute activation sound" : "Enable activation sound"}>{soundEnabled ? <Volume2 size={13}/> : <VolumeX size={13}/>} <span>SOUND {soundEnabled ? "ON" : "OFF"}</span></button>
           <AnimatePresence>{shieldAwake && <motion.div className="w4-shield-signal" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 10 }}>THE SYMBOL IS ONLY AS STRONG AS THE HEART BEHIND IT.</motion.div>}</AnimatePresence>
         </motion.div>
