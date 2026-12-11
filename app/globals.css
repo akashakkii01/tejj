@@ -129,3 +129,42 @@
  .w4-shield.awake{animation:none!important;filter:drop-shadow(0 0 22px #a8ddff)}
  .w4-shield.awake:after,.w4-shield-stage:has(.w4-shield.awake):before{animation:none!important}
 }
+
+
+/* Shield activation awakens Mjolnir — linked storm response */
+.w4:has(.w4-shield.awake) .w4-mjolnir-atmosphere{opacity:.72;transition:opacity .25s ease}
+.w4:has(.w4-shield.awake) .w4-hammer-head{
+  animation:mjolnirAwaken 1.65s ease-out both;
+}
+.w4:has(.w4-shield.awake) .w4-hammer-handle{
+  animation:mjolnirHandlePulse 1.65s ease-out both;
+}
+.w4:has(.w4-shield.awake) .w4-mjolnir-atmosphere .bolt{
+  animation-name:stormSurge;
+  animation-duration:1.65s;
+  animation-iteration-count:1;
+  opacity:0;
+}
+.w4:has(.w4-shield.awake) .w4-mjolnir-atmosphere .bolt-one{animation-delay:.12s}
+.w4:has(.w4-shield.awake) .w4-mjolnir-atmosphere .bolt-two{animation-delay:.38s}
+.w4:has(.w4-shield.awake) .w4-mjolnir-atmosphere .bolt-three{animation-delay:.62s}
+@keyframes mjolnirAwaken{
+  0%{filter:drop-shadow(0 12px 25px #0008);box-shadow:0 0 35px #9fcfff55,inset 0 0 18px #eaf5ff55}
+  28%,58%{filter:drop-shadow(0 0 32px #b8e1ff);box-shadow:0 0 70px #9fcfffcc,inset 0 0 34px #fff}
+  100%{filter:drop-shadow(0 12px 25px #0008);box-shadow:0 0 42px #9fcfff77,inset 0 0 20px #eaf5ff66}
+}
+@keyframes mjolnirHandlePulse{
+  0%,100%{filter:brightness(1)}
+  35%,60%{filter:brightness(1.7) drop-shadow(0 0 18px #c9e8ff)}
+}
+@keyframes stormSurge{
+  0%,100%{opacity:0;transform:scaleY(.5)}
+  16%,34%{opacity:.95;transform:scaleY(1)}
+  48%{opacity:.12;transform:scaleY(.8)}
+}
+@media(prefers-reduced-motion:reduce){
+  .w4:has(.w4-shield.awake) .w4-hammer-head,
+  .w4:has(.w4-shield.awake) .w4-hammer-handle,
+  .w4:has(.w4-shield.awake) .w4-mjolnir-atmosphere .bolt{animation:none!important}
+  .w4:has(.w4-shield.awake) .w4-mjolnir-atmosphere{opacity:.32}
+}
