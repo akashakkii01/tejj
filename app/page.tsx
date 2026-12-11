@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Float, Sparkles, Stars, TorusKnot } from "@react-three/drei";
+import { Float, Sparkles, Stars } from "@react-three/drei";
 import * as THREE from "three";
 import {
   ArrowDown, ArrowLeft, ArrowRight, AudioLines, Atom, AudioWaveform, BadgeCheck,
@@ -30,14 +30,13 @@ const relics: Relic[] = [
 ];
 
 function OrbitalScene() {
-  const knot = useRef<THREE.Mesh>(null);
+  const planet = useRef<THREE.Mesh>(null);
+  const cloudShell = useRef<THREE.Mesh>(null);
   const ring = useRef<THREE.Mesh>(null);
   useFrame((state, delta) => {
-    if (knot.current) {
-      knot.current.rotation.x += delta * 0.13;
-      knot.current.rotation.y += delta * 0.2;
-    }
-    if (ring.current) ring.current.rotation.z -= delta * 0.08;
+    if (planet.current) planet.current.rotation.y += delta * 0.035;
+    if (cloudShell.current) cloudShell.current.rotation.y -= delta * 0.018;
+    if (ring.current) ring.current.rotation.z -= delta * 0.025;
     state.camera.position.x = THREE.MathUtils.damp(state.camera.position.x, state.pointer.x * 0.3, 2, delta);
     state.camera.position.y = THREE.MathUtils.damp(state.camera.position.y, state.pointer.y * 0.2, 2, delta);
     state.camera.lookAt(0, 0, 0);
@@ -47,14 +46,19 @@ function OrbitalScene() {
       <ambientLight intensity={0.65} />
       <pointLight position={[3, 3, 4]} intensity={22} color="#bca0ff" />
       <pointLight position={[-4, -2, -3]} intensity={12} color="#ff9acb" />
-      <Float speed={1.1} rotationIntensity={0.22} floatIntensity={0.35}>
-        <TorusKnot ref={knot} args={[1.18, 0.28, 180, 24, 2, 5]}>
-          <meshStandardMaterial color="#c9a9ff" metalness={0.86} roughness={0.19} emissive="#4b2d86" emissiveIntensity={0.7} />
-        </TorusKnot>
+      <Float speed={0.42} rotationIntensity={0.025} floatIntensity={0.08}>
+        <mesh ref={planet} position={[0, 0, 0]}>
+          <sphereGeometry args={[1.48, 96, 96]} />
+          <meshPhysicalMaterial color="#8c9bbd" metalness={0.08} roughness={0.88} clearcoat={0.08} />
+        </mesh>
+        <mesh ref={cloudShell} scale={1.012}>
+          <sphereGeometry args={[1.48, 96, 96]} />
+          <meshPhysicalMaterial color="#e6d9ed" transparent opacity={0.12} roughness={1} side={THREE.BackSide} />
+        </mesh>
       </Float>
-      <mesh ref={ring} rotation={[1.12, 0.32, 0]} scale={[2.05, 2.05, 0.16]}>
-        <torusGeometry args={[1, 0.012, 12, 180]} />
-        <meshBasicMaterial color="#f4c5e4" transparent opacity={0.7} />
+      <mesh ref={ring} rotation={[1.18, 0.28, -0.18]} scale={[2.22, 2.22, 0.12]}>
+        <torusGeometry args={[1, 0.018, 16, 220]} />
+        <meshPhysicalMaterial color="#d8bfdc" metalness={0.62} roughness={0.42} transparent opacity={0.72} />
       </mesh>
       <Stars radius={90} depth={48} count={1800} factor={3} saturation={0.35} fade speed={0.45} />
       <Sparkles count={100} scale={7} size={2.2} speed={0.28} color="#d8c4ff" />
@@ -176,7 +180,7 @@ export default function Home() {
         <SectionHeading eyebrow="CHAPTER 03 — HERO ARCHIVES" title="Legends leave a light." copy="Across timelines and galaxies, every hero carries a different kind of courage. Explore a few of the stories held in this archive." />
         <div className="archive-toolbar"><div className="archive-filters">{["All", "Avengers", "Mystic", "Cosmic", "Mutants", "Street-level"].map(f => <button key={f} className={archiveFilter === f ? "active" : ""} onClick={() => setArchiveFilter(f)}>{f}</button>)}</div><span>{filteredHeroes.length.toString().padStart(2, "0")} ENTRIES FOUND</span></div>
         <div className="hero-archive-grid">
-          {filteredHeroes.slice(0, showAllHeroes ? filteredHeroes.length : 8).map((hero, i) => <motion.button key={hero.name} className={`hero-entry ${hero.featured ? "featured" : ""}`} onClick={() => { setSelectedHeroName(hero.name); setHeroOpen(true); }} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.045 }}>
+          {filteredHeroes.slice(0, showAllHeroes ? filteredHeroes.length : 8).map((hero, i) => <motion.button key={hero.name} className={`hero-entry ${hero.featured ? "featured" : ""}`} data-character={hero.name.toLowerCase().replaceAll(" ", "-")} onClick={() => { setSelectedHeroName(hero.name); setHeroOpen(true); }} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.045 }}>
             <div className="entry-art" style={{ "--accent": hero.accent } as React.CSSProperties}>
               <div className="entry-aura" /><div className="entry-sigil">{hero.name === "Captain America" ? <Shield /> : hero.name === "Iron Man" ? <Zap /> : hero.name === "Doctor Strange" ? <Orbit /> : <SparkleIcon />}</div>
               {hero.featured && <span className="entry-featured">FEATURED ARCHIVE</span>}<span className="entry-scan">FILE / 0{i + 1}</span>
