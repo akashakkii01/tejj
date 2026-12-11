@@ -29,6 +29,7 @@ export default function WorldFour() {
 
   return (
     <main className="w4" id="top">
+      <div className="w4-world-backdrop" aria-hidden="true"><img className="w4-bg-steve" src="https://cdn.marvel.com/content/1x/003cap_ons_mas_mob_02.jpg" alt="" /><img className="w4-bg-mjolnir" src="https://img.youtube.com/vi/5v0ZA47ZL8Y/maxresdefault.jpg" alt="" /><div className="w4-bg-vignette" /></div>
       <div className="w4-grain" aria-hidden="true" />
       <div className="w4-ambient" aria-hidden="true">{Array.from({ length: 22 }, (_, i) => <span key={i} style={{ "--i": i } as React.CSSProperties} />)}</div>
       <div className="w4-progress"><motion.span initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: false }} /></div>
