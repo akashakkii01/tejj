@@ -95,6 +95,7 @@ function SectionHeading({ eyebrow, title, copy }: { eyebrow: string; title: stri
 
 export default function Home() {
   const [entered, setEntered] = useState(false);
+  const [introOpen, setIntroOpen] = useState(true);
   const [activeRealm, setActiveRealm] = useState<string | null>(null);
   const [activeRelic, setActiveRelic] = useState<number | null>(null);
   const [heroOpen, setHeroOpen] = useState(false);
@@ -142,6 +143,23 @@ export default function Home() {
     <main ref={contentRef}>
       <div className="scroll-progress" style={{ transform: `scaleX(${scrollProgress})` }} />
       <Dust />
+      <AnimatePresence>
+        {introOpen && <motion.div className="welcome-veil" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.8 }}>
+          <div className="welcome-grain" />
+          <motion.div className="welcome-orbit welcome-orbit-a" animate={{ rotate: 360 }} transition={{ duration: 90, repeat: Infinity, ease: "linear" }} />
+          <motion.div className="welcome-orbit welcome-orbit-b" animate={{ rotate: -360 }} transition={{ duration: 65, repeat: Infinity, ease: "linear" }} />
+          <motion.div className="welcome-star" animate={{ scale: [1, 1.12, 1], opacity: [0.72, 1, 0.72] }} transition={{ duration: 4, repeat: Infinity }}><span>✧</span></motion.div>
+          <motion.div className="welcome-copy" initial={{ y: 24, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.35, duration: 1 }}>
+            <span className="eyebrow">A NEW LITTLE CORNER OF THE DREAMVERSE</span>
+            <p className="welcome-for">For Tejaswinni,</p>
+            <h2>Not every universe<br />needs a <em>reason.</em></h2>
+            <p className="welcome-message">Some are made simply because the stories, little joys and things that make someone smile deserve a place of their own.</p>
+            <p className="welcome-promise">No rush. No expectations. Just a world to wander through, whenever you feel like it.</p>
+            <button className="welcome-enter" onClick={() => { setIntroOpen(false); setEntered(true); }}><span>STEP INSIDE</span><ArrowRight size={16} /></button>
+            <span className="welcome-foot">WORLD 04 <i /> THE MULTIVERSE</span>
+          </motion.div>
+        </motion.div>}
+      </AnimatePresence>
       <nav className="topbar">
         <a className="brand" href="#top" onClick={(e) => { e.preventDefault(); jump("top"); }}><span className="brand-mark">✧</span><span>DREAMVERSE <small>WORLD 04</small></span></a>
         <div className="nav-links"><button onClick={() => jump("nexus")}>Nexus</button><button onClick={() => jump("archives")}>Archives</button><button onClick={() => jump("vault")}>Cosmic Vault</button><button onClick={() => jump("little-things")}>Little Things</button></div>
@@ -247,7 +265,7 @@ export default function Home() {
 
       <AnimatePresence>
         {heroOpen && <motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setHeroOpen(false)}><motion.div className="hero-modal" initial={{ opacity: 0, y: 25, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 12 }} onClick={e => e.stopPropagation()}><button className="modal-close" onClick={() => setHeroOpen(false)} aria-label="Close"><X /></button><span className="eyebrow">CHARACTER FILE · {selectedHero.universe.toUpperCase()}</span><div className="modal-shield"><div>{selectedHero.name === "Captain America" ? "★" : "✦"}</div></div><h3>{selectedHero.name}</h3><span className="modal-subtitle">{selectedHero.alias.toUpperCase()}</span><p>{selectedHero.note}</p><div className="modal-quote">{selectedHero.name === "Captain America" ? "A symbol of courage, hope, and keeping your word." : "Every hero carries a story worth discovering."}</div><span className="modal-foot">ARCHIVE STATUS · OPEN</span></motion.div></motion.div>}
-        {messageOpen && <motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setMessageOpen(false)}><motion.div className="secret-modal" initial={{ opacity: 0, y: 25, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 12 }} onClick={e => e.stopPropagation()}><button className="modal-close" onClick={() => setMessageOpen(false)} aria-label="Close"><X /></button><span className="secret-star">✧</span><span className="eyebrow">A LITTLE NOTE FROM THIS UNIVERSE</span><h3>For the curious soul.</h3><p>This universe began with a simple thought: the things you enjoy deserve a little space of their own. The heroes, the stories, the colours, the tiny surprises — each detail was chosen with care, hoping it might make you smile. There is no task to finish here and nothing you need to say. Just explore at your own pace, and let this little world be yours for a while.</p><span className="secret-sign">A small corner of the Dreamverse ♡</span></motion.div></motion.div>}
+        {messageOpen && <motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setMessageOpen(false)}><motion.div className="secret-modal" initial={{ opacity: 0, y: 25, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 12 }} onClick={e => e.stopPropagation()}><button className="modal-close" onClick={() => setMessageOpen(false)} aria-label="Close"><X /></button><span className="secret-star">✧</span><span className="eyebrow">A LITTLE NOTE FROM THIS UNIVERSE</span><h3>For the curious soul.</h3><p>I didn’t want this to feel like just another website to scroll through. I wanted to make a little place you could wander around, discover things at your own pace, and maybe find a moment that makes you smile. Every detail is here because I wanted to make something thoughtful, not because I expect anything in return. You don’t have to finish anything, reply to anything, or feel a certain way. I’m just happy if this little universe gives you a few lovely moments.</p><span className="secret-sign">A small corner of the Dreamverse ♡</span></motion.div></motion.div>}
       </AnimatePresence>
     </main>
   );
