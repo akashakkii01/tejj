@@ -377,3 +377,12 @@
 .w4-skip-link:focus{transform:translateY(0);outline:3px solid #d7bd82;outline-offset:3px}
 #main-content:focus{outline:none}
 @media(prefers-reduced-motion:reduce){.w4-skip-link{transition:none}}
+
+
+/* Native share action for Field Guide notes */
+.w4-guide-buttons{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.w4-share-reminder{display:inline-flex;align-items:center;gap:8px;padding:10px 13px;border:1px solid #173d6455;background:#173d640d;color:#173d64;font:8px var(--mono);letter-spacing:.13em;cursor:pointer;transition:background .2s ease,border-color .2s ease,transform .2s ease}
+.w4-share-reminder:hover{background:#173d6417;border-color:#173d64aa;transform:translateY(-2px)}
+.w4-share-reminder:focus-visible{outline:2px solid #173d64;outline-offset:4px}
+@media(max-width:700px){.w4-guide-buttons{width:100%}.w4-share-reminder,.w4-copy-reminder{min-height:40px}}
+@media(prefers-reduced-motion:reduce){.w4-share-reminder{transition:none}.w4-share-reminder:hover{transform:none}}
