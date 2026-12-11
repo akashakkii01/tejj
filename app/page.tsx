@@ -46,11 +46,11 @@ export default function WorldFour() {
         <div className="w4-hero-grid" aria-hidden="true" />
         <div className="w4-hero-copy">
           <motion.div className="w4-classified" initial={reduced ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .7 }}>
-            <span className="w4-live-dot" /> A SPECIAL TRANSMISSION <i /> EARTH-616
+            <span className="w4-live-dot" /> A MESSAGE FOR TEJASWINNI <i /> EARTH-616
           </motion.div>
-          <motion.p className="w4-eyebrow" initial={reduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .25 }}>THE STRONGEST THINGS ARE NOT ALWAYS LOUD</motion.p>
-          <motion.h1 initial={reduced ? false : { opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .9, delay: .2 }}>THE CAPTAIN'S<br/><em>LEGACY.</em></motion.h1>
-          <motion.p className="w4-hero-lead" initial={reduced ? false : { opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .5 }}>Steve Rogers was admired for more than his strength. This world celebrates a different kind of strength — the kind that can be gentle, feminine, thoughtful and quietly resilient. A tribute to Tejaswinni.</motion.p>
+          <motion.p className="w4-eyebrow" initial={reduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .25 }}>A TRIBUTE TO THE STRENGTH SHE ALREADY HAS</motion.p>
+          <motion.h1 initial={reduced ? false : { opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .9, delay: .2 }}>HER OWN KIND<br/>OF <em>STRENGTH.</em></motion.h1>
+          <motion.p className="w4-hero-lead" initial={reduced ? false : { opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .5 }}>Steve Rogers had a shield. But his greatest strength was always the person behind it. Tejaswinni, this world is for the strength in you — your maturity, your gentle heart, your ability to support others, and the courage to remain soft without ever being weak.</motion.p>
           <motion.a className="w4-primary" href="#legacy" initial={reduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .8 }}>ENTER THE UNIVERSE <span><ArrowDown size={16}/></span></motion.a>
           <div className="w4-hero-meta"><span>FILE NO. 04-616-TW</span><span>CREATED ESPECIALLY FOR TEJASWINNI</span></div>
         </div>
