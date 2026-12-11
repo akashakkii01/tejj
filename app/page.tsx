@@ -222,7 +222,7 @@ export default function Home() {
       </section>
 
       <section className="finale-section">
-        <div className="finale-stars"><Stars radius={80} depth={30} count={500} factor={2} fade speed={0.3} /></div>
+        <div className="finale-stars" aria-hidden="true"><div className="finale-starfield" /></div>
         <span className="eyebrow">CHAPTER 06 — BEYOND THE LAST PORTAL</span>
         <div className="finale-emblem">✧</div>
         <h2>Some universes<br /><em>stay with us.</em></h2>
