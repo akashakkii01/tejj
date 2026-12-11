@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Float, Sparkles, Stars } from "@react-three/drei";
+import { Float, Sparkles, Stars, useTexture } from "@react-three/drei";
 import * as THREE from "three";
 import {
   ArrowDown, ArrowLeft, ArrowRight, AudioLines, Atom, AudioWaveform, BadgeCheck,
@@ -30,6 +30,11 @@ const relics: Relic[] = [
 ];
 
 function OrbitalScene() {
+  const [earthMap, earthNormal] = useTexture([
+    "https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg",
+    "https://threejs.org/examples/textures/planets/earth_normal_2048.jpg",
+  ]);
+  earthMap.colorSpace = THREE.SRGBColorSpace;
   const planet = useRef<THREE.Mesh>(null);
   const cloudShell = useRef<THREE.Mesh>(null);
   const ring = useRef<THREE.Mesh>(null);
@@ -49,7 +54,7 @@ function OrbitalScene() {
       <Float speed={0.42} rotationIntensity={0.025} floatIntensity={0.08}>
         <mesh ref={planet} position={[0, 0, 0]}>
           <sphereGeometry args={[1.48, 96, 96]} />
-          <meshPhysicalMaterial color="#8c9bbd" metalness={0.08} roughness={0.88} clearcoat={0.08} />
+          <meshPhysicalMaterial map={earthMap} normalMap={earthNormal} normalScale={new THREE.Vector2(0.55, 0.55)} metalness={0.02} roughness={0.94} clearcoat={0.04} />
         </mesh>
         <mesh ref={cloudShell} scale={1.012}>
           <sphereGeometry args={[1.48, 96, 96]} />
