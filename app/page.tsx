@@ -32,7 +32,7 @@ export default function WorldFour() {
   const [activationCount, setActivationCount] = useState(0);
   const [soundEnabled, setSoundEnabled] = useState(true);
   const [activeReminder, setActiveReminder] = useState(0);
-  const [reminderCopyStatus, setReminderCopyStatus] = useState<"idle" | "copied" | "error">("idle");
+  const [reminderCopyStatus, setReminderCopyStatus] = useState<"idle" | "copied" | "shared" | "error">("idle");
   const { scrollYProgress } = useScroll();
   const smoothProgress = useSpring(scrollYProgress, { stiffness: 110, damping: 28, restDelta: 0.001 });
 
@@ -93,11 +93,11 @@ export default function WorldFour() {
 
   const shareReminder = async () => {
     const reminder = reminders[activeReminder];
-    const shareText = `${reminder.title}\\n\\n${reminder.body}`;
+    const shareText = `${reminder.title}\n\n${reminder.body}`;
     if (typeof navigator !== "undefined" && navigator.share) {
       try {
         await navigator.share({ title: "A note from the Captain's Field Guide", text: shareText });
-        setReminderCopyStatus("copied");
+        setReminderCopyStatus("shared");
         return;
       } catch (error) {
         if (error instanceof DOMException && error.name === "AbortError") return;
@@ -243,7 +243,7 @@ export default function WorldFour() {
             {reminders.map((item, index) => <button key={item.id} id={`w4-reminder-tab-${item.id}`} role="tab" aria-controls="w4-reminder-panel" tabIndex={activeReminder === index ? 0 : -1} aria-selected={activeReminder === index} className={activeReminder === index ? "active" : ""} onKeyDown={event => handleTabKey(event, index, reminders.length, setActiveReminder)} onClick={() => { setActiveReminder(index); setReminderCopyStatus("idle"); }}><span>{item.mark}</span><b>{item.label}</b><ArrowRight size={16}/></button>)}
           </div>
           <AnimatePresence mode="wait"><motion.article id="w4-reminder-panel" aria-labelledby={`w4-reminder-tab-${reminders[activeReminder].id}`} tabIndex={0} className="w4-guide-note" key={activeReminder} role="tabpanel" initial={reduced ? false : { opacity: 0, x: 18 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -12 }} transition={{ duration: .3 }}>
-            <span className="w4-guide-kicker">FIELD NOTE · {reminders[activeReminder].mark}</span><div className="w4-guide-star">✦</div><h3>{reminders[activeReminder].title}</h3><p>{reminders[activeReminder].body}</p><div className="w4-guide-actions"><small>TAKE WHAT YOU NEED · LEAVE THE REST</small><div className="w4-guide-buttons"><button type="button" onClick={copyReminder} className="w4-copy-reminder" aria-live="polite" aria-atomic="true">{reminderCopyStatus === "copied" ? <Check size={14}/> : <Copy size={14}/>} {reminderCopyStatus === "copied" ? "COPIED" : reminderCopyStatus === "error" ? "COPY UNAVAILABLE" : "KEEP THIS NOTE"}</button><button type="button" onClick={shareReminder} className="w4-share-reminder"><Share2 size={14}/> SHARE NOTE</button></div></div>
+            <span className="w4-guide-kicker">FIELD NOTE · {reminders[activeReminder].mark}</span><div className="w4-guide-star">✦</div><h3>{reminders[activeReminder].title}</h3><p>{reminders[activeReminder].body}</p><div className="w4-guide-actions"><small>TAKE WHAT YOU NEED · LEAVE THE REST</small><div className="w4-guide-buttons"><button type="button" onClick={copyReminder} className="w4-copy-reminder" aria-live="polite" aria-atomic="true">{reminderCopyStatus === "copied" || reminderCopyStatus === "shared" ? <Check size={14}/> : <Copy size={14}/>} {reminderCopyStatus === "copied" ? "COPIED" : reminderCopyStatus === "shared" ? "SHARED" : reminderCopyStatus === "error" ? "COPY UNAVAILABLE" : "KEEP THIS NOTE"}</button><button type="button" onClick={shareReminder} className="w4-share-reminder"><Share2 size={14}/> SHARE NOTE</button></div></div>
           </motion.article></AnimatePresence>
         </div>
       </section>
