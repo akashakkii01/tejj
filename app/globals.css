@@ -292,3 +292,86 @@ main{background:radial-gradient(ellipse at 12% 8%,rgba(247,220,232,.7),transpare
 .companion-scene .moon-glow{background:#e8d9ff!important;filter:blur(75px)!important;opacity:.18!important}
 .companion-scene .mini-planet{opacity:.32!important;filter:blur(.4px)}
 @media(prefers-reduced-motion:reduce){.lumen-core,.lumen-wing,.lumen-trail{animation:none!important}}
+
+
+/* ART DIRECTION RESET — cinematic photography, natural materials, restrained motion. */
+:root{--bg:#100e19;--ink:#f4edf5;--muted:#c2b8c9;--line:rgba(240,225,245,.16)}
+html{background:#100e19;color-scheme:dark}
+body{background:#100e19;color:#f4edf5}
+main{background:#100e19!important;color:#f4edf5}
+.topbar{background:rgba(13,11,19,.78)!important;border-bottom:1px solid rgba(255,255,255,.1)!important;backdrop-filter:blur(18px)}
+.brand,.nav-links button,.sound-toggle{color:#eee5f1!important}
+.hero{background:#0c0b13!important;color:#f7f0f7}
+.hero:after{background:linear-gradient(90deg,rgba(10,9,16,.88),rgba(10,9,16,.58) 42%,rgba(10,9,16,.08) 78%),linear-gradient(0deg,#100e19,transparent 22%)!important}
+.hero:before{border-color:rgba(255,255,255,.1)!important;box-shadow:0 0 110px rgba(193,167,214,.08),inset 0 0 90px rgba(255,255,255,.025)!important}
+.hero h1{color:#fff!important;text-shadow:0 8px 35px rgba(0,0,0,.45)}
+.hero h1 em{color:#d9c2e5!important}
+.hero-copy>p,.hero-footnote,.hero-tag{color:#d0c5d5!important}
+.primary-cta{background:rgba(226,210,237,.12)!important;border:1px solid rgba(239,224,246,.42)!important;color:#fff!important;box-shadow:0 12px 34px rgba(0,0,0,.25)!important;backdrop-filter:blur(12px)}
+.primary-cta:hover{background:rgba(226,210,237,.2)!important}
+.section-pad{color:#f3edf5}
+.section-heading h2,.captain-copy h3,.relic-detail h3,.companion-note h3,.finale-section h2{color:#fff!important}
+.section-heading p,.captain-copy>p,.relic-detail>p,.companion-note>p,.finale-section>p{color:#c4bacb!important}
+.eyebrow,.section-heading>.eyebrow{color:#d8bfdc!important}
+.nexus-section,.archives-section,.vault-section,.little-section{background:#11101a!important}
+.nexus-section{background-image:linear-gradient(180deg,rgba(16,14,25,.9),rgba(16,14,25,.95)),url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=2000&q=90")!important;background-size:cover;background-position:center}
+.nexus-core{border:1px solid rgba(255,255,255,.18)!important;border-radius:2px!important;background-image:linear-gradient(180deg,rgba(8,8,15,.18),rgba(8,8,15,.52)),url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1500&q=90")!important;box-shadow:0 24px 65px rgba(0,0,0,.28)!important}
+.core-grid{opacity:.14}.core-ring{border-color:rgba(233,216,244,.22)!important;box-shadow:none!important}
+.core-orb{background:radial-gradient(circle at 32% 28%,#fff,#c5b6d0 32%,#64516e 68%,#292331)!important;box-shadow:0 8px 38px rgba(0,0,0,.6),0 0 35px rgba(212,185,230,.2)!important}
+.realm-row{border-bottom:1px solid rgba(255,255,255,.13)!important;color:#eee5f1!important;background:transparent!important}
+.realm-row:hover,.realm-row.selected{background:rgba(255,255,255,.055)!important}
+.realm-symbol{color:#d8c2df!important}
+.realm-text small,.nexus-readout small,.nexus-readout span,.coordinate{color:#a99eaf!important}
+.nexus-readout{border-color:rgba(255,255,255,.16)!important}
+.archives-section{background-image:linear-gradient(180deg,rgba(16,14,25,.94),rgba(16,14,25,.98)),url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2000&q=90")!important;background-size:cover;background-position:center}
+.archive-filters button{border:1px solid rgba(255,255,255,.16)!important;background:rgba(255,255,255,.035)!important;color:#bcb1c3!important;border-radius:2px!important}
+.archive-filters button.active{background:rgba(220,195,231,.16)!important;border-color:rgba(235,216,243,.48)!important;color:#fff!important}
+.archive-toolbar>span,.entry-meta,.entry-meta small,.entry-meta span{color:#bdb2c4!important}
+.hero-entry{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.entry-art{border:1px solid rgba(255,255,255,.2)!important;border-radius:2px!important;box-shadow:0 16px 42px rgba(0,0,0,.28)!important;background-size:cover!important;background-position:center!important;transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .7s!important;filter:saturate(.82)}
+.entry-art:after{border-radius:0!important;border:0!important;box-shadow:none!important}
+.entry-aura,.entry-sigil{display:none!important}
+.entry-art:before{background:linear-gradient(180deg,rgba(7,7,12,.02),rgba(7,7,12,.04) 42%,rgba(7,7,12,.68))!important}
+.hero-entry:hover .entry-art{transform:translateY(-5px)!important;filter:saturate(1.05) brightness(1.08)}
+.hero-entry h3{color:#f7f0f7!important;font-family:var(--serif)!important;font-weight:400!important}
+.hero-entry p{color:#b9adbf!important}
+.entry-featured,.entry-scan{color:#f4e9f5!important;text-shadow:0 2px 8px #000}
+.hero-entry[data-character="captain-america"] .entry-art{background-image:url("https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?auto=format&fit=crop&w=1000&q=88")!important}
+.hero-entry[data-character="iron-man"] .entry-art{background-image:url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1000&q=88")!important}
+.hero-entry[data-character="thor"] .entry-art{background-image:url("https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1000&q=88")!important}
+.hero-entry[data-character="black-panther"] .entry-art{background-image:url("https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1000&q=88")!important}
+.hero-entry[data-character="spider-man"] .entry-art{background-image:url("https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=1000&q=88")!important}
+.hero-entry[data-character="doctor-strange"] .entry-art{background-image:url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1000&q=88")!important}
+.hero-entry[data-character="captain-marvel"] .entry-art{background-image:url("https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1000&q=88")!important}
+.hero-entry[data-character="scarlet-witch"] .entry-art{background-image:url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=88")!important}
+.hero-entry[data-character="loki"] .entry-art{background-image:url("https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1000&q=88")!important}
+.hero-entry[data-character="black-widow"] .entry-art{background-image:url("https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1000&q=88")!important}
+.hero-entry[data-character="wolverine"] .entry-art{background-image:url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=88")!important}
+.hero-entry[data-character="deadpool"] .entry-art{background-image:url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1000&q=88")!important}
+.captain-feature{border:1px solid rgba(255,255,255,.14)!important;border-radius:2px!important;background:linear-gradient(110deg,rgba(21,18,30,.96),rgba(37,29,46,.9))!important;box-shadow:0 24px 70px rgba(0,0,0,.26)!important}
+.captain-graphic{background-image:linear-gradient(180deg,rgba(15,13,22,.1),rgba(15,13,22,.5)),url("https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1300&q=90")!important;background-size:cover!important;background-position:center!important}
+.captain-graphic:after{background:linear-gradient(180deg,rgba(10,9,16,.06),rgba(10,9,16,.58))!important}
+.shield-outer{box-shadow:0 25px 65px rgba(0,0,0,.55),inset 0 3px 9px rgba(255,255,255,.7),inset 0 -9px 16px rgba(15,22,45,.65)!important}
+.captain-copy{color:#eee5f1}.captain-copy .captain-alias,.captain-stats small{color:#b9a9c0!important}.captain-stats b{color:#fff!important}
+.outline-cta{border:1px solid rgba(255,255,255,.3)!important;border-radius:2px!important;background:rgba(255,255,255,.06)!important;color:#f6edf7!important}
+.vault-section{background-image:linear-gradient(180deg,rgba(14,12,21,.93),rgba(14,12,21,.97)),url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=2000&q=88")!important;background-size:cover;background-position:center}
+.wheel-orbit{border-color:rgba(231,215,240,.22)!important;box-shadow:none!important}
+.wheel-centre{background:radial-gradient(circle,#e8e0eb,#70627c 80%)!important;border-color:rgba(255,255,255,.35)!important;color:#fff!important;box-shadow:0 8px 32px rgba(0,0,0,.42)!important}
+.relic-node{border-radius:50%!important;background:radial-gradient(circle at 32% 28%,#6f627c,#292331 70%)!important;border:1px solid rgba(255,255,255,.32)!important;color:#f4eaf7!important;box-shadow:0 10px 32px rgba(0,0,0,.42)!important}
+.relic-node.chosen{box-shadow:0 0 30px color-mix(in srgb,var(--relic),transparent 60%)!important}
+.relic-detail{background:rgba(20,17,28,.72)!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:2px!important;color:#f6edf7!important;backdrop-filter:blur(14px)}
+.relic-detail p,.relic-domain,.mission b{color:#c9bdcf!important}
+.mission{background:rgba(255,255,255,.045)!important;border-left-color:#c7a7d6!important}
+.little-section{background-image:linear-gradient(180deg,rgba(13,12,20,.9),rgba(13,12,20,.95)),url("https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=2000&q=90")!important;background-size:cover;background-position:center}
+.companion-world{border:1px solid rgba(255,255,255,.18)!important;border-radius:2px!important;background:rgba(19,16,26,.82)!important;box-shadow:0 25px 70px rgba(0,0,0,.32)!important}
+.companion-scene{min-height:440px!important;background-image:linear-gradient(180deg,rgba(12,10,18,.08),rgba(12,10,18,.45)),url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=90")!important;background-size:cover!important;background-position:center 55%!important}
+.companion-note{color:#f5edf7!important}.companion-note>p{color:#c5b9cb!important}
+.hidden-discovery{border-color:rgba(255,255,255,.15)!important;color:#e4d2ed!important}.hidden-discovery small{color:#b7a9bd!important}
+.finale-section{background-image:linear-gradient(180deg,rgba(12,10,18,.72),rgba(12,10,18,.94)),url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=2000&q=90")!important;background-size:cover;background-position:center!important;color:#fff!important}
+.finale-section>p{color:#c7bbce!important}.finale-signature,.return-link{color:#b6a9bd!important}
+.hero-modal,.secret-modal{border:1px solid rgba(255,255,255,.2)!important;border-radius:3px!important;background:linear-gradient(145deg,#211a2b,#100e18)!important;color:#f6edf7!important}
+.hero-modal>p,.secret-modal>p{color:#c6b9ce!important}
+.whimsy-layer{opacity:.42!important}
+.heading-glint,.primary-cta:after,.hero-kicker span,.shield-outer:after,.relic-node,.finale-emblem,.secret-star{animation-duration:8s!important}
+@media(max-width:760px){.hero:after{background:linear-gradient(180deg,rgba(10,9,16,.24),rgba(10,9,16,.58) 48%,#100e19 98%)!important}.entry-art{height:205px!important}.captain-feature{border-radius:2px!important}.companion-scene{min-height:340px!important}}
+@media(prefers-reduced-motion:reduce){.hero-entry,.realm-row,.relic-node{transition:none!important}}
