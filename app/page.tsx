@@ -37,7 +37,8 @@ export default function WorldFour() {
   const { scrollYProgress } = useScroll();
   const smoothProgress = useSpring(scrollYProgress, { stiffness: 110, damping: 28, restDelta: 0.001 });
   useMotionValueEvent(scrollYProgress, "change", latest => {
-    setReadingProgress(Math.min(100, Math.max(0, Math.round(latest * 100))));
+    const nextProgress = Math.min(100, Math.max(0, Math.round(latest * 100)));
+    setReadingProgress(current => current === nextProgress ? current : nextProgress);
   });
 
   const handleTabKey = (event: ReactKeyboardEvent<HTMLButtonElement>, index: number, count: number, update: (next: number) => void) => {
@@ -57,7 +58,7 @@ export default function WorldFour() {
     const AudioContextClass = window.AudioContext || (window as typeof window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
     if (!AudioContextClass) return;
     const ctx = new AudioContextClass();
-    void ctx.resume();
+    void ctx.resume().catch(() => undefined);
     const now = ctx.currentTime;
     const master = ctx.createGain();
     master.gain.setValueAtTime(0.0001, now);
@@ -81,7 +82,7 @@ export default function WorldFour() {
     ringGain.gain.linearRampToValueAtTime(.22, now + .14);
     ringGain.gain.exponentialRampToValueAtTime(.001, now + 1.25);
     ring.connect(ringGain); ringGain.connect(master); ring.start(now); ring.stop(now + 1.3);
-    window.setTimeout(() => { void ctx.close(); }, 2400);
+    ring.onended = () => { void ctx.close().catch(() => undefined); };
   };
 
   const copyReminder = async () => {
