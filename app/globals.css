@@ -210,3 +210,59 @@ main{background:radial-gradient(ellipse at 12% 8%,rgba(247,220,232,.7),transpare
  .entry-art{height:220px}
  .nexus-core{height:330px}
 }
+
+
+/* Dreamlike motion pass: tiny living details throughout World 04. */
+.whimsy-layer{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden;isolation:isolate}
+.whimsy-mote{position:absolute;display:block;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#f3c9e4 52%,rgba(201,184,240,.2));box-shadow:0 0 12px 3px rgba(222,174,218,.32);will-change:transform,opacity}
+.whimsy-mote.petal{border-radius:90% 10% 90% 10%;background:linear-gradient(145deg,#fff4fb,#e8b9d8);box-shadow:0 0 12px rgba(221,171,211,.3)}
+.whimsy-butterfly{position:absolute;font-size:clamp(17px,2vw,27px);opacity:.55;filter:drop-shadow(0 4px 9px rgba(179,129,174,.25));will-change:transform}
+.butterfly-one{left:12%;top:35%}.butterfly-two{right:13%;top:68%;font-size:20px;opacity:.4}
+.heading-glint{display:block;width:42px;height:2px;margin-top:22px;border-radius:5px;background:linear-gradient(90deg,#d8a8c7,rgba(201,184,240,0));transform-origin:left;animation:glint-grow 2.8s ease-in-out infinite alternate}
+@keyframes glint-grow{to{width:86px;filter:drop-shadow(0 0 7px #dcb4d5)}}
+.hero-copy{animation:hero-arrive 1.2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes hero-arrive{from{opacity:0;transform:translateY(24px);filter:blur(8px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+.hero-kicker span{animation:kicker-pulse 2.4s ease-in-out infinite alternate}
+@keyframes kicker-pulse{to{width:42px;box-shadow:0 0 12px #e8b9d5}}
+.hero-orbit.orbit-one{animation:orbit-breathe 8s ease-in-out infinite alternate}
+@keyframes orbit-breathe{to{transform:scale(1.045);opacity:.55}}
+.primary-cta,.outline-cta,.realm-row,.relic-node,.hero-entry{will-change:transform}
+.primary-cta{position:relative;overflow:hidden}
+.primary-cta:after{content:"";position:absolute;top:-80%;left:-45%;width:28%;height:260%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.68),transparent);animation:button-sheen 6s ease-in-out infinite}
+@keyframes button-sheen{0%,65%{left:-45%}100%{left:140%}}
+.realm-row .realm-symbol{transition:transform .45s cubic-bezier(.2,.8,.2,1),filter .45s}
+.realm-row:hover .realm-symbol{transform:rotate(-14deg) scale(1.22);filter:drop-shadow(0 0 9px rgba(211,160,207,.65))}
+.core-orb{animation:orbfloat 5s ease-in-out infinite,core-glow 4s ease-in-out infinite alternate}
+@keyframes core-glow{to{box-shadow:0 0 75px rgba(185,140,250,.42),inset -15px -18px 35px #e5d8f0,0 0 130px rgba(187,145,255,.22)}}
+.hero-entry:hover .entry-art:before{animation:archive-pulse 1.8s ease-in-out infinite}
+.hero-entry:hover .entry-sigil{animation:sigil-float 1.8s ease-in-out infinite;box-shadow:0 0 35px color-mix(in srgb,var(--accent),transparent 58%)}
+@keyframes archive-pulse{50%{transform:scale(1.18);opacity:.55}}
+@keyframes sigil-float{50%{transform:translateY(-7px) rotate(5deg)}}
+.shield-outer{animation:shield-hover 6s ease-in-out infinite;transform-style:preserve-3d}
+@keyframes shield-hover{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+.shield-outer:after{content:"";position:absolute;inset:-12px;border:1px solid rgba(204,174,228,.42);border-radius:50%;animation:shield-ring 8s linear infinite}
+@keyframes shield-ring{to{transform:rotate(360deg) scale(1.1);opacity:.15}}
+.relic-node{animation:relic-idle 4s ease-in-out infinite}
+.relic-node:nth-of-type(2){animation-delay:.3s}.relic-node:nth-of-type(3){animation-delay:.7s}.relic-node:nth-of-type(4){animation-delay:1.1s}.relic-node:nth-of-type(5){animation-delay:1.5s}.relic-node:nth-of-type(6){animation-delay:1.9s}
+@keyframes relic-idle{0%,100%{translate:0 0}50%{translate:0 -5px}}
+.relic-node.chosen{animation:relic-chosen 1.3s ease-in-out infinite}
+@keyframes relic-chosen{50%{box-shadow:0 0 42px color-mix(in srgb,var(--relic),transparent 48%);filter:brightness(1.08)}}
+.companion{animation:companionfloat 3.8s ease-in-out infinite,companion-tilt 7s ease-in-out infinite}
+@keyframes companion-tilt{0%,100%{rotate:-2deg}50%{rotate:2deg}}
+.companion:after{content:"";position:absolute;inset:13px 7px 31px;border-radius:50%;border:1px solid rgba(255,255,255,.35);opacity:0;transform:scale(.9);transition:opacity .3s,transform .3s}
+.companion:hover:after{opacity:1;transform:scale(1.08)}
+.companion-antenna i{animation:antenna-twinkle 1.8s ease-in-out infinite alternate}
+@keyframes antenna-twinkle{to{transform:scale(1.65);box-shadow:0 0 22px 5px #eeb9ed}}
+.companion-heartburst{position:absolute;z-index:5;left:50%;top:48%;width:120px;height:90px;transform:translateX(-50%);color:#d58db7;text-shadow:0 0 15px rgba(232,174,214,.7);font-size:31px;pointer-events:none}
+.companion-heartburst span{position:absolute;left:48%;top:5px}.companion-heartburst i{position:absolute;left:12px;top:32px;font-style:normal;font-size:19px}.companion-heartburst b{position:absolute;right:10px;top:15px;font-size:16px}
+.moon-glow{animation:moon-breathe 7s ease-in-out infinite alternate}
+@keyframes moon-breathe{to{transform:scale(1.35);opacity:.88}}
+.mini-planet.planet-one{animation:planet-drift 12s ease-in-out infinite}
+.mini-planet.planet-two{animation:planet-drift 9s ease-in-out infinite reverse}
+@keyframes planet-drift{50%{transform:translate(12px,-15px)}}
+.finale-emblem{animation:finale-twinkle 3.6s ease-in-out infinite}
+@keyframes finale-twinkle{0%,100%{transform:rotate(0) scale(1);filter:drop-shadow(0 0 5px rgba(193,143,174,.25))}50%{transform:rotate(45deg) scale(1.16);filter:drop-shadow(0 0 18px rgba(193,143,174,.65))}}
+.secret-star{animation:secret-heartbeat 2.2s ease-in-out infinite}
+@keyframes secret-heartbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.16)}30%{transform:scale(1)}45%{transform:scale(1.09)}}
+@media(max-width:760px){.whimsy-butterfly{font-size:18px}.butterfly-one{left:5%;top:43%}.butterfly-two{right:5%;top:73%}.whimsy-mote{opacity:.6}.heading-glint{margin-top:16px}.companion-heartburst{top:43%}}
+@media(prefers-reduced-motion:reduce){.whimsy-layer,.heading-glint,.hero-copy,.hero-kicker span,.primary-cta:after,.shield-outer:after,.relic-node,.companion-heartburst{animation:none!important}.whimsy-butterfly{display:none}}
