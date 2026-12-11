@@ -77,3 +77,20 @@
  .w4-hero{background:linear-gradient(90deg,rgba(4,12,23,.32),rgba(4,12,23,.08))}
  .w4-manifesto,.w4-archive,.w4-finale{background:rgba(233,229,219,.9)}
 }
+
+/* Mjolnir + storm atmosphere — subtle environmental layer */
+.w4-mjolnir-atmosphere{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:.32}
+.w4-hammer-head{position:absolute;right:12%;top:16%;width:clamp(90px,13vw,190px);height:clamp(62px,8vw,112px);border:1px solid #d9e7f4a8;border-radius:12px 18px 18px 12px;background:linear-gradient(145deg,#e8edf2a8,#526d87aa 42%,#182e46d9 78%,#d7e1e9a0);box-shadow:0 0 35px #9fcfff55,inset 0 0 18px #eaf5ff55;transform:rotate(-16deg);filter:drop-shadow(0 12px 25px #0008)}
+.w4-hammer-head:before{content:"";position:absolute;left:-14%;top:13%;width:20%;height:74%;background:linear-gradient(90deg,#c5d2de,#435a70);clip-path:polygon(35% 0,100% 8%,100% 92%,35% 100%,0 50%)}
+.w4-hammer-handle{position:absolute;right:18.3%;top:23%;width:clamp(15px,2vw,25px);height:clamp(170px,23vw,300px);border-radius:8px;background:linear-gradient(90deg,#392b25,#a77b54 35%,#50392d 72%,#1e1a1a);box-shadow:0 0 22px #c5a16c44;transform:rotate(-16deg);transform-origin:top center}
+.w4-hammer-handle:after{content:"";position:absolute;bottom:-5px;left:-8px;width:calc(100% + 16px);height:20px;border-radius:50%;background:#37231e;border:1px solid #c8a66a66}
+.w4-mjolnir-atmosphere .bolt{position:absolute;width:3px;height:190px;background:linear-gradient(180deg,transparent,#d9efff,#fff,transparent);filter:drop-shadow(0 0 9px #83c8ff) drop-shadow(0 0 20px #5aaeff);opacity:0;clip-path:polygon(48% 0,100% 0,58% 38%,88% 38%,20% 100%,39% 53%,8% 53%);animation:stormFlash 5.8s infinite}
+.w4-mjolnir-atmosphere .bolt-one{right:29%;top:11%;height:250px;animation-delay:.3s}
+.w4-mjolnir-atmosphere .bolt-two{right:8%;top:28%;height:170px;animation-delay:2.7s}
+.w4-mjolnir-atmosphere .bolt-three{right:40%;top:48%;height:210px;animation-delay:4.1s}
+@keyframes stormFlash{0%,7%,100%{opacity:0}2%,4%{opacity:.8}5%{opacity:.18}}
+.w4-world-backdrop{z-index:-1}
+.w4-mjolnir-atmosphere{z-index:0}
+.w4-nav,.w4-hero,.w4-manifesto,.w4-values,.w4-archive,.w4-softness,.w4-finale,.w4-footer{position:relative;z-index:1}
+@media(max-width:700px){.w4-mjolnir-atmosphere{opacity:.2}.w4-hammer-head{right:4%;top:15%;width:92px;height:62px}.w4-hammer-handle{right:12%;top:22%;height:155px;width:14px}.w4-mjolnir-atmosphere .bolt{height:120px}}
+@media(prefers-reduced-motion:reduce){.w4-mjolnir-atmosphere .bolt{animation:none;opacity:.12}}
