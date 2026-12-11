@@ -71,9 +71,14 @@ export default function WorldFour() {
           <p className="w4-redline">STEVE ROGERS · THE FIRST AVENGER</p>
           <h2>It is about<br/>the person <em>behind it.</em></h2>
           <p className="w4-manifesto-copy">Before the serum, Steve Rogers was already someone worth believing in. His strength was in his character — in the way he stood by what mattered and never treated kindness as weakness. That's what makes him more than a superhero. And it's a reminder that strength can look different in every person.</p>
+          <div className="w4-steve-voice"><span>STEVE ROGERS · PERSONAL LOG</span><p>“The strength that matters most isn't always the kind people can see.”</p><small>A LINE WRITTEN FOR THIS WORLD · NOT A FILM QUOTE</small></div>
           <div className="w4-quote"><span>“</span><p>Strength isn't only what you can withstand. It's also the care, courage and character you choose to carry.</p><small>A THOUGHT INSPIRED BY THE STRENGTH WITHIN</small></div>
         </div>
-        <div className="w4-manifesto-art" aria-hidden="true"><div className="w4-starburst">★</div><span>NOT THE SERUM.</span><b>THE<br/>PERSON.</b><i>EST. 1941 · BROOKLYN, NY</i></div>
+        <div className="w4-manifesto-art w4-steve-art">
+          <img className="w4-steve-image" src="https://cdn.marvel.com/content/1x/003cap_ons_mas_mob_02.jpg" alt="Steve Rogers as Captain America in his blue suit" />
+          <div className="w4-steve-overlay"><span>AVENGER DOSSIER · 001</span><b>STEVE<br/>ROGERS.</b><i>THE FIRST AVENGER · EARTH-616</i></div>
+          <div className="w4-steve-scan" aria-hidden="true"/>
+        </div>
       </section>
 
       <section className="w4-values" id="values">
