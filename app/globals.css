@@ -272,3 +272,54 @@
 .w4-sound-toggle:hover{background:#b8dfff22;border-color:#b8dfffaa;color:#fff}
 .w4-sound-toggle svg{color:#b8dfff}
 @media(max-width:700px){.w4-sound-toggle{bottom:-12%;font-size:8px}}
+
+
+/* WORLD 04 — field guide, polished navigation and responsive finish */
+.w4-progress span{height:100%;background:linear-gradient(90deg,#a92d36 0%,#d7b879 48%,#dcecff 100%);box-shadow:0 0 12px #d8c28a88}
+.w4-field-guide{position:relative;z-index:1;padding:clamp(90px,10vw,150px) 9%;background:linear-gradient(135deg,#071727f2,#102d49ed 58%,#081a2bf2);color:var(--white);overflow:hidden}
+.w4-field-guide:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;background:radial-gradient(circle at 82% 22%,#7daedb55,transparent 28%),linear-gradient(115deg,transparent 48%,#ffffff08 49%,transparent 50%)}
+.w4-field-guide:after{content:"";position:absolute;right:-150px;bottom:-230px;width:520px;height:520px;border:1px solid #d9c28a22;border-radius:50%;box-shadow:0 0 0 28px #d9c28a08,0 0 0 58px #d9c28a06}
+.w4-field-guide>.w4-section-stamp,.w4-guide-heading,.w4-guide-layout{position:relative;z-index:2}
+.w4-field-guide .w4-section-stamp{color:#cbb98f}
+.w4-guide-heading{max-width:760px;margin:48px 0 55px}
+.w4-guide-heading h2{font:clamp(48px,7vw,88px)/.98 var(--display);letter-spacing:-.025em;margin:18px 0 20px}
+.w4-guide-heading h2 em{font-family:var(--serif);font-weight:500;color:#d7bd82}
+.w4-guide-heading>p:last-child{max-width:520px;color:#b8c6d3;font-size:14px;line-height:1.9}
+.w4-guide-layout{display:grid;grid-template-columns:minmax(220px,.75fr) minmax(0,1.25fr);gap:24px;max-width:1080px}
+.w4-guide-tabs{display:flex;flex-direction:column;gap:9px}
+.w4-guide-tabs button{display:grid;grid-template-columns:34px 1fr 18px;align-items:center;gap:12px;text-align:left;padding:19px 17px;border:1px solid #dce8f022;background:#ffffff08;color:#d2dce5;cursor:pointer;transition:all .25s ease}
+.w4-guide-tabs button>span{font:10px var(--mono);color:#cbb98f}
+.w4-guide-tabs button b{font:10px var(--mono);letter-spacing:.1em;line-height:1.6}
+.w4-guide-tabs button svg{opacity:.5;transition:transform .25s}
+.w4-guide-tabs button:hover,.w4-guide-tabs button.active{border-color:#d7bd8277;background:linear-gradient(100deg,#d7bd821b,#ffffff08);color:#fff;transform:translateX(4px)}
+.w4-guide-tabs button.active svg{opacity:1;transform:translateX(3px);color:#d7bd82}
+.w4-guide-note{position:relative;min-height:300px;padding:clamp(28px,5vw,58px);border:1px solid #d7bd8255;background:linear-gradient(135deg,#f1eee5 0%,#d9e0e5 100%);color:#12263a;box-shadow:0 24px 70px #0004;overflow:hidden}
+.w4-guide-note:after{content:"";position:absolute;right:-75px;bottom:-110px;width:280px;height:280px;border:1px solid #a92d3630;border-radius:50%;box-shadow:0 0 0 22px #a92d3608,0 0 0 48px #a92d3608}
+.w4-guide-kicker,.w4-guide-note small{font:8px var(--mono);letter-spacing:.16em;color:#806a43}
+.w4-guide-star{font-size:30px;color:#a92d36;margin:34px 0 15px;text-shadow:0 0 22px #a92d3644}
+.w4-guide-note h3{position:relative;z-index:1;max-width:560px;font:clamp(30px,4vw,48px)/1.05 var(--serif);font-weight:500;margin:0 0 18px}
+.w4-guide-note p{position:relative;z-index:1;max-width:580px;font-size:13px;line-height:1.95;color:#465563;margin:0 0 34px}
+.w4-guide-note small{position:relative;z-index:1}
+.w4-file-modal{overscroll-behavior:contain}
+.w4-close{z-index:3}
+.w4-menu{touch-action:manipulation}
+.w4-nav a,.w4-primary,.w4-final-button,.w4-file,.w4-value-tabs button,.w4-guide-tabs button{touch-action:manipulation}
+@media(max-width:700px){
+ .w4-field-guide{padding:82px 7%}
+ .w4-guide-heading{margin:35px 0}
+ .w4-guide-heading>p:last-child{font-size:12px}
+ .w4-guide-layout{grid-template-columns:1fr;gap:14px}
+ .w4-guide-tabs{gap:6px}
+ .w4-guide-tabs button{padding:14px 12px;grid-template-columns:28px 1fr 18px}
+ .w4-guide-tabs button b{font-size:9px}
+ .w4-guide-note{min-height:290px;padding:28px 23px}
+ .w4-guide-note h3{font-size:34px}
+ .w4-guide-note p{font-size:12px}
+ .w4-nav{padding-left:5%;padding-right:5%}
+ .w4-links.open{z-index:40}
+}
+@media(hover:none){.w4-guide-tabs button:hover,.w4-file:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){
+ .w4-guide-tabs button,.w4-guide-tabs button svg{transition:none}
+ .w4-guide-tabs button:hover,.w4-guide-tabs button.active{transform:none}
+}
