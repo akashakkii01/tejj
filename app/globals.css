@@ -375,3 +375,40 @@ main{background:#100e19!important;color:#f4edf5}
 .heading-glint,.primary-cta:after,.hero-kicker span,.shield-outer:after,.relic-node,.finale-emblem,.secret-star{animation-duration:8s!important}
 @media(max-width:760px){.hero:after{background:linear-gradient(180deg,rgba(10,9,16,.24),rgba(10,9,16,.58) 48%,#100e19 98%)!important}.entry-art{height:205px!important}.captain-feature{border-radius:2px!important}.companion-scene{min-height:340px!important}}
 @media(prefers-reduced-motion:reduce){.hero-entry,.realm-row,.relic-node{transition:none!important}}
+
+
+/* WORLD 04 — THE MULTIVERSE: deeper midnight palette, first visual pass. */
+:root{
+  --bg:#05040c;
+  --bg2:#090714;
+  --panel:#0d0a19;
+  --line:rgba(196,174,235,.13);
+  --muted:#aaa0bd;
+  --text:#f4efff;
+  --lav:#b99aff;
+  --pink:#d99acb;
+  color-scheme:dark;
+}
+html,body{background:#05040c!important;color:#f4efff!important}
+main{background:#05040c!important;color:#f4efff!important}
+.topbar{background:linear-gradient(180deg,rgba(5,4,12,.97),rgba(5,4,12,.72))!important;border-bottom-color:rgba(190,165,232,.12)!important}
+.hero{background:radial-gradient(ellipse at 76% 44%,rgba(67,39,112,.22),transparent 42%),linear-gradient(112deg,#05040c 0%,#080615 56%,#0b0718 100%)!important}
+.hero:after{background:linear-gradient(90deg,rgba(5,4,12,.96),rgba(5,4,12,.72) 44%,rgba(5,4,12,.16) 82%),linear-gradient(0deg,#05040c,transparent 24%)!important}
+.nexus-section,.archives-section,.vault-section,.little-section{background-color:#080612!important}
+.nexus-section{background-image:linear-gradient(180deg,rgba(5,4,12,.94),rgba(8,6,18,.96)),url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=2000&q=90")!important}
+.archives-section{background-image:linear-gradient(180deg,rgba(6,5,14,.96),rgba(8,6,17,.98)),url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2000&q=90")!important}
+.vault-section{background-image:linear-gradient(180deg,rgba(6,5,14,.96),rgba(8,6,18,.98)),url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=2000&q=88")!important}
+.little-section{background-image:linear-gradient(180deg,rgba(6,5,14,.94),rgba(8,6,17,.97)),url("https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=2000&q=90")!important}
+.section-heading h2,.captain-copy h3,.relic-detail h3,.companion-note h3,.finale-section h2,.hero h1{color:#fbf8ff!important}
+.section-heading p,.captain-copy>p,.relic-detail>p,.companion-note>p,.finale-section>p,.hero-copy>p{color:#c2b8d2!important}
+.eyebrow,.hero-kicker,.hero h1 em,.captain-alias{color:#c6a9f4!important}
+.nexus-core{background-color:#080612!important;border-color:rgba(193,166,239,.16)!important}
+.realm-row{border-bottom-color:rgba(193,166,239,.13)!important}
+.entry-art{background-color:#100b20!important;border-color:rgba(193,166,239,.17)!important}
+.captain-feature,.companion-world,.relic-detail{background-color:rgba(12,9,23,.88)!important;border-color:rgba(193,166,239,.15)!important}
+.primary-cta,.outline-cta{background:rgba(113,78,158,.13)!important;border-color:rgba(205,177,244,.42)!important}
+.hero-tag,.hero-footnote,.archive-toolbar>span{color:#9e93b5!important}
+::selection{background:#72529c;color:#fff}
+@media(max-width:760px){
+  .hero:after{background:linear-gradient(180deg,rgba(5,4,12,.35),rgba(5,4,12,.76) 52%,#05040c 98%)!important}
+}
