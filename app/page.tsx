@@ -167,16 +167,16 @@ export default function Home() {
 
       <section id="top" className="hero">
         <div className="hero-copy">
-          <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1 }} className="hero-kicker"><span /> A NEW DIMENSION AWAITS <span /></motion.div>
-          <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, delay: 0.15 }}>THE<br /><em>MULTIVERSE</em></motion.h1>
-          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.35 }}>A universe shaped around the stories you love.<br />A little place to explore, smile, and make your own.</motion.p>
-          <motion.button className="primary-cta" onClick={() => jump("nexus")} whileHover={{ scale: 1.035 }} whileTap={{ scale: 0.97 }}><span className="cta-icon"><Play size={14} fill="currentColor" /></span> ENTER THE MULTIVERSE <ArrowRight size={16} /></motion.button>
-          <div className="hero-footnote"><span>01 / 04</span><span>AN EXPERIENCE IN SIX CHAPTERS</span><span>SCROLL TO EXPLORE ↓</span></div>
+          <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1 }} className="hero-kicker"><span /> A UNIVERSE CREATED FOR TEJASWINNI <span /></motion.div>
+          <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, delay: 0.15 }}>TEJASWINNI<br /><em>THE POWER WITHIN</em></motion.h1>
+          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.35 }}>Every universe has a hero. This one has yours.<br />A little tribute to the strength, maturity and gentle courage I admire in you.</motion.p>
+          <motion.button className="primary-cta" onClick={() => jump("nexus")} whileHover={{ scale: 1.035 }} whileTap={{ scale: 0.97 }}><span className="cta-icon"><Play size={14} fill="currentColor" /></span> DISCOVER YOUR UNIVERSE <ArrowRight size={16} /></motion.button>
+          <div className="hero-footnote"><span>WORLD 04</span><span>ONE OF ONE · MADE WITH CARE</span><span>YOUR STORY STARTS HERE ↓</span></div>
         </div>
         <PortalCanvas />
         <div className="hero-orbit orbit-one" /><div className="hero-orbit orbit-two" />
-        <div className="hero-tag tag-left"><span>DIMENSIONAL SIGNATURE</span><b>TVA-04 / 616</b></div>
-        <div className="hero-tag tag-right"><span>REALITY STATUS</span><b><i /> STABLE</b></div>
+        <div className="hero-tag tag-left"><span>HEROINE SIGNATURE</span><b>TW-04 / 616</b></div>
+        <div className="hero-tag tag-right"><span>POWER SOURCE</span><b><i /> INNER LIGHT</b></div>
       </section>
 
       <section id="nexus" className="nexus-section section-pad">
