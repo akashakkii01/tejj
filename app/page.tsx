@@ -106,7 +106,7 @@ export default function WorldFour() {
     await copyReminder();
   };
 
-  const finalNoteText = "A different kind of strength.\\n\\nA little reminder for you: you can be strong on the days you feel confident, and you can be gentle with yourself on the days you don't. You deserve patience, care and understanding, too. Keep being yourself, Tejaswinni. That's more than enough.";
+  const finalNoteText = "A different kind of strength.\n\nA little reminder for you: you can be strong on the days you feel confident, and you can be gentle with yourself on the days you don't. You deserve patience, care and understanding, too. Keep being yourself, Tejaswinni. That's more than enough.";
 
   const copyFinalNote = async () => {
     try {
