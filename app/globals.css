@@ -1,5 +1,18 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
-
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Nunito+Sans:wght@400;500;600;700&display=swap');
+:root{
+ --bg:#fff8f3;--bg2:#f7effa;--panel:rgba(255,250,255,.72);--line:rgba(119,91,132,.16);
+ --muted:#8e8296;--text:#51445d;--lav:#c9b8f0;--pink:#e7b7ce;
+ --mono:'Nunito Sans',sans-serif;--sans:'Nunito Sans',sans-serif;--serif:'Nunito',sans-serif;
+ --uoc-blush:#f7dce8;--uoc-lavender:#ded5fb;--uoc-sky:#d8edfb;--uoc-mint:#dcefe2;--uoc-cream:#fff8ef;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:#fff8f3;color:var(--text);font-family:var(--sans);font-weight:500;-webkit-font-smoothing:antialiased}
+button,a{font:inherit}
+button{color:inherit}
+button:focus-visible,a:focus-visible,[role=button]:focus-visible{outline:2px solid #d6a9c7;outline-offset:5px}
+::selection{background:#e7c5dd;color:#51445d}
+main{overflow:hidden;position:relative;background:radial-gradient(ellipse at 12% 8%,rgba(247,220,232,.84),transparent 34%),radial-gradient(ellipse at 88% 15%,rgba(222,213,251,.7),transparent 34%),linear-gradient(145deg,#fff9f5,#fff6fb 52%,#f5f2ff)}
 :root{--bg:#090817;--bg2:#0e0c20;--panel:#131127;--line:rgba(215,198,255,.13);--muted:#aaa5c0;--text:#f4efff;--lav:#c6a7ff;--pink:#edb5d8;--mono:'DM Mono',monospace;--sans:'DM Sans',sans-serif;--serif:'Playfair Display',serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-weight:300}button,a{font:inherit}button{color:inherit}button:focus-visible,a:focus-visible,[role=button]:focus-visible{outline:2px solid #dcbcff;outline-offset:5px}::selection{background:#8666c0;color:white}main{overflow:hidden;position:relative;background:radial-gradient(ellipse at 75% 10%,rgba(99,67,155,.12),transparent 35%),radial-gradient(ellipse at 12% 55%,rgba(111,75,143,.08),transparent 35%),var(--bg)}.scroll-progress{position:fixed;z-index:50;top:0;left:0;height:2px;width:100%;transform-origin:left;background:linear-gradient(90deg,#e8b5de,#9b8cff,#75cce7)}
 .dust{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}.dust i{position:absolute;border-radius:50%;background:#e5d8ff;box-shadow:0 0 9px #ceb5ff;opacity:.35;animation:drift 11s ease-in-out infinite alternate}@keyframes drift{to{transform:translate3d(18px,-32px,0);opacity:.8}}
