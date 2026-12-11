@@ -1,8 +1,8 @@
 /* eslint-disable react/no-unescaped-entities */
 "use client";
 
-import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { ArrowDown, ArrowRight, ArrowUpRight, Compass, FileText, Heart, LockKeyhole, Volume2, VolumeX, X } from "lucide-react";
 
 const values = [
@@ -11,6 +11,12 @@ const values = [
   { id: "softness", name: "Softness", code: "03", symbol: "♡", line: "A gentle heart can still be powerful.", detail: "Kindness, warmth and a feminine spirit are not opposites of strength. You can be supportive and still have your own voice. You can be tender and still have boundaries. A soft heart is not a weak one." },
   { id: "resilience", name: "Resilience", code: "04", symbol: "✧", line: "Resting doesn't mean giving up.", detail: "Even the strongest people have moments when they need to slow down. Resilience is not pretending nothing affects you; it is giving yourself room to feel, recover, learn and continue when you are ready." },
   { id: "self-worth", name: "Self-Worth", code: "05", symbol: "★", line: "You never need to prove that you matter.", detail: "A hero's worth is not measured by how much they can carry for everyone else. You deserve respect, kindness and space to be yourself. Your value doesn't depend on being endlessly strong for other people." }
+];
+
+const reminders = [
+ { id: "doubt", label: "ON THE DAYS YOU DOUBT", title: "Remember what is already in you.", body: "You do not need to have everything figured out to be moving forward. Give yourself the same patience you would offer someone you care about. One uncertain day does not define your story.", mark: "01" },
+ { id: "rest", label: "ON THE DAYS YOU FEEL TIRED", title: "You are allowed to put the shield down.", body: "Being dependable does not mean carrying everything alone. Rest is not a failure of courage. You are allowed to pause, breathe, and return to the things that matter when you feel ready.", mark: "02" },
+ { id: "choice", label: "WHEN THE WORLD GETS LOUD", title: "Keep your own compass.", body: "Listen, learn, and stay open to the world — but do not lose your own voice in the process. Your opinions, boundaries, hopes and choices deserve room. Your life gets to sound like you.", mark: "03" }
 ];
 
 const files = [
@@ -24,6 +30,9 @@ export default function WorldFour() {
   const [shieldAwake, setShieldAwake] = useState(false);
   const [activationCount, setActivationCount] = useState(0);
   const [soundEnabled, setSoundEnabled] = useState(true);
+  const [activeReminder, setActiveReminder] = useState(0);
+  const { scrollYProgress } = useScroll();
+  const smoothProgress = useSpring(scrollYProgress, { stiffness: 110, damping: 28, restDelta: 0.001 });
 
   const playActivationSound = () => {
     if (!soundEnabled || typeof window === "undefined") return;
@@ -66,6 +75,13 @@ export default function WorldFour() {
   const [finalNote, setFinalNote] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const reduced = useReducedMotion();
+  useEffect(() => {
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") { setActiveFile(null); setFinalNote(false); setMenuOpen(false); }
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, []);
 
   return (
     <main className={shieldAwake ? "w4 shield-active" : "w4"} id="top">
@@ -73,13 +89,13 @@ export default function WorldFour() {
       <div className="w4-world-backdrop" aria-hidden="true"><img className="w4-bg-captain" src="https://townsquare.media/site/442/files/2020/07/Avengers-Endgame.jpg?format=natural&q=90&w=1800" alt="" /><div className="w4-bg-vignette" /></div>
       <div className="w4-grain" aria-hidden="true" />
       <div className="w4-ambient" aria-hidden="true">{Array.from({ length: 22 }, (_, i) => <span key={i} style={{ "--i": i } as React.CSSProperties} />)}</div>
-      <div className="w4-progress"><motion.span initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: false }} /></div>
+      <div className="w4-progress"><motion.span style={{ scaleX: smoothProgress }} /></div>
       <header className="w4-nav">
         <a className="w4-brand" href="#top" aria-label="World 04 home"><span className="w4-brand-star">★</span><span>WORLD <b>04</b><small>THE STRENGTH WITHIN</small></span></a>
         <nav className={menuOpen ? "w4-links open" : "w4-links"} aria-label="Main navigation">
           <a href="#legacy" onClick={() => setMenuOpen(false)}>STEVE'S INSPIRATION</a>
           <a href="#values" onClick={() => setMenuOpen(false)}>HER STRENGTH</a>
-          <a href="#archive" onClick={() => setMenuOpen(false)}>THE FIELD NOTES</a>
+          <a href="#archive" onClick={() => setMenuOpen(false)}>THE FIELD NOTES</a><a href="#field-guide" onClick={() => setMenuOpen(false)}>HER FIELD GUIDE</a>
         </nav>
         <button className="w4-menu" onClick={() => setMenuOpen(v => !v)} aria-label="Toggle navigation">{menuOpen ? <X size={18}/> : <Compass size={18}/>}</button>
       </header>
@@ -138,12 +154,25 @@ export default function WorldFour() {
         <AnimatePresence>{activeFile !== null && <motion.div className="w4-file-modal" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setActiveFile(null)}><motion.article className="w4-file-paper" initial={{ opacity: 0, y: 20, scale: .97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 10 }} onClick={e => e.stopPropagation()}><button className="w4-close" onClick={() => setActiveFile(null)} aria-label="Close file"><X/></button><small>{files[activeFile].type} · {files[activeFile].code}</small><h3>{files[activeFile].title}</h3><p>{files[activeFile].copy}</p><span>{files[activeFile].tag}</span></motion.article></motion.div>}</AnimatePresence>
       </section>
 
+      <section className="w4-field-guide" id="field-guide">
+        <div className="w4-section-stamp"><span>04</span><i/> THE CAPTAIN'S FIELD GUIDE</div>
+        <div className="w4-guide-heading"><p className="w4-redline">THREE NOTES FOR THE ROAD AHEAD</p><h2>Whatever the day brings,<br/><em>keep this close.</em></h2><p>Not instructions. Not expectations. Just a few reminders you can return to whenever you need them.</p></div>
+        <div className="w4-guide-layout">
+          <div className="w4-guide-tabs" role="tablist" aria-label="Personal reminders">
+            {reminders.map((item, index) => <button key={item.id} role="tab" aria-selected={activeReminder === index} className={activeReminder === index ? "active" : ""} onClick={() => setActiveReminder(index)}><span>{item.mark}</span><b>{item.label}</b><ArrowRight size={16}/></button>)}
+          </div>
+          <AnimatePresence mode="wait"><motion.article className="w4-guide-note" key={activeReminder} role="tabpanel" initial={reduced ? false : { opacity: 0, x: 18 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -12 }} transition={{ duration: .3 }}>
+            <span className="w4-guide-kicker">FIELD NOTE · {reminders[activeReminder].mark}</span><div className="w4-guide-star">✦</div><h3>{reminders[activeReminder].title}</h3><p>{reminders[activeReminder].body}</p><small>TAKE WHAT YOU NEED · LEAVE THE REST</small>
+          </motion.article></AnimatePresence>
+        </div>
+      </section>
+
       <section className="w4-softness">
         <div className="w4-soft-emblem">✦</div><p className="w4-redline">A REMINDER FOR THE ROAD AHEAD</p><h2>Your softness<br/>is not your <em>weakness.</em></h2><p>I hope you never feel that being gentle makes you any less strong. You can be caring, feminine and supportive, and still have courage, opinions and boundaries of your own. Those things can exist together. You don't have to become harder to be strong.</p><span className="w4-soft-rule"/> <small>STRENGTH AND SOFTNESS CAN EXIST IN THE SAME HEART.</small>
       </section>
 
       <section className="w4-finale">
-        <div className="w4-finale-mark">★</div><div className="w4-finale-orbit" aria-hidden="true"><i/><i/><i/></div><div className="w4-section-stamp"><span>04</span><i/> THE NEXT CHAPTER</div><p className="w4-redline">A NOTE, JUST FOR YOU</p><h2>Tejaswinni,<br/><em>don't forget your strength.</em></h2><p className="w4-finale-copy">There are things I genuinely admire about you, even if I don't always know how to put them into words. I think there's strength in your maturity, in the way you can be soft and supportive, and in the person you are becoming. I hope you give yourself credit for those parts of you. You don't need a superpower or a shield for them to matter.</p><p className="w4-finale-line">You don't have to be a superhero to be strong.<br/><em>Just don't overlook the strength that's already yours.</em></p><button className="w4-final-button" onClick={() => setFinalNote(true)}><Heart size={15}/> OPEN THE FINAL TRANSMISSION <ArrowRight size={15}/></button>
+        <div className="w4-finale-mark">★</div><div className="w4-finale-orbit" aria-hidden="true"><i/><i/><i/></div><div className="w4-section-stamp"><span>05</span><i/> THE NEXT CHAPTER</div><p className="w4-redline">A NOTE, JUST FOR YOU</p><h2>Tejaswinni,<br/><em>don't forget your strength.</em></h2><p className="w4-finale-copy">There are things I genuinely admire about you, even if I don't always know how to put them into words. I think there's strength in your maturity, in the way you can be soft and supportive, and in the person you are becoming. I hope you give yourself credit for those parts of you. You don't need a superpower or a shield for them to matter.</p><p className="w4-finale-line">You don't have to be a superhero to be strong.<br/><em>Just don't overlook the strength that's already yours.</em></p><button className="w4-final-button" onClick={() => setFinalNote(true)}><Heart size={15}/> OPEN THE FINAL TRANSMISSION <ArrowRight size={15}/></button>
         <AnimatePresence>{finalNote && <motion.div className="w4-file-modal" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setFinalNote(false)}><motion.article className="w4-file-paper final-paper" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 10 }} onClick={e => e.stopPropagation()}><button className="w4-close" onClick={() => setFinalNote(false)} aria-label="Close note"><X/></button><small>FINAL TRANSMISSION · FOR TEJASWINNI</small><div className="w4-paper-star">★</div><h3>A different kind of strength.</h3><p>A little reminder for you: you can be strong on the days you feel confident, and you can be gentle with yourself on the days you don't. You deserve patience, care and understanding, too. Keep being yourself, Tejaswinni. That's more than enough.</p><span>ALWAYS ROOTING FOR YOU · END OF TRANSMISSION</span></motion.article></motion.div>}</AnimatePresence>
       </section>
       <footer className="w4-footer"><a href="#top" className="w4-footer-brand">★ <span>WORLD 04<small>THE STRENGTH WITHIN</small></span></a><span>AN UNOFFICIAL FAN-MADE TRIBUTE · NOT AFFILIATED WITH MARVEL</span><a href="#top" className="w4-back">BACK TO TOP ↑</a></footer>
