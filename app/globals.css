@@ -418,3 +418,28 @@
 /* Final transmission — copy or share the personal note */
 .w4-final-actions{position:relative;z-index:2;display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:24px 0 18px}
 @media(max-width:700px){.w4-final-actions{gap:8px}.w4-final-actions button{min-height:42px}}
+
+
+/* Final responsive and interaction quality pass */
+.w4-progress{pointer-events:none}
+.w4-progress span{will-change:transform}
+.w4-close:focus-visible{outline:2px solid #a92d36;outline-offset:4px}
+.w4-sound-toggle:focus-visible,.w4-print-reminder:focus-visible,.w4-share-reminder:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.w4-file-modal{min-width:0}
+.w4-guide-note,.w4-file-paper{overflow-wrap:anywhere}
+@media(max-width:380px){
+  .w4-hero{min-height:880px}
+  .w4-classified{font-size:7px;letter-spacing:.11em;gap:7px}
+  .w4-hero h1{font-size:clamp(58px,15.5vw,72px)}
+  .w4-hero-meta{gap:9px}
+  .w4-value-tabs button b{font-size:15px}
+  .w4-guide-buttons{display:grid;grid-template-columns:1fr;width:100%}
+  .w4-guide-buttons button{justify-content:center;width:100%;min-height:44px}
+  .w4-final-actions{display:grid;grid-template-columns:1fr}
+  .w4-final-actions button{justify-content:center;width:100%;min-height:44px}
+  .w4-file-modal{padding:10px}
+  .w4-file-paper{padding-left:20px;padding-right:20px}
+}
+@media(hover:none){
+  .w4-primary:hover,.w4-final-button:hover,.w4-copy-reminder:hover,.w4-share-reminder:hover,.w4-print-reminder:hover{transform:none}
+}
