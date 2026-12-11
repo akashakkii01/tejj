@@ -412,3 +412,41 @@ main{background:#05040c!important;color:#f4efff!important}
 @media(max-width:760px){
   .hero:after{background:linear-gradient(180deg,rgba(5,4,12,.35),rgba(5,4,12,.76) 52%,#05040c 98%)!important}
 }
+
+
+/* WORLD 04 OPENING — Midnight Teal / Champagne / Pearl / Muted Coral */
+.hero{
+  background-image:
+    radial-gradient(ellipse at 76% 48%,rgba(62,178,169,.22),transparent 43%),
+    linear-gradient(90deg,rgba(3,24,27,.97) 0%,rgba(4,35,38,.86) 38%,rgba(4,35,38,.34) 72%,rgba(4,35,38,.18) 100%),
+    url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=2200&q=88")!important;
+  background-size:cover!important;background-position:center 48%!important;
+}
+.hero:after{
+  background:linear-gradient(90deg,rgba(3,23,26,.52),rgba(3,23,26,.12) 55%,transparent 82%),linear-gradient(0deg,#041719,transparent 22%)!important;
+}
+.topbar{background:linear-gradient(180deg,rgba(3,24,27,.96),rgba(3,24,27,.68))!important;border-bottom-color:rgba(225,196,143,.2)!important}
+.brand,.nav-links button,.sound-toggle{color:#f4eee2!important}
+.brand-mark,.sound-toggle svg{color:#e4c58e!important}
+.brand small{color:#a8c5bd!important}
+.nav-links button:hover,.sound-toggle:hover{color:#e8c994!important}
+.hero-kicker,.hero-tag b{color:#e8c994!important}
+.hero-kicker span{background:#d9b878!important}
+.hero h1{color:#f6f0e5!important;text-shadow:0 3px 28px rgba(0,0,0,.28)!important}
+.hero h1 em{color:#df9b86!important}
+.hero-copy>p{color:#d1e0d9!important}
+.primary-cta{border-color:rgba(225,196,143,.72)!important;background:linear-gradient(110deg,rgba(207,171,105,.22),rgba(201,119,103,.14))!important;color:#fff5e7!important}
+.primary-cta:hover{background:linear-gradient(110deg,rgba(207,171,105,.34),rgba(201,119,103,.24))!important;border-color:#f0d7a6!important}
+.cta-icon{border-color:#e4c58e!important;color:#f2d9a6!important}
+.hero-footnote{color:#a9c4bd!important}
+.hero-footnote span:first-child{color:#e4c58e!important}
+.hero-tag{color:#c3d8d1!important;text-shadow:0 2px 12px rgba(0,0,0,.65)!important}
+.hero-tag i{background:#8ed8bd!important;box-shadow:0 0 10px #8ed8bd!important}
+.hero-orbit{border-color:rgba(221,198,151,.19)!important}
+.orbit-two{border-color:rgba(143,202,189,.2)!important}
+.portal-canvas{filter:hue-rotate(72deg) saturate(.78) brightness(.94)!important;mix-blend-mode:screen!important;opacity:.92!important}
+@media(max-width:760px){
+ .topbar{background:rgba(3,24,27,.9)!important}
+ .hero{background-image:linear-gradient(145deg,rgba(3,24,27,.82),rgba(4,39,41,.5)),url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1400&q=88")!important}
+ .hero:after{background:linear-gradient(180deg,rgba(3,24,27,.16),rgba(3,24,27,.6) 52%,#041719 98%)!important}
+}
