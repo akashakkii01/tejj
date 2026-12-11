@@ -4,7 +4,7 @@
 import { useEffect, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
-import { ArrowDown, ArrowRight, ArrowUpRight, Check, Compass, Copy, FileText, Heart, LockKeyhole, Volume2, VolumeX, X } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Check, Compass, Copy, FileText, Heart, LockKeyhole, Share2, Volume2, VolumeX, X } from "lucide-react";
 
 const values = [
   { id: "quiet-courage", name: "Quiet Courage", code: "01", symbol: "✦", line: "You don't have to be loud to be brave.", detail: "Steve Rogers never needed to be the loudest person in the room to stand for what mattered. There is a quieter courage in showing up, facing difficult days, and continuing in your own way. It deserves to be recognised too." },
@@ -91,6 +91,21 @@ export default function WorldFour() {
     }
   };
 
+  const shareReminder = async () => {
+    const reminder = reminders[activeReminder];
+    const shareText = `${reminder.title}\\n\\n${reminder.body}`;
+    if (typeof navigator !== "undefined" && navigator.share) {
+      try {
+        await navigator.share({ title: "A note from the Captain's Field Guide", text: shareText });
+        setReminderCopyStatus("copied");
+        return;
+      } catch (error) {
+        if (error instanceof DOMException && error.name === "AbortError") return;
+      }
+    }
+    await copyReminder();
+  };
+
   const activateShield = () => {
     setShieldAwake(true);
     setActivationCount(v => v + 1);
@@ -155,7 +170,7 @@ export default function WorldFour() {
       <div className="w4-world-backdrop" aria-hidden="true"><Image className="w4-bg-captain" src="https://townsquare.media/site/442/files/2020/07/Avengers-Endgame.jpg?format=natural&q=90&w=1800" alt="" fill priority unoptimized sizes="100vw" /><div className="w4-bg-vignette" /></div>
       <div className="w4-grain" aria-hidden="true" />
       <div className="w4-ambient" aria-hidden="true">{Array.from({ length: 22 }, (_, i) => <span key={i} style={{ "--i": i } as React.CSSProperties} />)}</div>
-      <div className="w4-progress"><motion.span style={{ scaleX: smoothProgress }} /></div>
+      <div className="w4-progress" role="progressbar" aria-label="Page reading progress" aria-valuemin={0} aria-valuemax={100}><motion.span style={{ scaleX: smoothProgress }} /></div>
       <header className="w4-nav">
         <a className="w4-brand" href="#top" aria-label="World 04 home"><span className="w4-brand-star">★</span><span>WORLD <b>04</b><small>THE STRENGTH WITHIN</small></span></a>
         <nav id="w4-main-navigation" className={menuOpen ? "w4-links open" : "w4-links"} aria-label="Main navigation">
@@ -183,7 +198,7 @@ export default function WorldFour() {
           <button key={activationCount} type="button" className={shieldAwake ? "w4-shield awake" : "w4-shield"} onClick={activateShield} aria-pressed={shieldAwake} aria-label="Activate Captain's shield">
             <span className="w4-shield-ring ring-one"/><span className="w4-shield-ring ring-two"/><span className="w4-shield-ring ring-three"/><span className="w4-shield-star">★</span>
           </button>
-          <div className="w4-shield-caption"><span>{shieldAwake ? `SIGNAL ACTIVATED · ${String(activationCount).padStart(2, "0")}` : "VIBRANIUM ARTIFACT"}</span><i /> <span>{shieldAwake ? "TAP TO REPLAY SEQUENCE" : "CLICK TO ACTIVATE"}</span></div>
+          <div className="w4-shield-caption"><span aria-live="polite" aria-atomic="true">{shieldAwake ? `SIGNAL ACTIVATED · ${String(activationCount).padStart(2, "0")}` : "VIBRANIUM ARTIFACT"}</span><i /> <span>{shieldAwake ? "TAP TO REPLAY SEQUENCE" : "CLICK TO ACTIVATE"}</span></div>
           <button className="w4-sound-toggle" type="button" onClick={() => setSoundEnabled(v => !v)} aria-label={soundEnabled ? "Mute activation sound" : "Enable activation sound"}>{soundEnabled ? <Volume2 size={13}/> : <VolumeX size={13}/>} <span>SOUND {soundEnabled ? "ON" : "OFF"}</span></button>
           <AnimatePresence>{shieldAwake && <motion.div className="w4-shield-signal" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 10 }}>THE SYMBOL IS ONLY AS STRONG AS THE HEART BEHIND IT.</motion.div>}</AnimatePresence>
         </motion.div>
@@ -228,7 +243,7 @@ export default function WorldFour() {
             {reminders.map((item, index) => <button key={item.id} id={`w4-reminder-tab-${item.id}`} role="tab" aria-controls="w4-reminder-panel" tabIndex={activeReminder === index ? 0 : -1} aria-selected={activeReminder === index} className={activeReminder === index ? "active" : ""} onKeyDown={event => handleTabKey(event, index, reminders.length, setActiveReminder)} onClick={() => { setActiveReminder(index); setReminderCopyStatus("idle"); }}><span>{item.mark}</span><b>{item.label}</b><ArrowRight size={16}/></button>)}
           </div>
           <AnimatePresence mode="wait"><motion.article id="w4-reminder-panel" aria-labelledby={`w4-reminder-tab-${reminders[activeReminder].id}`} tabIndex={0} className="w4-guide-note" key={activeReminder} role="tabpanel" initial={reduced ? false : { opacity: 0, x: 18 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -12 }} transition={{ duration: .3 }}>
-            <span className="w4-guide-kicker">FIELD NOTE · {reminders[activeReminder].mark}</span><div className="w4-guide-star">✦</div><h3>{reminders[activeReminder].title}</h3><p>{reminders[activeReminder].body}</p><div className="w4-guide-actions"><small>TAKE WHAT YOU NEED · LEAVE THE REST</small><button type="button" onClick={copyReminder} className="w4-copy-reminder" aria-live="polite" aria-atomic="true">{reminderCopyStatus === "copied" ? <Check size={14}/> : <Copy size={14}/>} {reminderCopyStatus === "copied" ? "COPIED" : reminderCopyStatus === "error" ? "COPY UNAVAILABLE" : "KEEP THIS NOTE"}</button></div>
+            <span className="w4-guide-kicker">FIELD NOTE · {reminders[activeReminder].mark}</span><div className="w4-guide-star">✦</div><h3>{reminders[activeReminder].title}</h3><p>{reminders[activeReminder].body}</p><div className="w4-guide-actions"><small>TAKE WHAT YOU NEED · LEAVE THE REST</small><div className="w4-guide-buttons"><button type="button" onClick={copyReminder} className="w4-copy-reminder" aria-live="polite" aria-atomic="true">{reminderCopyStatus === "copied" ? <Check size={14}/> : <Copy size={14}/>} {reminderCopyStatus === "copied" ? "COPIED" : reminderCopyStatus === "error" ? "COPY UNAVAILABLE" : "KEEP THIS NOTE"}</button><button type="button" onClick={shareReminder} className="w4-share-reminder"><Share2 size={14}/> SHARE NOTE</button></div></div>
           </motion.article></AnimatePresence>
         </div>
       </section>
