@@ -94,8 +94,6 @@ function SectionHeading({ eyebrow, title, copy }: { eyebrow: string; title: stri
 }
 
 export default function Home() {
-  const [entered, setEntered] = useState(false);
-  const [introOpen, setIntroOpen] = useState(true);
   const [activeRealm, setActiveRealm] = useState<string | null>(null);
   const [activeRelic, setActiveRelic] = useState<number | null>(null);
   const [heroOpen, setHeroOpen] = useState(false);
@@ -143,23 +141,6 @@ export default function Home() {
     <main ref={contentRef}>
       <div className="scroll-progress" style={{ transform: `scaleX(${scrollProgress})` }} />
       <Dust />
-      <AnimatePresence>
-        {introOpen && <motion.div className="welcome-veil" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.8 }}>
-          <div className="welcome-grain" />
-          <motion.div className="welcome-orbit welcome-orbit-a" animate={{ rotate: 360 }} transition={{ duration: 90, repeat: Infinity, ease: "linear" }} />
-          <motion.div className="welcome-orbit welcome-orbit-b" animate={{ rotate: -360 }} transition={{ duration: 65, repeat: Infinity, ease: "linear" }} />
-          <motion.div className="welcome-star" animate={{ scale: [1, 1.12, 1], opacity: [0.72, 1, 0.72] }} transition={{ duration: 4, repeat: Infinity }}><span>✧</span></motion.div>
-          <motion.div className="welcome-copy" initial={{ y: 24, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.35, duration: 1 }}>
-            <span className="eyebrow">A NEW LITTLE CORNER OF THE DREAMVERSE</span>
-            <p className="welcome-for">For Tejaswinni,</p>
-            <h2>Not every universe<br />needs a <em>reason.</em></h2>
-            <p className="welcome-message">Some are made simply because the stories, little joys and things that make someone smile deserve a place of their own.</p>
-            <p className="welcome-promise">No rush. No expectations. Just a world to wander through, whenever you feel like it.</p>
-            <button className="welcome-enter" onClick={() => { setIntroOpen(false); setEntered(true); }}><span>STEP INSIDE</span><ArrowRight size={16} /></button>
-            <span className="welcome-foot">WORLD 04 <i /> THE MULTIVERSE</span>
-          </motion.div>
-        </motion.div>}
-      </AnimatePresence>
       <nav className="topbar">
         <a className="brand" href="#top" onClick={(e) => { e.preventDefault(); jump("top"); }}><span className="brand-mark">✧</span><span>DREAMVERSE <small>WORLD 04</small></span></a>
         <div className="nav-links"><button onClick={() => jump("nexus")}>Nexus</button><button onClick={() => jump("archives")}>Archives</button><button onClick={() => jump("vault")}>Cosmic Vault</button><button onClick={() => jump("little-things")}>Little Things</button></div>
@@ -171,7 +152,7 @@ export default function Home() {
           <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1 }} className="hero-kicker"><span /> A NEW DIMENSION AWAITS <span /></motion.div>
           <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, delay: 0.15 }}>THE<br /><em>MULTIVERSE</em></motion.h1>
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.35 }}>A universe shaped around the stories you love.<br />A little place to explore, smile, and make your own.</motion.p>
-          <motion.button className="primary-cta" onClick={() => { setEntered(true); jump("nexus"); }} whileHover={{ scale: 1.035 }} whileTap={{ scale: 0.97 }}><span className="cta-icon"><Play size={14} fill="currentColor" /></span> ENTER THE MULTIVERSE <ArrowRight size={16} /></motion.button>
+          <motion.button className="primary-cta" onClick={() => jump("nexus")} whileHover={{ scale: 1.035 }} whileTap={{ scale: 0.97 }}><span className="cta-icon"><Play size={14} fill="currentColor" /></span> ENTER THE MULTIVERSE <ArrowRight size={16} /></motion.button>
           <div className="hero-footnote"><span>01 / 04</span><span>AN EXPERIENCE IN SIX CHAPTERS</span><span>SCROLL TO EXPLORE ↓</span></div>
         </div>
         <PortalCanvas />
