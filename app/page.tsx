@@ -89,6 +89,7 @@ export default function Home() {
   const [activeRealm, setActiveRealm] = useState<string | null>(null);
   const [activeRelic, setActiveRelic] = useState<number | null>(null);
   const [heroOpen, setHeroOpen] = useState(false);
+  const [selectedHeroName, setSelectedHeroName] = useState("Captain America");
   const [companionMood, setCompanionMood] = useState(0);
   const [collected, setCollected] = useState<string[]>([]);
   const [messageOpen, setMessageOpen] = useState(false);
@@ -124,6 +125,7 @@ export default function Home() {
     { name: "Deadpool", alias: "The Merc with a Mouth", universe: "Multiverse", type: "Mutants", accent: "#ff7777", note: "Even chaos deserves a little comic relief." },
   ];
   const filteredHeroes = heroes.filter(h => archiveFilter === "All" || h.type === archiveFilter);
+  const selectedHero = heroes.find(h => h.name === selectedHeroName) ?? heroes[0];
   const revealRelic = (name: string) => setCollected(prev => prev.includes(name) ? prev : [...prev, name]);
   const jump = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
 
@@ -141,7 +143,7 @@ export default function Home() {
         <div className="hero-copy">
           <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1 }} className="hero-kicker"><span /> A NEW DIMENSION AWAITS <span /></motion.div>
           <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, delay: 0.15 }}>THE<br /><em>MULTIVERSE</em></motion.h1>
-          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.35 }}>Beyond every universe is another possibility.<br />Beyond every story, a new world to discover.</motion.p>
+          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.35 }}>A universe shaped around the stories you love.<br />A little place to explore, smile, and make your own.</motion.p>
           <motion.button className="primary-cta" onClick={() => { setEntered(true); jump("nexus"); }} whileHover={{ scale: 1.035 }} whileTap={{ scale: 0.97 }}><span className="cta-icon"><Play size={14} fill="currentColor" /></span> ENTER THE MULTIVERSE <ArrowRight size={16} /></motion.button>
           <div className="hero-footnote"><span>01 / 04</span><span>AN EXPERIENCE IN SIX CHAPTERS</span><span>SCROLL TO EXPLORE ↓</span></div>
         </div>
@@ -174,7 +176,7 @@ export default function Home() {
         <SectionHeading eyebrow="CHAPTER 03 — HERO ARCHIVES" title="Legends leave a light." copy="Across timelines and galaxies, every hero carries a different kind of courage. Explore a few of the stories held in this archive." />
         <div className="archive-toolbar"><div className="archive-filters">{["All", "Avengers", "Mystic", "Cosmic", "Mutants", "Street-level"].map(f => <button key={f} className={archiveFilter === f ? "active" : ""} onClick={() => setArchiveFilter(f)}>{f}</button>)}</div><span>{filteredHeroes.length.toString().padStart(2, "0")} ENTRIES FOUND</span></div>
         <div className="hero-archive-grid">
-          {filteredHeroes.slice(0, showAllHeroes ? filteredHeroes.length : 8).map((hero, i) => <motion.button key={hero.name} className={`hero-entry ${hero.featured ? "featured" : ""}`} onClick={() => setHeroOpen(true)} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.045 }}>
+          {filteredHeroes.slice(0, showAllHeroes ? filteredHeroes.length : 8).map((hero, i) => <motion.button key={hero.name} className={`hero-entry ${hero.featured ? "featured" : ""}`} onClick={() => { setSelectedHeroName(hero.name); setHeroOpen(true); }} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.045 }}>
             <div className="entry-art" style={{ "--accent": hero.accent } as React.CSSProperties}>
               <div className="entry-aura" /><div className="entry-sigil">{hero.name === "Captain America" ? <Shield /> : hero.name === "Iron Man" ? <Zap /> : hero.name === "Doctor Strange" ? <Orbit /> : <SparkleIcon />}</div>
               {hero.featured && <span className="entry-featured">FEATURED ARCHIVE</span>}<span className="entry-scan">FILE / 0{i + 1}</span>
@@ -187,7 +189,7 @@ export default function Home() {
         <button className="text-link" onClick={() => setShowAllHeroes(v => !v)}>{showAllHeroes ? "SHOW FEWER ARCHIVES" : "EXPLORE ALL ARCHIVES"} <ArrowRight size={15} /></button>
         <div className="captain-feature">
           <div className="captain-graphic"><div className="shield-outer"><div className="shield-mid"><div className="shield-inner">★</div></div></div><span className="graphic-caption">THE SYMBOL OF A PROMISE</span></div>
-          <div className="captain-copy"><span className="eyebrow">A SPECIAL ARCHIVE · EARTH-616</span><h3>Captain America</h3><p className="captain-alias">THE FIRST AVENGER</p><p>Not every hero is defined by how powerful they are. Some are remembered for standing their ground, keeping their word, and choosing to protect even when the odds feel impossible.</p><div className="captain-stats"><span><small>KNOWN FOR</small><b>COURAGE</b></span><span><small>SYMBOL</small><b>THE SHIELD</b></span><span><small>LEGACY</small><b>HOPE</b></span></div><button className="outline-cta" onClick={() => setHeroOpen(true)}>OPEN CHARACTER FILE <ArrowRight size={15} /></button></div>
+          <div className="captain-copy"><span className="eyebrow">A SPECIAL ARCHIVE · EARTH-616</span><h3>Captain America</h3><p className="captain-alias">THE FIRST AVENGER</p><p>Not every hero is defined by how powerful they are. Some are remembered for standing their ground, keeping their word, and choosing to protect even when the odds feel impossible.</p><div className="captain-stats"><span><small>KNOWN FOR</small><b>COURAGE</b></span><span><small>SYMBOL</small><b>THE SHIELD</b></span><span><small>LEGACY</small><b>HOPE</b></span></div><button className="outline-cta" onClick={() => { setSelectedHeroName("Captain America"); setHeroOpen(true); }}>OPEN CHARACTER FILE <ArrowRight size={15} /></button></div>
         </div>
       </section>
 
@@ -217,7 +219,7 @@ export default function Home() {
             </div>
             <div className="companion-shadow" /><span className="scene-caption">A SMALL FRIEND FROM SOMEWHERE BETWEEN THE STARS</span>
           </div>
-          <div className="companion-note"><span className="eyebrow">UNREGISTERED LIFEFORM · FRIENDLY</span><h3>Hello, explorer.</h3><p>{["I was keeping watch over this little corner. I'm glad someone found it.", "Oh! You came back. I saved a tiny starlight just in case.", "A heart? For me? I'll keep it safe, promise."][companionMood]}</p><button className="outline-cta" onClick={() => setCompanionMood(v => (v + 1) % 3)}>SAY HELLO <Heart size={15} /></button><div className="hidden-discovery" onClick={() => setMessageOpen(true)} role="button" tabIndex={0} onKeyDown={e => e.key === "Enter" && setMessageOpen(true)}><Fingerprint size={17} /><span><b>PSST… A LITTLE SECRET</b><small>There&apos;s something tucked away for you.</small></span><ArrowRight size={15} /></div></div>
+          <div className="companion-note"><span className="eyebrow">YOUR LITTLE COMPANION · ALWAYS CURIOUS</span><h3>A little hello, just for you.</h3><p>{["I was keeping this little corner warm until you arrived. Take your time exploring.", "You found your way back! I saved a tiny starlight for this visit.", "I have a secret: the smallest details can make the biggest smiles."][companionMood]}</p><button className="outline-cta" onClick={() => setCompanionMood(v => (v + 1) % 3)}>SAY HELLO <Heart size={15} /></button><div className="hidden-discovery" onClick={() => setMessageOpen(true)} role="button" tabIndex={0} onKeyDown={e => e.key === "Enter" && setMessageOpen(true)}><Fingerprint size={17} /><span><b>PSST… A LITTLE SECRET</b><small>There&apos;s something tucked away for you.</small></span><ArrowRight size={15} /></div></div>
         </div>
       </section>
 
@@ -235,8 +237,8 @@ export default function Home() {
       <footer className="footer"><span>DREAMVERSE / WORLD 04</span><span>AN UNIVERSE OF POSSIBILITIES</span><span>✧</span></footer>
 
       <AnimatePresence>
-        {heroOpen && <motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setHeroOpen(false)}><motion.div className="hero-modal" initial={{ opacity: 0, y: 25, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 12 }} onClick={e => e.stopPropagation()}><button className="modal-close" onClick={() => setHeroOpen(false)} aria-label="Close"><X /></button><span className="eyebrow">SPECIAL CHARACTER FILE · EARTH-616</span><div className="modal-shield"><div>★</div></div><h3>Captain America</h3><span className="modal-subtitle">THE FIRST AVENGER</span><p>Steve Rogers reminds us that courage is not about being the strongest person in the room. It is about knowing what matters and choosing to stand up for it.</p><div className="modal-quote">“The price of freedom is high. It always has been.”</div><span className="modal-foot">ARCHIVE STATUS · OPEN</span></motion.div></motion.div>}
-        {messageOpen && <motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setMessageOpen(false)}><motion.div className="secret-modal" initial={{ opacity: 0, y: 25, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 12 }} onClick={e => e.stopPropagation()}><button className="modal-close" onClick={() => setMessageOpen(false)} aria-label="Close"><X /></button><span className="secret-star">✧</span><span className="eyebrow">A LITTLE NOTE FROM THIS UNIVERSE</span><h3>For the curious soul.</h3><p>Some details are easy to overlook. A favourite kind of story, a small thing that brings a smile, a world someone once said they loved. This place was made to celebrate those little details — the ones worth remembering.</p><span className="secret-sign">A small corner of the Dreamverse ♡</span></motion.div></motion.div>}
+        {heroOpen && <motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setHeroOpen(false)}><motion.div className="hero-modal" initial={{ opacity: 0, y: 25, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 12 }} onClick={e => e.stopPropagation()}><button className="modal-close" onClick={() => setHeroOpen(false)} aria-label="Close"><X /></button><span className="eyebrow">CHARACTER FILE · {selectedHero.universe.toUpperCase()}</span><div className="modal-shield"><div>{selectedHero.name === "Captain America" ? "★" : "✦"}</div></div><h3>{selectedHero.name}</h3><span className="modal-subtitle">{selectedHero.alias.toUpperCase()}</span><p>{selectedHero.note}</p><div className="modal-quote">{selectedHero.name === "Captain America" ? "A symbol of courage, hope, and keeping your word." : "Every hero carries a story worth discovering."}</div><span className="modal-foot">ARCHIVE STATUS · OPEN</span></motion.div></motion.div>}
+        {messageOpen && <motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setMessageOpen(false)}><motion.div className="secret-modal" initial={{ opacity: 0, y: 25, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 12 }} onClick={e => e.stopPropagation()}><button className="modal-close" onClick={() => setMessageOpen(false)} aria-label="Close"><X /></button><span className="secret-star">✧</span><span className="eyebrow">A LITTLE NOTE FROM THIS UNIVERSE</span><h3>For the curious soul.</h3><p>This universe began with a simple thought: the things you enjoy deserve a little space of their own. The heroes, the stories, the colours, the tiny surprises — each detail was chosen with care, hoping it might make you smile. There is no task to finish here and nothing you need to say. Just explore at your own pace, and let this little world be yours for a while.</p><span className="secret-sign">A small corner of the Dreamverse ♡</span></motion.div></motion.div>}
       </AnimatePresence>
     </main>
   );
