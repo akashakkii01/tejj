@@ -1,7 +1,7 @@
 /* eslint-disable react/no-unescaped-entities */
 "use client";
 
-import { useEffect, useState, type KeyboardEvent } from "react";
+import { useEffect, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { ArrowDown, ArrowRight, ArrowUpRight, Check, Compass, Copy, FileText, Heart, LockKeyhole, Volume2, VolumeX, X } from "lucide-react";
 
@@ -35,7 +35,7 @@ export default function WorldFour() {
   const { scrollYProgress } = useScroll();
   const smoothProgress = useSpring(scrollYProgress, { stiffness: 110, damping: 28, restDelta: 0.001 });
 
-  const handleTabKey = (event: KeyboardEvent<HTMLButtonElement>, index: number, count: number, update: (next: number) => void) => {
+  const handleTabKey = (event: ReactKeyboardEvent<HTMLButtonElement>, index: number, count: number, update: (next: number) => void) => {
     let next = index;
     if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (index + 1) % count;
     else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (index - 1 + count) % count;
