@@ -22,6 +22,7 @@ const files = [
 export default function WorldFour() {
   const [activeValue, setActiveValue] = useState(0);
   const [shieldAwake, setShieldAwake] = useState(false);
+  const [activationCount, setActivationCount] = useState(0);
   const [soundEnabled, setSoundEnabled] = useState(true);
 
   const playActivationSound = () => {
@@ -29,6 +30,7 @@ export default function WorldFour() {
     const AudioContextClass = window.AudioContext || (window as typeof window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
     if (!AudioContextClass) return;
     const ctx = new AudioContextClass();
+    void ctx.resume();
     const now = ctx.currentTime;
     const master = ctx.createGain();
     master.gain.setValueAtTime(0.0001, now);
@@ -56,7 +58,8 @@ export default function WorldFour() {
   };
 
   const activateShield = () => {
-    setShieldAwake(v => !v);
+    setShieldAwake(true);
+    setActivationCount(v => v + 1);
     playActivationSound();
   };
   const [activeFile, setActiveFile] = useState<number | null>(null);
@@ -95,10 +98,10 @@ export default function WorldFour() {
         </div>
         <motion.div className="w4-shield-stage" initial={reduced ? false : { opacity: 0, scale: .76, rotate: -18 }} animate={{ opacity: 1, scale: 1, rotate: [0, 1.4, 0], y: [0, -13, 0] }} transition={{ opacity: { duration: 1.1, delay: .15 }, scale: { duration: 1.1, delay: .15, ease: [.16, 1, .3, 1] }, rotate: { duration: 7, repeat: Infinity, ease: "easeInOut" }, y: { duration: 5.5, repeat: Infinity, ease: "easeInOut" } }}>
           <div className="w4-shield-aura" /><div className="w4-shield-orbit orbit-a" /><div className="w4-shield-orbit orbit-b" />
-          <button className={shieldAwake ? "w4-shield awake" : "w4-shield"} onClick={activateShield} aria-label="Activate Captain's shield">
+          <button key={activationCount} className={shieldAwake ? "w4-shield awake" : "w4-shield"} onClick={activateShield} aria-label="Activate Captain's shield">
             <span className="w4-shield-ring ring-one"/><span className="w4-shield-ring ring-two"/><span className="w4-shield-ring ring-three"/><span className="w4-shield-star">★</span>
           </button>
-          <div className="w4-shield-caption"><span>{shieldAwake ? "SIGNAL ACTIVATED" : "VIBRANIUM ARTIFACT"}</span><i /> <span>CLICK TO ACTIVATE</span></div>
+          <div className="w4-shield-caption"><span>{shieldAwake ? `SIGNAL ACTIVATED · ${String(activationCount).padStart(2, "0")}` : "VIBRANIUM ARTIFACT"}</span><i /> <span>CLICK TO ACTIVATE</span></div>
           <button className="w4-sound-toggle" type="button" onClick={() => setSoundEnabled(v => !v)} aria-label={soundEnabled ? "Mute activation sound" : "Enable activation sound"}>{soundEnabled ? <Volume2 size={13}/> : <VolumeX size={13}/>} <span>SOUND {soundEnabled ? "ON" : "OFF"}</span></button>
           <AnimatePresence>{shieldAwake && <motion.div className="w4-shield-signal" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 10 }}>THE SYMBOL IS ONLY AS STRONG AS THE HEART BEHIND IT.</motion.div>}</AnimatePresence>
         </motion.div>
