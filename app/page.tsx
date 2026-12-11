@@ -222,7 +222,7 @@ export default function Home() {
       </section>
 
       <section className="finale-section">
-        <div className="finale-stars" aria-hidden="true"><div className="finale-starfield" /></div>
+        <div className="finale-stars" aria-hidden="true"><div style={{ position: "absolute", inset: 0, backgroundImage: "radial-gradient(2px 2px at 12% 22%, #fff 45%, transparent 100%), radial-gradient(1.5px 1.5px at 31% 68%, #d8c4ff 45%, transparent 100%), radial-gradient(2px 2px at 72% 18%, #fff 45%, transparent 100%), radial-gradient(1.5px 1.5px at 88% 74%, #e9c8ff 45%, transparent 100%), radial-gradient(1px 1px at 54% 42%, #fff 45%, transparent 100%)", backgroundSize: "340px 260px" }} /></div>
         <span className="eyebrow">CHAPTER 06 — BEYOND THE LAST PORTAL</span>
         <div className="finale-emblem">✧</div>
         <h2>Some universes<br /><em>stay with us.</em></h2>
