@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { ArrowDown, ArrowRight, ArrowUpRight, Check, Compass, Copy, FileText, Heart, LockKeyhole, Volume2, VolumeX, X } from "lucide-react";
 
@@ -110,7 +111,7 @@ export default function WorldFour() {
   return (
     <main className={shieldAwake ? "w4 shield-active" : "w4"} id="top">
       <div className="w4-mjolnir-atmosphere" aria-hidden="true"><span className="w4-storm-flare"/><span className="w4-hammer-head"/><span className="w4-hammer-handle"/><i className="bolt bolt-one"/><i className="bolt bolt-two"/><i className="bolt bolt-three"/></div>
-      <div className="w4-world-backdrop" aria-hidden="true"><img className="w4-bg-captain" src="https://townsquare.media/site/442/files/2020/07/Avengers-Endgame.jpg?format=natural&q=90&w=1800" alt="" /><div className="w4-bg-vignette" /></div>
+      <div className="w4-world-backdrop" aria-hidden="true"><Image className="w4-bg-captain" src="https://townsquare.media/site/442/files/2020/07/Avengers-Endgame.jpg?format=natural&q=90&w=1800" alt="" fill priority unoptimized sizes="100vw" /><div className="w4-bg-vignette" /></div>
       <div className="w4-grain" aria-hidden="true" />
       <div className="w4-ambient" aria-hidden="true">{Array.from({ length: 22 }, (_, i) => <span key={i} style={{ "--i": i } as React.CSSProperties} />)}</div>
       <div className="w4-progress"><motion.span style={{ scaleX: smoothProgress }} /></div>
@@ -158,7 +159,7 @@ export default function WorldFour() {
           <div className="w4-quote"><span>“</span><p>Strength isn't only what you can withstand. It's also the care, courage and character you choose to carry.</p><small>A THOUGHT INSPIRED BY THE STRENGTH WITHIN</small></div>
         </div>
         <div className="w4-manifesto-art w4-steve-art">
-          <img className="w4-steve-image" src="https://cdn.marvel.com/content/1x/003cap_ons_mas_mob_02.jpg" alt="Steve Rogers as Captain America in his blue suit" />
+          <Image className="w4-steve-image" src="https://cdn.marvel.com/content/1x/003cap_ons_mas_mob_02.jpg" alt="Steve Rogers as Captain America in his blue suit" fill unoptimized sizes="(max-width: 700px) 100vw, 40vw" />
           <div className="w4-steve-overlay"><span>AVENGER DOSSIER · 001</span><b>STEVE<br/>ROGERS.</b><i>THE FIRST AVENGER · EARTH-616</i></div>
           <div className="w4-steve-scan" aria-hidden="true"/>
         </div>
