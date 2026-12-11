@@ -370,3 +370,10 @@
 @media(prefers-reduced-motion:reduce){
   .w4-close{transition:none}
 }
+
+
+/* Accessible skip navigation */
+.w4-skip-link{position:fixed;z-index:120;top:12px;left:12px;padding:13px 18px;background:#eee9dc;color:#172b3f;border:2px solid #a92d36;font:10px var(--mono);letter-spacing:.12em;transform:translateY(-160%);transition:transform .2s ease;box-shadow:0 8px 28px #0005}
+.w4-skip-link:focus{transform:translateY(0);outline:3px solid #d7bd82;outline-offset:3px}
+#main-content:focus{outline:none}
+@media(prefers-reduced-motion:reduce){.w4-skip-link{transition:none}}
