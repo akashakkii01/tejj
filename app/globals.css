@@ -266,3 +266,29 @@ main{background:radial-gradient(ellipse at 12% 8%,rgba(247,220,232,.7),transpare
 @keyframes secret-heartbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.16)}30%{transform:scale(1)}45%{transform:scale(1.09)}}
 @media(max-width:760px){.whimsy-butterfly{font-size:18px}.butterfly-one{left:5%;top:43%}.butterfly-two{right:5%;top:73%}.whimsy-mote{opacity:.6}.heading-glint{margin-top:16px}.companion-heartburst{top:43%}}
 @media(prefers-reduced-motion:reduce){.whimsy-layer,.heading-glint,.hero-copy,.hero-kicker span,.primary-cta:after,.shield-outer:after,.relic-node,.companion-heartburst{animation:none!important}.whimsy-butterfly{display:none}}
+
+
+/* Realism correction: remove emoji-like decoration and toy proportions. */
+.whimsy-butterfly{display:none!important}
+.whimsy-mote{background:#fff!important;box-shadow:0 0 5px 1px rgba(235,220,255,.22)!important;border-radius:50%!important}
+.whimsy-mote.petal{display:none!important}
+.companion{width:190px!important;height:190px!important;display:grid;place-items:center;filter:drop-shadow(0 18px 35px rgba(20,15,34,.24))!important;animation:companionfloat 7s ease-in-out infinite!important}
+.companion:after{display:none!important}
+.companion-lumen{position:relative;width:112px;height:112px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 38% 32%,rgba(255,255,255,.98) 0 3%,rgba(248,229,255,.92) 8%,rgba(198,161,235,.45) 24%,rgba(133,105,177,.13) 47%,transparent 70%);filter:drop-shadow(0 0 24px rgba(220,190,255,.6))}
+.lumen-core{position:absolute;width:29px;height:29px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 12%,#f8e9ff 28%,#c9a6ed 68%,rgba(153,117,197,.4));box-shadow:0 0 22px 9px rgba(211,178,244,.38),0 0 60px 18px rgba(187,157,230,.2);animation:lumen-pulse 3.6s ease-in-out infinite}
+.lumen-wing{position:absolute;width:38px;height:63px;border:1px solid rgba(238,224,255,.52);background:linear-gradient(145deg,rgba(255,255,255,.32),rgba(197,169,231,.04));border-radius:100% 8% 100% 8%;filter:blur(.2px);transform-origin:bottom center}
+.wing-a{left:20px;top:0;transform:rotate(-32deg);animation:wing-drift 5s ease-in-out infinite}
+.wing-b{right:20px;top:0;transform:scaleX(-1) rotate(-32deg);animation:wing-drift 5s ease-in-out infinite reverse}
+.lumen-trail{position:absolute;width:140px;height:140px;border:1px solid rgba(229,210,255,.16);border-radius:50%;transform:rotateX(68deg);animation:lumen-orbit 13s linear infinite}
+.lumen-trail:after{content:"";position:absolute;width:4px;height:4px;left:18px;top:18px;border-radius:50%;background:#fff;box-shadow:0 0 12px 4px #d9baff}
+@keyframes lumen-pulse{0%,100%{transform:scale(.88);filter:brightness(.95)}50%{transform:scale(1.13);filter:brightness(1.2)}}
+@keyframes wing-drift{0%,100%{translate:0 0;rotate:0deg;opacity:.45}50%{translate:0 -7px;rotate:8deg;opacity:.85}}
+@keyframes lumen-orbit{to{transform:rotateX(68deg) rotate(360deg)}}
+.companion-heartburst{color:#e7d7f8!important;text-shadow:0 0 16px rgba(220,194,255,.65)!important;font-size:23px!important}
+.companion-heartburst i,.companion-heartburst b{color:#d9c2f0!important;font-size:12px!important}
+.companion-scene{background-image:linear-gradient(180deg,rgba(20,15,34,.16),rgba(20,15,34,.46)),url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=85")!important;background-size:cover!important;background-position:center 54%!important}
+.companion-scene:before{background:linear-gradient(0deg,rgba(12,9,23,.58),transparent 65%)!important;border-top-color:rgba(255,255,255,.22)!important}
+.companion-scene:after{background:linear-gradient(180deg,rgba(25,17,37,.06),rgba(18,13,29,.25))!important}
+.companion-scene .moon-glow{background:#e8d9ff!important;filter:blur(75px)!important;opacity:.18!important}
+.companion-scene .mini-planet{opacity:.32!important;filter:blur(.4px)}
+@media(prefers-reduced-motion:reduce){.lumen-core,.lumen-wing,.lumen-trail{animation:none!important}}
