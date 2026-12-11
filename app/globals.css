@@ -210,30 +210,3 @@ main{background:radial-gradient(ellipse at 12% 8%,rgba(247,220,232,.7),transpare
  .entry-art{height:220px}
  .nexus-core{height:330px}
 }
-
-
-/* World 04 — a welcome that feels like opening a letter, not a loading screen. */
-.welcome-veil{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,rgba(106,75,144,.26),transparent 34%),radial-gradient(ellipse at 16% 82%,rgba(222,159,199,.12),transparent 38%),linear-gradient(145deg,#090817 0%,#171027 48%,#0c1022 100%);color:#f8f0ff}
-.welcome-veil:before{content:"";position:absolute;inset:0;opacity:.2;background-image:radial-gradient(1px 1px at 12% 19%,#fff 50%,transparent 100%),radial-gradient(1.5px 1.5px at 78% 24%,#e8d7ff 50%,transparent 100%),radial-gradient(1px 1px at 68% 78%,#fff 50%,transparent 100%),radial-gradient(1px 1px at 25% 72%,#e8d7ff 50%,transparent 100%);background-size:260px 220px}
-.welcome-grain{position:absolute;inset:0;pointer-events:none;opacity:.16;background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.035) 48%,transparent 68%)}
-.welcome-orbit{position:absolute;left:50%;top:46%;border:1px solid rgba(215,190,248,.14);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
-.welcome-orbit-a{width:min(74vw,780px);aspect-ratio:1}
-.welcome-orbit-b{width:min(88vw,940px);aspect-ratio:1;border-style:dashed;border-color:rgba(235,190,220,.12)}
-.welcome-orbit:after{content:"";position:absolute;left:13%;top:18%;width:7px;height:7px;border-radius:50%;background:#f5d8ff;box-shadow:0 0 18px 5px rgba(221,180,255,.55)}
-.welcome-star{position:absolute;left:50%;top:46%;width:clamp(115px,17vw,190px);aspect-ratio:1;transform:translate(-50%,-50%);display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(247,226,255,.95),rgba(196,153,226,.6) 12%,rgba(113,80,150,.22) 36%,rgba(12,10,28,.08) 68%);box-shadow:0 0 90px rgba(184,139,230,.18),inset 0 0 42px rgba(242,217,255,.15);pointer-events:none}
-.welcome-star:before,.welcome-star:after{content:"";position:absolute;inset:-18%;border:1px solid rgba(222,192,246,.17);border-radius:50%}
-.welcome-star:after{inset:-31%;border-style:dotted;border-color:rgba(234,194,221,.18)}
-.welcome-star span{font-size:clamp(42px,6vw,66px);color:#fff0ff;text-shadow:0 0 28px #e5caff}
-.welcome-copy{position:relative;z-index:2;width:min(620px,88vw);text-align:center;padding:40px 0 25px;transform:translateY(7vh)}
-.welcome-copy>.eyebrow{font-size:8px;letter-spacing:.24em;color:#d6b8ef}
-.welcome-for{margin:30px 0 12px;font:italic 18px 'Nunito',sans-serif;color:#e7c8e2;letter-spacing:.02em}
-.welcome-copy h2{font:clamp(43px,6.5vw,76px)/.98 'Nunito',sans-serif;font-weight:700;letter-spacing:-.055em;margin:0;color:#fff8ff}
-.welcome-copy h2 em{font-weight:500;color:#d9b9f2}
-.welcome-message{max-width:440px;margin:23px auto 0;font:500 13px/1.9 'Nunito Sans',sans-serif;color:#d3c6df}
-.welcome-promise{max-width:430px;margin:10px auto 0;font:italic 12px/1.8 'Nunito Sans',sans-serif;color:#a99bb9}
-.welcome-enter{height:48px;min-width:176px;margin:29px auto 0;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;gap:22px;border:1px solid rgba(227,199,248,.46);border-radius:40px;background:linear-gradient(110deg,rgba(202,166,236,.2),rgba(231,177,208,.13));color:#fff3ff;font:800 9px 'Nunito Sans',sans-serif;letter-spacing:.18em;cursor:pointer;transition:transform .25s,background .25s,box-shadow .25s}
-.welcome-enter:hover{transform:translateY(-3px);background:rgba(206,168,239,.25);box-shadow:0 8px 35px rgba(190,144,228,.18)}
-.welcome-foot{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:25px;color:#81758f;font:8px 'Nunito Sans',sans-serif;letter-spacing:.2em}
-.welcome-foot i{width:3px;height:3px;border-radius:50%;background:#d7b2e8}
-@media(max-width:640px){.welcome-copy{transform:translateY(5vh);padding-inline:10px}.welcome-copy>.eyebrow{font-size:7px;letter-spacing:.15em}.welcome-for{margin-top:23px}.welcome-message{font-size:12px;max-width:330px}.welcome-promise{max-width:320px;font-size:11px}.welcome-orbit-a{width:105vw}.welcome-orbit-b{width:120vw}.welcome-star{top:42%;width:145px}}
-@media(prefers-reduced-motion:reduce){.welcome-orbit,.welcome-star{animation:none!important}}
