@@ -3,7 +3,7 @@
 
 import { useEffect, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
+import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { ArrowDown, ArrowRight, ArrowUpRight, Check, Compass, Copy, FileText, Heart, LockKeyhole, Printer, Share2, Volume2, VolumeX, X } from "lucide-react";
 
 const values = [
@@ -27,6 +27,7 @@ const files = [
 ];
 
 export default function WorldFour() {
+  const [readingProgress, setReadingProgress] = useState(0);
   const [activeValue, setActiveValue] = useState(0);
   const [shieldAwake, setShieldAwake] = useState(false);
   const [activationCount, setActivationCount] = useState(0);
@@ -35,6 +36,9 @@ export default function WorldFour() {
   const [reminderCopyStatus, setReminderCopyStatus] = useState<"idle" | "copied" | "shared" | "error">("idle");
   const { scrollYProgress } = useScroll();
   const smoothProgress = useSpring(scrollYProgress, { stiffness: 110, damping: 28, restDelta: 0.001 });
+  useMotionValueEvent(scrollYProgress, "change", latest => {
+    setReadingProgress(Math.min(100, Math.max(0, Math.round(latest * 100))));
+  });
 
   const handleTabKey = (event: ReactKeyboardEvent<HTMLButtonElement>, index: number, count: number, update: (next: number) => void) => {
     let next = index;
@@ -195,7 +199,7 @@ export default function WorldFour() {
       <div className="w4-world-backdrop" aria-hidden="true"><Image className="w4-bg-captain" src="https://townsquare.media/site/442/files/2020/07/Avengers-Endgame.jpg?format=natural&q=90&w=1800" alt="" fill priority unoptimized sizes="100vw" /><div className="w4-bg-vignette" /></div>
       <div className="w4-grain" aria-hidden="true" />
       <div className="w4-ambient" aria-hidden="true">{Array.from({ length: 22 }, (_, i) => <span key={i} style={{ "--i": i } as React.CSSProperties} />)}</div>
-      <div className="w4-progress" role="progressbar" aria-label="Page reading progress" aria-valuemin={0} aria-valuemax={100}><motion.span style={{ scaleX: smoothProgress }} /></div>
+      <div className="w4-progress" role="progressbar" aria-label="Page reading progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={readingProgress} aria-valuetext={`${readingProgress}% of the page read`}><motion.span style={{ scaleX: smoothProgress }} /></div>
       <header className="w4-nav">
         <a className="w4-brand" href="#top" aria-label="World 04 home"><span className="w4-brand-star">★</span><span>WORLD <b>04</b><small>THE STRENGTH WITHIN</small></span></a>
         <nav id="w4-main-navigation" className={menuOpen ? "w4-links open" : "w4-links"} aria-label="Main navigation">
