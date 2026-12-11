@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowDown, ArrowRight, ArrowUpRight, ChevronDown, Compass, FileText, Heart, LockKeyhole, Shield, Sparkles, Star, X } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Compass, FileText, Heart, LockKeyhole, X } from "lucide-react";
 
 const values = [
   { id: "courage", name: "Courage", code: "01", symbol: "✦", line: "Doing the right thing, even when it is difficult.", detail: "Courage isn't the absence of fear. It's the quiet decision to keep going, to speak honestly, and to stand by what matters. Steve Rogers showed that a person's size never defines the size of their heart." },
