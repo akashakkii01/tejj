@@ -2,17 +2,17 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Her Power, Her Universe — World 04",
-  description: "A Marvel-inspired tribute to Tejaswinni, celebrating her strength, grace, wisdom and the hero she admires.",
+  title: "The Strength Within — World 04",
+  description: "A Marvel-inspired tribute to Tejaswinni, a cinematic Captain America-inspired tribute celebrating Tejaswinni’s courage, kindness, independence and inner strength.",
   applicationName: "Tejaswinni · World 04",
-  themeColor: "#082526",
+  themeColor: "#071321",
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#fff8f3",
+  themeColor: "#071321",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
