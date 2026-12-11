@@ -332,3 +332,41 @@
 .w4-copy-reminder:focus-visible{outline:2px solid #a92d36;outline-offset:4px}
 @media(max-width:700px){.w4-guide-actions{align-items:flex-start;flex-direction:column;gap:15px}.w4-copy-reminder{min-height:40px}}
 @media(prefers-reduced-motion:reduce){.w4-copy-reminder{transition:none}.w4-copy-reminder:hover{transform:none}}
+
+
+/* Final mobile dialog and interaction polish */
+.w4-file-modal{
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+    max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  overflow-y:auto;
+  overscroll-behavior:contain;
+}
+.w4-file-paper{
+  max-height:min(88svh, 760px);
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  scrollbar-color:#b89a6c transparent;
+}
+.w4-close{
+  width:40px;height:40px;display:grid;place-items:center;
+  border:1px solid #20374a22;background:#eee9dc;
+}
+.w4-close:hover{background:#e2d9c8}
+.w4-file:focus-visible,.w4-value-tabs button:focus-visible,.w4-guide-tabs button:focus-visible{
+  outline:2px solid #a92d36;outline-offset:4px;
+}
+@media(max-width:700px){
+  .w4-file-modal{place-items:center;padding:14px}
+  .w4-file-paper{width:100%;max-width:540px;max-height:88svh;padding:58px 23px 28px}
+  .w4-file-paper h3{font-size:clamp(27px,8vw,34px);line-height:1.12;margin:18px 0 13px}
+  .w4-file-paper p{font-size:12px;line-height:1.85}
+  .w4-file-paper>span{font-size:7px;line-height:1.8;overflow-wrap:anywhere}
+}
+@media(max-height:520px) and (orientation:landscape){
+  .w4-file-modal{align-items:start}
+  .w4-file-paper{max-height:calc(100svh - 28px);margin:auto}
+}
+@media(prefers-reduced-motion:reduce){
+  .w4-close{transition:none}
+}
