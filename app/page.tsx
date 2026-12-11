@@ -29,6 +29,7 @@ export default function WorldFour() {
 
   return (
     <main className="w4" id="top">
+      <div className="w4-mjolnir-atmosphere" aria-hidden="true"><span className="w4-hammer-head"/><span className="w4-hammer-handle"/><i className="bolt bolt-one"/><i className="bolt bolt-two"/><i className="bolt bolt-three"/></div>
       <div className="w4-world-backdrop" aria-hidden="true"><img className="w4-bg-captain" src="https://townsquare.media/site/442/files/2020/07/Avengers-Endgame.jpg?format=natural&q=90&w=1800" alt="" /><div className="w4-bg-vignette" /></div>
       <div className="w4-grain" aria-hidden="true" />
       <div className="w4-ambient" aria-hidden="true">{Array.from({ length: 22 }, (_, i) => <span key={i} style={{ "--i": i } as React.CSSProperties} />)}</div>
