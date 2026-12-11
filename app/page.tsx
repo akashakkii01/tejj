@@ -1,7 +1,7 @@
 /* eslint-disable react/no-unescaped-entities */
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type KeyboardEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { ArrowDown, ArrowRight, ArrowUpRight, Check, Compass, Copy, FileText, Heart, LockKeyhole, Volume2, VolumeX, X } from "lucide-react";
 
@@ -34,6 +34,18 @@ export default function WorldFour() {
   const [reminderCopyStatus, setReminderCopyStatus] = useState<"idle" | "copied" | "error">("idle");
   const { scrollYProgress } = useScroll();
   const smoothProgress = useSpring(scrollYProgress, { stiffness: 110, damping: 28, restDelta: 0.001 });
+
+  const handleTabKey = (event: KeyboardEvent<HTMLButtonElement>, index: number, count: number, update: (next: number) => void) => {
+    let next = index;
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (index + 1) % count;
+    else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (index - 1 + count) % count;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = count - 1;
+    else return;
+    event.preventDefault();
+    update(next);
+    event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next]?.focus();
+  };
 
   const playActivationSound = () => {
     if (!soundEnabled || typeof window === "undefined") return;
@@ -155,8 +167,8 @@ export default function WorldFour() {
       <section className="w4-values" id="values">
         <div className="w4-section-head"><div className="w4-section-stamp"><span>02</span><i/> THE CODE</div><p className="w4-redline">FIVE VALUES. ONE UNMISTAKABLE SPIRIT.</p><h2>A few things<br/>I hope you <em>see in yourself.</em></h2><p>I made these little notes around a few qualities I admire. Open each one slowly — they're not superhero powers, just things worth recognising in yourself.</p></div>
         <div className="w4-values-layout">
-          <div className="w4-value-tabs" role="tablist" aria-label="Captain's values">{values.map((v, i) => <button key={v.id} role="tab" aria-selected={activeValue === i} className={activeValue === i ? "selected" : ""} onClick={() => setActiveValue(i)}><small>{v.code}</small><span>{v.symbol}</span><b>{v.name}</b><ArrowRight size={15}/></button>)}</div>
-          <AnimatePresence mode="wait"><motion.article className="w4-value-detail" key={activeValue} role="tabpanel" initial={reduced ? false : { opacity: 0, y: 14, filter: "blur(5px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} exit={{ opacity: 0, y: -8 }} transition={{ duration: .35 }}><span className="w4-detail-number">0{activeValue + 1} / 05</span><div className="w4-detail-symbol">{values[activeValue].symbol}</div><div className="w4-value-meter" aria-label={`Value ${activeValue + 1} of 5`}><span style={{ width: `${(activeValue + 1) * 20}%` }} /></div><p className="w4-redline">A VALUE WORTH KEEPING</p><h3>{values[activeValue].name}</h3><h4>{values[activeValue].line}</h4><p>{values[activeValue].detail}</p><div className="w4-detail-foot"><span>THE CAPTAIN'S CODE</span><span>✦ ✦ ✦</span></div></motion.article></AnimatePresence>
+          <div className="w4-value-tabs" role="tablist" aria-label="Captain's values">{values.map((v, i) => <button key={v.id} id={`w4-value-tab-${v.id}`} role="tab" aria-controls="w4-value-panel" tabIndex={activeValue === i ? 0 : -1} aria-selected={activeValue === i} className={activeValue === i ? "selected" : ""} onKeyDown={event => handleTabKey(event, i, values.length, setActiveValue)} onClick={() => setActiveValue(i)}><small>{v.code}</small><span>{v.symbol}</span><b>{v.name}</b><ArrowRight size={15}/></button>)}</div>
+          <AnimatePresence mode="wait"><motion.article id="w4-value-panel" aria-labelledby={`w4-value-tab-${values[activeValue].id}`} tabIndex={0} className="w4-value-detail" key={activeValue} role="tabpanel" initial={reduced ? false : { opacity: 0, y: 14, filter: "blur(5px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} exit={{ opacity: 0, y: -8 }} transition={{ duration: .35 }}><span className="w4-detail-number">0{activeValue + 1} / 05</span><div className="w4-detail-symbol">{values[activeValue].symbol}</div><div className="w4-value-meter" aria-label={`Value ${activeValue + 1} of 5`}><span style={{ width: `${(activeValue + 1) * 20}%` }} /></div><p className="w4-redline">A VALUE WORTH KEEPING</p><h3>{values[activeValue].name}</h3><h4>{values[activeValue].line}</h4><p>{values[activeValue].detail}</p><div className="w4-detail-foot"><span>THE CAPTAIN'S CODE</span><span>✦ ✦ ✦</span></div></motion.article></AnimatePresence>
         </div>
       </section>
 
@@ -171,9 +183,9 @@ export default function WorldFour() {
         <div className="w4-guide-heading"><p className="w4-redline">THREE NOTES FOR THE ROAD AHEAD</p><h2>Whatever the day brings,<br/><em>keep this close.</em></h2><p>Not instructions. Not expectations. Just a few reminders you can return to whenever you need them.</p></div>
         <div className="w4-guide-layout">
           <div className="w4-guide-tabs" role="tablist" aria-label="Personal reminders">
-            {reminders.map((item, index) => <button key={item.id} role="tab" aria-selected={activeReminder === index} className={activeReminder === index ? "active" : ""} onClick={() => { setActiveReminder(index); setReminderCopyStatus("idle"); }}><span>{item.mark}</span><b>{item.label}</b><ArrowRight size={16}/></button>)}
+            {reminders.map((item, index) => <button key={item.id} id={`w4-reminder-tab-${item.id}`} role="tab" aria-controls="w4-reminder-panel" tabIndex={activeReminder === index ? 0 : -1} aria-selected={activeReminder === index} className={activeReminder === index ? "active" : ""} onKeyDown={event => handleTabKey(event, index, reminders.length, setActiveReminder)} onClick={() => { setActiveReminder(index); setReminderCopyStatus("idle"); }}><span>{item.mark}</span><b>{item.label}</b><ArrowRight size={16}/></button>)}
           </div>
-          <AnimatePresence mode="wait"><motion.article className="w4-guide-note" key={activeReminder} role="tabpanel" initial={reduced ? false : { opacity: 0, x: 18 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -12 }} transition={{ duration: .3 }}>
+          <AnimatePresence mode="wait"><motion.article id="w4-reminder-panel" aria-labelledby={`w4-reminder-tab-${reminders[activeReminder].id}`} tabIndex={0} className="w4-guide-note" key={activeReminder} role="tabpanel" initial={reduced ? false : { opacity: 0, x: 18 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -12 }} transition={{ duration: .3 }}>
             <span className="w4-guide-kicker">FIELD NOTE · {reminders[activeReminder].mark}</span><div className="w4-guide-star">✦</div><h3>{reminders[activeReminder].title}</h3><p>{reminders[activeReminder].body}</p><div className="w4-guide-actions"><small>TAKE WHAT YOU NEED · LEAVE THE REST</small><button type="button" onClick={copyReminder} className="w4-copy-reminder">{reminderCopyStatus === "copied" ? <Check size={14}/> : <Copy size={14}/>} {reminderCopyStatus === "copied" ? "COPIED" : reminderCopyStatus === "error" ? "COPY UNAVAILABLE" : "KEEP THIS NOTE"}</button></div>
           </motion.article></AnimatePresence>
         </div>
