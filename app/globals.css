@@ -450,3 +450,25 @@ main{background:#05040c!important;color:#f4efff!important}
  .hero{background-image:linear-gradient(145deg,rgba(3,24,27,.82),rgba(4,39,41,.5)),url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1400&q=88")!important}
  .hero:after{background:linear-gradient(180deg,rgba(3,24,27,.16),rgba(3,24,27,.6) 52%,#041719 98%)!important}
 }
+
+
+/* WORLD 04 — PERSONALIZED OPENING FOR TEJASWINNI */
+.hero-copy{max-width:690px!important}
+.hero h1{font-size:clamp(54px,7.2vw,102px)!important;line-height:.96!important;letter-spacing:-.055em!important}
+.hero h1 em{display:inline-block;margin-top:9px;font-size:.66em!important;line-height:1.08!important;letter-spacing:.015em!important;color:#e4c58e!important;text-shadow:0 0 32px rgba(225,196,143,.16)!important}
+.hero-kicker{font-size:8px!important;letter-spacing:.23em!important;color:#e8c994!important}
+.hero-copy>p{max-width:520px!important;font-size:14px!important;line-height:2!important;color:#d9e5df!important}
+.hero-footnote{gap:22px!important;flex-wrap:wrap}
+.hero-tag b{letter-spacing:.16em!important}
+.hero-tag.tag-right b{color:#e8c994!important}
+@media(max-width:760px){
+ .hero{min-height:760px!important;padding:120px 7% 95px!important;align-items:center!important}
+ .hero-copy{max-width:100%!important;margin-top:20px!important}
+ .hero h1{font-size:clamp(48px,12vw,76px)!important;line-height:.98!important}
+ .hero h1 em{font-size:.64em!important;letter-spacing:0!important;margin-top:12px!important}
+ .hero-kicker{font-size:7px!important;letter-spacing:.16em!important}
+ .hero-copy>p{font-size:12px!important;max-width:330px!important}
+ .hero-footnote{gap:10px 16px!important;margin-top:42px!important;font-size:7px!important}
+ .hero-tag{bottom:42px!important}
+ .hero-tag.tag-right{right:7%!important}
+}
