@@ -90,20 +90,18 @@ function Dust() {
 }
 
 function WhimsyLayer() {
-  const motes = Array.from({ length: 18 }, (_, i) => ({
+  const motes = Array.from({ length: 11 }, (_, i) => ({
     left: (i * 47.3 + 8) % 100,
     top: (i * 31.7 + 6) % 100,
-    delay: (i % 7) * 0.8,
-    duration: 12 + (i % 6) * 2,
-    size: i % 4 === 0 ? 5 : 3,
+    delay: (i % 7) * 1.4,
+    duration: 18 + (i % 5) * 3,
+    size: i % 4 === 0 ? 2 : 1.5,
   }));
   return <div className="whimsy-layer" aria-hidden="true">
-    {motes.map((m, i) => <motion.i key={i} className={i % 5 === 0 ? "whimsy-mote petal" : "whimsy-mote"}
+    {motes.map((m, i) => <motion.i key={i} className="whimsy-mote"
       style={{ left: m.left + "%", top: m.top + "%", width: m.size, height: m.size }}
-      animate={{ y: [0, -34, -10, -48, 0], x: [0, i % 2 ? 16 : -14, 5, i % 2 ? -8 : 12, 0], opacity: [0, .85, .45, .9, 0], rotate: [0, 90, 180, 270, 360] }}
+      animate={{ y: [0, -18, -7, -25, 0], x: [0, i % 2 ? 7 : -6, 2, i % 2 ? -4 : 5, 0], opacity: [0, .35, .18, .42, 0] }}
       transition={{ duration: m.duration, delay: m.delay, repeat: Infinity, ease: "easeInOut" }} />)}
-    <motion.span className="whimsy-butterfly butterfly-one" animate={{ x: [0, 42, 18, -18, 0], y: [0, -24, 8, -30, 0], rotate: [-8, 12, -4, 8, -8] }} transition={{ duration: 19, repeat: Infinity, ease: "easeInOut" }}>🦋</motion.span>
-    <motion.span className="whimsy-butterfly butterfly-two" animate={{ x: [0, -30, 10, 28, 0], y: [0, 18, -20, 12, 0], rotate: [8, -10, 6, -8, 8] }} transition={{ duration: 23, delay: 3, repeat: Infinity, ease: "easeInOut" }}>🦋</motion.span>
   </div>;
 }
 
@@ -243,9 +241,9 @@ export default function Home() {
           <div className="companion-scene">
             <div className="moon-glow" /><div className="mini-planet planet-one" /><div className="mini-planet planet-two" />
             <div className="companion" onClick={() => { setCompanionMood(v => (v + 1) % 3); setCompanionSpark(v => v + 1); }} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { setCompanionMood(v => (v + 1) % 3); setCompanionSpark(v => v + 1); } }} aria-label="Interact with the little companion">
-              <div className="companion-antenna"><i /></div><div className="companion-body"><div className="companion-ear ear-left" /><div className="companion-ear ear-right" /><div className="companion-face"><i className={companionMood === 2 ? "blink" : ""} /><i className={companionMood === 2 ? "blink" : ""} /><span>{["⌣", "ᴗ", "♡"][companionMood]}</span></div><div className="companion-blush blush-left" /><div className="companion-blush blush-right" /></div><div className="companion-feet"><i /><i /></div>
+              <div className="companion-lumen"><i className="lumen-core" /><i className="lumen-wing wing-a" /><i className="lumen-wing wing-b" /><i className="lumen-trail" /></div>
             </div>
-            <AnimatePresence>{companionSpark > 0 && <motion.div key={companionSpark} className="companion-heartburst" initial={{ opacity: 0, scale: .4, y: 18 }} animate={{ opacity: [0, 1, 0], scale: [0.5, 1.2, 1.5], y: -72 }} transition={{ duration: 1.5 }}><span>♡</span><i>✦</i><b>✧</b></motion.div>}</AnimatePresence>
+            <AnimatePresence>{companionSpark > 0 && <motion.div key={companionSpark} className="companion-heartburst" initial={{ opacity: 0, scale: .4, y: 18 }} animate={{ opacity: [0, 1, 0], scale: [0.5, 1.2, 1.5], y: -72 }} transition={{ duration: 1.5 }}><span>✧</span><i>·</i><b>✧</b></motion.div>}</AnimatePresence>
             <div className="companion-shadow" /><span className="scene-caption">A SMALL FRIEND FROM SOMEWHERE BETWEEN THE STARS</span>
           </div>
           <div className="companion-note"><span className="eyebrow">YOUR LITTLE COMPANION · ALWAYS CURIOUS</span><h3>A little hello, just for you.</h3><p>{["I was keeping this little corner warm until you arrived. Take your time exploring.", "You found your way back! I saved a tiny starlight for this visit.", "I have a secret: the smallest details can make the biggest smiles."][companionMood]}</p><button className="outline-cta" onClick={() => setCompanionMood(v => (v + 1) % 3)}>SAY HELLO <Heart size={15} /></button><div className="hidden-discovery" onClick={() => setMessageOpen(true)} role="button" tabIndex={0} onKeyDown={e => e.key === "Enter" && setMessageOpen(true)}><Fingerprint size={17} /><span><b>PSST… A LITTLE SECRET</b><small>There&apos;s something tucked away for you.</small></span><ArrowRight size={15} /></div></div>
