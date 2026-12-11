@@ -413,3 +413,8 @@
   .w4-guide-actions{margin-top:28px!important}
   .w4-guide-actions small{color:#806a43!important}
 }
+
+
+/* Final transmission — copy or share the personal note */
+.w4-final-actions{position:relative;z-index:2;display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:24px 0 18px}
+@media(max-width:700px){.w4-final-actions{gap:8px}.w4-final-actions button{min-height:42px}}
