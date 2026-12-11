@@ -3,7 +3,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowDown, ArrowRight, ArrowUpRight, Compass, FileText, Heart, LockKeyhole, X } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Compass, FileText, Heart, LockKeyhole, Volume2, VolumeX, X } from "lucide-react";
 
 const values = [
   { id: "quiet-courage", name: "Quiet Courage", code: "01", symbol: "✦", line: "You don't have to be loud to be brave.", detail: "Steve Rogers never needed to be the loudest person in the room to stand for what mattered. There is a quieter courage in showing up, facing difficult days, and continuing in your own way. It deserves to be recognised too." },
@@ -22,6 +22,43 @@ const files = [
 export default function WorldFour() {
   const [activeValue, setActiveValue] = useState(0);
   const [shieldAwake, setShieldAwake] = useState(false);
+  const [soundEnabled, setSoundEnabled] = useState(true);
+
+  const playActivationSound = () => {
+    if (!soundEnabled || typeof window === "undefined") return;
+    const AudioContextClass = window.AudioContext || (window as typeof window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!AudioContextClass) return;
+    const ctx = new AudioContextClass();
+    const now = ctx.currentTime;
+    const master = ctx.createGain();
+    master.gain.setValueAtTime(0.0001, now);
+    master.gain.exponentialRampToValueAtTime(0.18, now + 0.08);
+    master.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
+    master.connect(ctx.destination);
+    const low = ctx.createOscillator();
+    const lowGain = ctx.createGain();
+    low.type = "sawtooth";
+    low.frequency.setValueAtTime(92, now);
+    low.frequency.exponentialRampToValueAtTime(38, now + 1.8);
+    lowGain.gain.setValueAtTime(.55, now);
+    lowGain.gain.exponentialRampToValueAtTime(.001, now + 2.1);
+    low.connect(lowGain); lowGain.connect(master); low.start(now); low.stop(now + 2.15);
+    const ring = ctx.createOscillator();
+    const ringGain = ctx.createGain();
+    ring.type = "sine";
+    ring.frequency.setValueAtTime(660, now + .12);
+    ring.frequency.exponentialRampToValueAtTime(220, now + 1.15);
+    ringGain.gain.setValueAtTime(.001, now);
+    ringGain.gain.linearRampToValueAtTime(.22, now + .14);
+    ringGain.gain.exponentialRampToValueAtTime(.001, now + 1.25);
+    ring.connect(ringGain); ringGain.connect(master); ring.start(now); ring.stop(now + 1.3);
+    window.setTimeout(() => { void ctx.close(); }, 2400);
+  };
+
+  const activateShield = () => {
+    setShieldAwake(v => !v);
+    playActivationSound();
+  };
   const [activeFile, setActiveFile] = useState<number | null>(null);
   const [finalNote, setFinalNote] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -58,10 +95,11 @@ export default function WorldFour() {
         </div>
         <motion.div className="w4-shield-stage" initial={reduced ? false : { opacity: 0, scale: .76, rotate: -18 }} animate={{ opacity: 1, scale: 1, rotate: [0, 1.4, 0], y: [0, -13, 0] }} transition={{ opacity: { duration: 1.1, delay: .15 }, scale: { duration: 1.1, delay: .15, ease: [.16, 1, .3, 1] }, rotate: { duration: 7, repeat: Infinity, ease: "easeInOut" }, y: { duration: 5.5, repeat: Infinity, ease: "easeInOut" } }}>
           <div className="w4-shield-aura" /><div className="w4-shield-orbit orbit-a" /><div className="w4-shield-orbit orbit-b" />
-          <button className={shieldAwake ? "w4-shield awake" : "w4-shield"} onClick={() => setShieldAwake(v => !v)} aria-label="Activate Captain's shield">
+          <button className={shieldAwake ? "w4-shield awake" : "w4-shield"} onClick={activateShield} aria-label="Activate Captain's shield">
             <span className="w4-shield-ring ring-one"/><span className="w4-shield-ring ring-two"/><span className="w4-shield-ring ring-three"/><span className="w4-shield-star">★</span>
           </button>
           <div className="w4-shield-caption"><span>{shieldAwake ? "SIGNAL ACTIVATED" : "VIBRANIUM ARTIFACT"}</span><i /> <span>CLICK TO ACTIVATE</span></div>
+          <button className="w4-sound-toggle" type="button" onClick={() => setSoundEnabled(v => !v)} aria-label={soundEnabled ? "Mute activation sound" : "Enable activation sound"}>{soundEnabled ? <Volume2 size={13}/> : <VolumeX size={13}/>} <span>SOUND {soundEnabled ? "ON" : "OFF"}</span></button>
           <AnimatePresence>{shieldAwake && <motion.div className="w4-shield-signal" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 10 }}>THE SYMBOL IS ONLY AS STRONG AS THE HEART BEHIND IT.</motion.div>}</AnimatePresence>
         </motion.div>
         <div className="w4-side-index">MARVEL-INSPIRED TRIBUTE <b>✦</b> 2026</div>
