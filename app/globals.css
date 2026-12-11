@@ -259,3 +259,16 @@
  .w4.shield-active .w4-mjolnir-atmosphere .bolt{animation:none;opacity:.85}
  .w4.shield-active .w4-shield{animation:none;filter:drop-shadow(0 0 38px #b8e1ff)}
 }
+
+
+/* Small accessible sound control beneath the shield instruction */
+.w4-sound-toggle{
+  position:absolute;bottom:-9%;left:50%;transform:translateX(-50%);
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:7px 11px;border:1px solid #d8e8f455;border-radius:30px;
+  color:#dbe7f1;background:#07182b99;font:8px var(--mono);
+  letter-spacing:.14em;cursor:pointer;transition:background .25s,border-color .25s,color .25s;
+}
+.w4-sound-toggle:hover{background:#b8dfff22;border-color:#b8dfffaa;color:#fff}
+.w4-sound-toggle svg{color:#b8dfff}
+@media(max-width:700px){.w4-sound-toggle{bottom:-12%;font-size:8px}}
