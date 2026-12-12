@@ -455,7 +455,7 @@
 
 
 /* World 04 — match the approved mobile reference composition */
-.w4-world-backdrop{z-index:0}
+.w4-world-backdrop{z-index:-1}
 .w4-bg-captain{object-position:center 18%;opacity:1;filter:saturate(.96) contrast(1.04)}
 .w4-bg-vignette{background:linear-gradient(180deg,rgba(3,10,19,.22),rgba(3,10,19,.34) 46%,rgba(3,10,19,.68))}
 .w4-nav{display:none}
