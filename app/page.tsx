@@ -105,7 +105,17 @@ export default function WorldFour(){
    </div><div className="quiet-foot"><span>FEEL WHAT YOU FEEL.</span><span>TAKE THE TIME YOU NEED.</span><span>YOU ARE STILL YOU.</span></div>
   </section>
 
-  <section className="w4x-voice" id="voice">
+  <motion.section className="w4x-admiration" id="admiration" initial={{opacity:0,y:35}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.15}} transition={{duration:.9}}>
+<div className="admiration-heading"><p className="kicker">A PORTRAIT IN THE QUALITIES I ADMIRE</p><h2>Not perfection.<br/><em>Just the real you.</em></h2><p>Admiration feels most honest when it makes room for the whole person — not an imagined version who is always smiling, always certain, or always strong.</p></div>
+<div className="admiration-gallery">
+<article className="admire-piece piece-large"><div className="piece-art art-voice"><span>01</span><div className="art-orbit">✳</div><small>HER VOICE</small></div><div className="piece-copy"><span>THE COURAGE TO CARE</span><h3>Conviction looks beautiful on you.</h3><p>The way you care about fairness and women's voices says something meaningful about what matters to you. Keep that part of yourself loud, thoughtful and free.</p></div></article>
+<article className="admire-piece"><div className="piece-art art-wisdom"><span>02</span><div className="art-moon">☾</div><small>HER PERSPECTIVE</small></div><div className="piece-copy"><span>QUIET MATURITY</span><h3>A thoughtful mind.</h3><p>There is something special about someone who makes space for perspective, growth and understanding.</p></div></article>
+<article className="admire-piece"><div className="piece-art art-heart"><span>03</span><div className="art-heart-shape">♡</div><small>HER HUMANITY</small></div><div className="piece-copy"><span>THE FREEDOM TO FEEL</span><h3>Every feeling belongs.</h3><p>You never need to hide a difficult day to prove that you are strong. Being human is not a flaw in your story.</p></div></article>
+<article className="admire-piece"><div className="piece-art art-growth"><span>04</span><div className="art-flower">❀</div><small>HER OWN JOURNEY</small></div><div className="piece-copy"><span>ALWAYS BECOMING</span><h3>Your pace. Your story.</h3><p>You are allowed to evolve, change your mind, protect your peace and choose the life that feels right to you.</p></div></article>
+</div>
+<div className="admiration-signoff"><span>✦</span><p>There is no need to be a hero every day.<br/><em>Being yourself is already worth celebrating.</em></p><span>✦</span></div>
+</motion.section>
+<section className="w4x-voice" id="voice">
    <div className="voice-art"><div className="voice-sun"/><div className="voice-horizon"/><div className="voice-quote">“</div><span>HER VOICE · HER CHOICES · HER WORLD</span></div>
    <div className="voice-content"><p className="kicker">05 / STANDING FOR WHAT MATTERS</p><h2>A voice that<br/><em>deserves to be heard.</em></h2><p>There is something admirable about caring enough to stand for fairness, to support other women, and to believe that respect should never be optional. Having a voice matters. So does knowing that your voice belongs to you.</p><div className="voice-principles"><div><span>01</span><b>Speak with conviction.</b></div><div><span>02</span><b>Make room for every voice.</b></div><div><span>03</span><b>Never shrink your values.</b></div></div></div>
   </section>
