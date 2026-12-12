@@ -292,3 +292,72 @@
   line-height:1.8;
  }
 }
+
+
+/* Refined opening type scale: editorial contrast, calmer tracking, cleaner rhythm. */
+.w4-ref-hero .w4-ref-kicker{
+ font-size:clamp(8px,.72vw,10px);
+ line-height:1.9;
+ letter-spacing:.23em;
+ font-weight:500;
+ color:#e3d3b1;
+ text-wrap:balance;
+}
+.w4-ref-hero .w4-ref-eyebrow{
+ margin:clamp(28px,4.5vh,48px) 0 18px;
+ font-size:clamp(9px,.78vw,11px);
+ letter-spacing:.24em;
+ line-height:1.8;
+ color:#d8d5cf;
+}
+.w4-ref-hero h1{
+ font-family:"DM Sans",Arial,sans-serif;
+ font-size:clamp(64px,9.1vw,122px);
+ font-weight:700;
+ letter-spacing:-.075em;
+ line-height:.86;
+ text-wrap:initial;
+}
+.w4-ref-hero h1 em{
+ display:inline-block;
+ margin-top:.12em;
+ font-family:"Playfair Display",Georgia,serif;
+ font-size:clamp(46px,7.5vw,94px);
+ font-weight:500;
+ font-style:italic;
+ letter-spacing:-.065em;
+ line-height:1.05;
+}
+.w4-ref-hero .w4-ref-lead{
+ max-width:590px;
+ margin:clamp(24px,3.6vh,38px) 0 32px;
+ font-family:"DM Sans",Arial,sans-serif;
+ font-size:clamp(15px,1.35vw,18px);
+ font-weight:400;
+ line-height:1.82;
+ letter-spacing:-.025em;
+ color:#e4e1dc;
+ text-wrap:pretty;
+}
+.w4-ref-hero .w4-ref-enter{
+ min-height:66px;
+ font-family:"DM Mono",monospace;
+ font-size:10px;
+ letter-spacing:.19em;
+ font-weight:500;
+}
+.w4-ref-hero .w4-ref-world{
+ letter-spacing:.2em;
+}
+.w4-ref-hero .w4-ref-world>span{
+ font-family:"Playfair Display",Georgia,serif;
+ font-size:25px;
+}
+@media(max-width:700px){
+ .w4-ref-hero .w4-ref-kicker{font-size:8px;letter-spacing:.16em;max-width:340px}
+ .w4-ref-hero .w4-ref-eyebrow{font-size:9px;letter-spacing:.17em;margin:27px 0 16px}
+ .w4-ref-hero h1{font-size:clamp(52px,12.4vw,74px);letter-spacing:-.07em;line-height:.9}
+ .w4-ref-hero h1 em{font-size:clamp(39px,9.5vw,57px);letter-spacing:-.065em;margin-top:.16em}
+ .w4-ref-hero .w4-ref-lead{font-size:15px;line-height:1.78;margin:24px 0 28px;letter-spacing:-.02em}
+ .w4-ref-hero .w4-ref-enter{font-size:9px;letter-spacing:.13em;min-height:62px;padding-left:16px}
+}
