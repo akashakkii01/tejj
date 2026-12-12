@@ -196,13 +196,12 @@ export default function WorldFour() {
   return (
     <main className={shieldAwake ? "w4 shield-active" : "w4"} id="top">
       <a className="w4-skip-link" href="#main-content">Skip to main content</a>
-      <div className="w4-mjolnir-atmosphere" aria-hidden="true"><span className="w4-storm-flare"/><span className="w4-hammer-head"/><span className="w4-hammer-handle"/><i className="bolt bolt-one"/><i className="bolt bolt-two"/><i className="bolt bolt-three"/></div>
       <div className="w4-world-backdrop" aria-hidden="true"><Image className="w4-bg-captain" src="/Moonlit%20Captain%20America%20Garden.png" alt="" fill priority unoptimized sizes="100vw" /><div className="w4-bg-vignette" /></div>
       <div className="w4-grain" aria-hidden="true" />
       <div className="w4-ambient" aria-hidden="true">{Array.from({ length: 22 }, (_, i) => <span key={i} style={{ "--i": i } as React.CSSProperties} />)}</div>
       <div className="w4-progress" role="progressbar" aria-label="Page reading progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={readingProgress} aria-valuetext={`${readingProgress}% of the page read`}><motion.span style={{ scaleX: smoothProgress }} /></div>
       <header className="w4-nav">
-        <a className="w4-brand" href="#top" aria-label="World 04 home"><span className="w4-brand-star">★</span><span>WORLD <b>04</b><small>THE STRENGTH WITHIN</small></span></a>
+        <a className="w4-brand" href="#top" aria-label="World 04 home"><span className="w4-brand-star">★</span><span>WORLD <b>04</b><small>THE STRENGTH I SEE IN YOU</small></span></a>
         <nav id="w4-main-navigation" className={menuOpen ? "w4-links open" : "w4-links"} aria-label="Main navigation">
           <a href="#legacy" onClick={() => setMenuOpen(false)}>STEVE'S INSPIRATION</a>
           <a href="#values" onClick={() => setMenuOpen(false)}>HER STRENGTH</a>
@@ -214,25 +213,16 @@ export default function WorldFour() {
       <section className="w4-hero" id="main-content" tabIndex={-1}>
         <div className="w4-hero-grid" aria-hidden="true" />
         <div className="w4-hero-copy">
+          <div className="w4-world-mark"><span>04</span><div><b>WORLD <strong>04</strong></b><small>THE STRENGTH I SEE IN YOU</small></div></div>
           <motion.div className="w4-classified" initial={reduced ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .7 }}>
-            <span className="w4-live-dot" /> A MESSAGE FOR TEJASWINNI <i /> EARTH-616
+            <span className="w4-live-dot" /> A LETTER IN THE FORM OF A WORLD <i /> FOR TEJASWINNI
           </motion.div>
-          <motion.p className="w4-eyebrow" initial={reduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .25 }}>A TRIBUTE TO THE STRENGTH SHE ALREADY HAS</motion.p>
-          <motion.h1 initial={reduced ? false : { opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .9, delay: .2 }}>THE STRENGTH<br/>I SEE IN <em>YOU.</em></motion.h1>
-          <motion.p className="w4-hero-lead" initial={reduced ? false : { opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .5 }}>Steve Rogers is your favourite for a reason. There is more to him than the shield — the person behind it matters most. And that is what this little world is about, Tejaswinni: the strength I see in you. The way you can be gentle and supportive, while still having a mind and a strength of your own. I hope you notice those things about yourself, too.</motion.p>
-          <motion.a className="w4-primary" href="#legacy" initial={reduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .8 }}>ENTER THE UNIVERSE <span><ArrowDown size={16}/></span></motion.a>
-          <div className="w4-hero-meta"><span>FILE NO. 04-616-TW</span><span>CREATED ESPECIALLY FOR TEJASWINNI</span></div>
+          <motion.p className="w4-eyebrow" initial={reduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .25 }}>INSPIRED BY A HERO YOU ADMIRE</motion.p>
+          <motion.h1 initial={reduced ? false : { opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .9, delay: .2 }}>THE STRENGTH<br/><em>I SEE IN YOU.</em></motion.h1>
+          <motion.p className="w4-hero-lead" initial={reduced ? false : { opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .5 }}>I didn’t want to send you another ordinary compliment. I wanted to build a place that feels like you deserve to be seen: thoughtful, strong in your own way, and never reduced to just one thing.</motion.p>
+          <motion.a className="w4-primary" href="#legacy" initial={reduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .8 }}>ENTER THIS LITTLE UNIVERSE <span><ArrowDown size={16}/></span></motion.a>
+          <div className="w4-hero-meta"><span>AN ORIGINAL WORLD · 04</span><span>MADE WITH ADMIRATION</span></div>
         </div>
-        <motion.div className="w4-shield-stage" initial={reduced ? false : { opacity: 0, scale: .76, rotate: -18 }} animate={{ opacity: 1, scale: 1, rotate: [0, 1.4, 0], y: [0, -13, 0] }} transition={{ opacity: { duration: 1.1, delay: .15 }, scale: { duration: 1.1, delay: .15, ease: [.16, 1, .3, 1] }, rotate: { duration: 7, repeat: Infinity, ease: "easeInOut" }, y: { duration: 5.5, repeat: Infinity, ease: "easeInOut" } }}>
-          <div className="w4-shield-aura" /><div className="w4-shield-orbit orbit-a" /><div className="w4-shield-orbit orbit-b" />
-          <button key={activationCount} type="button" className={shieldAwake ? "w4-shield awake" : "w4-shield"} onClick={activateShield} aria-pressed={shieldAwake} aria-label="Activate Captain's shield">
-            <span className="w4-shield-ring ring-one"/><span className="w4-shield-ring ring-two"/><span className="w4-shield-ring ring-three"/><span className="w4-shield-star">★</span>
-          </button>
-          <div className="w4-shield-caption"><span aria-live="polite" aria-atomic="true">{shieldAwake ? `SIGNAL ACTIVATED · ${String(activationCount).padStart(2, "0")}` : "VIBRANIUM ARTIFACT"}</span><i /> <span>{shieldAwake ? "TAP TO REPLAY SEQUENCE" : "CLICK TO ACTIVATE"}</span></div>
-          <button className="w4-sound-toggle" type="button" onClick={() => setSoundEnabled(v => !v)} aria-label={soundEnabled ? "Mute activation sound" : "Enable activation sound"}>{soundEnabled ? <Volume2 size={13}/> : <VolumeX size={13}/>} <span>SOUND {soundEnabled ? "ON" : "OFF"}</span></button>
-          <AnimatePresence>{shieldAwake && <motion.div className="w4-shield-signal" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 10 }}>THE SYMBOL IS ONLY AS STRONG AS THE HEART BEHIND IT.</motion.div>}</AnimatePresence>
-        </motion.div>
-        <div className="w4-side-index">MARVEL-INSPIRED TRIBUTE <b>✦</b> 2026</div>
       </section>
 
       <section className="w4-manifesto" id="legacy">
