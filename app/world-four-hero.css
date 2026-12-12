@@ -1215,3 +1215,17 @@
  .w4-ref-steve-scratch-frame{min-height:440px}
  .w4-ref-steve-scratch-frame .w4-ref-steve-touch-prompt{bottom:18%;font-size:7px;max-width:88%;white-space:normal}
 }
+
+/* The name sits beneath the scratch layer, so it appears only as the cover is rubbed away. */
+.w4-ref-steve-scratch-name{
+ position:absolute!important;z-index:4!important;left:50%;top:50%;
+ width:82%;transform:translate(-50%,-50%);
+ color:#fff0d3;text-align:center;
+ font:italic clamp(34px,4.2vw,58px)/1.1 "Playfair Display",Georgia,serif;
+ letter-spacing:-.045em;
+ text-shadow:0 3px 24px rgba(0,0,0,.78),0 0 28px rgba(231,201,141,.38);
+ pointer-events:none;
+}
+@media(max-width:760px){
+ .w4-ref-steve-scratch-name{font-size:clamp(34px,10vw,52px)}
+}
