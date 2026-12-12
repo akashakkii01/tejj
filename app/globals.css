@@ -443,3 +443,12 @@
 @media(hover:none){
   .w4-primary:hover,.w4-final-button:hover,.w4-copy-reminder:hover,.w4-share-reminder:hover,.w4-print-reminder:hover{transform:none}
 }
+
+
+/* Mobile: show the complete hero artwork instead of cropping it with cover */
+@media(max-width:700px){
+  .w4-bg-captain{
+    object-fit:contain;
+    object-position:center top;
+  }
+}
