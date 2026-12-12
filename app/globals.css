@@ -452,3 +452,96 @@
     object-position:center top;
   }
 }
+
+
+/* WORLD 04 — mobile-first hero composition pass
+   Keep the complete custom artwork visible while giving the message and
+   interactive shield their own deliberate space on narrow screens. */
+@media(max-width:700px){
+  .w4-hero{
+    min-height: min(1080px, max(900px, 150svh));
+    height:auto;
+    padding: calc(82px + env(safe-area-inset-top)) 7% 42px;
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    justify-content:flex-start;
+    gap:0;
+    isolation:isolate;
+    background:
+      linear-gradient(180deg,rgba(4,12,23,.48) 0%,rgba(4,12,23,.62) 39%,rgba(4,12,23,.18) 72%,rgba(4,12,23,.82) 100%);
+  }
+  .w4-world-backdrop{position:absolute;inset:0;z-index:-2;overflow:hidden;background:#071321}
+  .w4-bg-captain{
+    object-fit:contain;
+    object-position:center top;
+    opacity:.84;
+    filter:saturate(1.04) contrast(1.08);
+  }
+  .w4-bg-vignette{
+    position:absolute;inset:0;
+    background:
+      linear-gradient(180deg,#07132130 0%,#0713218c 42%,#07132135 68%,#071321d9 100%),
+      linear-gradient(90deg,#07132155,transparent 45%,#07132142);
+    pointer-events:none;
+  }
+  .w4-hero-copy{
+    width:100%;
+    max-width:520px;
+    margin:0 auto;
+    z-index:4;
+  }
+  .w4-classified{font-size:7px;letter-spacing:.13em;gap:8px;flex-wrap:wrap}
+  .w4-eyebrow{margin:clamp(26px,6svh,48px) 0 14px;font-size:8px;line-height:1.7}
+  .w4-hero h1{
+    max-width:100%;
+    font-size:clamp(64px,14.6vw,92px);
+    line-height:.86;
+    letter-spacing:-.035em;
+    text-wrap:balance;
+    text-shadow:0 4px 22px #000b,0 1px 2px #000;
+  }
+  .w4-hero-lead{
+    max-width:440px;
+    margin:19px 0 18px;
+    color:#e0e7ed;
+    font-size:clamp(12px,3.1vw,14px);
+    line-height:1.78;
+    text-shadow:0 2px 12px #000d;
+  }
+  .w4-primary{min-height:48px;gap:18px;padding-left:16px}
+  .w4-hero-meta{margin-top:23px;gap:9px 17px;line-height:1.7}
+  .w4-shield-stage{
+    position:relative;
+    top:auto;right:auto;bottom:auto;
+    translate:none;
+    width:min(76vw,390px);
+    max-width:100%;
+    margin:clamp(24px,5svh,48px) auto 0;
+    aspect-ratio:1;
+    opacity:1;
+    z-index:3;
+  }
+  .w4-shield{width:61%;touch-action:manipulation}
+  .w4-shield-orbit{inset:7%}
+  .w4-shield-orbit.orbit-b{inset:17%}
+  .w4-shield-caption{bottom:-1%;font-size:7px;white-space:nowrap}
+  .w4-sound-toggle{bottom:-13%;min-height:36px;padding:8px 12px}
+  .w4-shield-signal{bottom:-20%;max-width:290px;width:90%;font-size:7px}
+  .w4-hero-grid{opacity:.65}
+  .w4-side-index{display:none}
+}
+@media(max-width:390px){
+  .w4-hero{padding-left:6%;padding-right:6%;min-height:1020px}
+  .w4-hero h1{font-size:clamp(58px,14.4vw,68px)}
+  .w4-hero-lead{font-size:12px;line-height:1.72}
+  .w4-shield-stage{width:min(82vw,340px);margin-top:25px}
+  .w4-hero-meta{font-size:6.5px}
+  .w4-shield-signal{bottom:-19%}
+}
+@media(min-width:701px){
+  .w4-bg-vignette{position:absolute;inset:0;pointer-events:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .w4-shield-orbit{animation:none!important}
+}
