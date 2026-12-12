@@ -306,3 +306,28 @@
 @media(prefers-reduced-motion:reduce){
  .hero-image:before,.quiet-backdrop,.star-map:after{animation:none!important}
 }
+
+
+/* WORLD 04 — original little guardian character */
+.hero-art{isolation:isolate;overflow:visible}
+.hero-art:before{
+ content:"";position:absolute;inset:-5% -2% -8% 0;z-index:1;
+ background:url('/world04-guardian.svg') center 58%/contain no-repeat;
+ filter:drop-shadow(0 28px 42px #0008);
+ animation:guardianFloat 6.5s ease-in-out infinite;
+ pointer-events:none;
+}
+.hero-art .shield-aura,.hero-art .shield-orbit,.hero-art .shield-core,
+.hero-art .shield-label,.hero-art .hero-side-note{display:none!important}
+.hero-art:after{
+ content:"A LITTLE GUARDIAN";position:absolute;z-index:2;right:4%;bottom:4%;
+ font:8px var(--tech);letter-spacing:.2em;color:#e3c99a;
+ padding:10px 13px;border:1px solid #d8bd8b55;background:#0815229c;
+ backdrop-filter:blur(8px);
+}
+@keyframes guardianFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@media(max-width:700px){
+ .hero-art{width:min(88vw,440px)!important;right:2%!important;bottom:60px!important;top:auto!important}
+ .hero-art:before{inset:0}
+}
+@media(prefers-reduced-motion:reduce){.hero-art:before{animation:none}}
