@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect, useRef, type PointerEvent } from "react";
+import { useState, useEffect, type PointerEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { ArrowDown, ArrowUpRight, Compass, Heart, Moon, Sun, X } from "lucide-react";
 
@@ -24,7 +24,7 @@ const stars=[
 ];
 
 export default function WorldFour(){
- const [entered,setEntered]=useState(false);
+ const [entered,setEntered]=useState(true);
  const [activeQuality,setActiveQuality]=useState(0);
  const [activeNote,setActiveNote]=useState(0);
  const [revealedStars,setRevealedStars]=useState<string[]>([]);
