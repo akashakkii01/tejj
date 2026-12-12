@@ -361,3 +361,86 @@
  .w4-ref-hero .w4-ref-lead{font-size:15px;line-height:1.78;margin:24px 0 28px;letter-spacing:-.02em}
  .w4-ref-hero .w4-ref-enter{font-size:9px;letter-spacing:.13em;min-height:62px;padding-left:16px}
 }
+
+
+/* World 04 — editorial typography pass.
+   Keep the approved artwork and composition; give the opening a quieter,
+   more personal, letter-like voice. */
+.w4-ref-hero .w4-ref-world,
+.w4-ref-hero .w4-ref-world small,
+.w4-ref-hero .w4-ref-kicker,
+.w4-ref-hero .w4-ref-eyebrow,
+.w4-ref-hero .w4-ref-enter,
+.w4-ref-hero .w4-ref-hero-foot{
+  font-family:var(--mono),monospace;
+  letter-spacing:.12em;
+}
+.w4-ref-hero .w4-ref-kicker{
+  font-size:9px;
+  line-height:1.8;
+  letter-spacing:.16em;
+  color:#e4d5b7;
+  font-weight:400;
+}
+.w4-ref-hero .w4-ref-eyebrow{
+  margin:34px 0 17px;
+  font-size:10px;
+  letter-spacing:.18em;
+  color:#c9c5bd;
+  font-weight:400;
+}
+.w4-ref-hero h1{
+  font-family:"Barlow Condensed",sans-serif;
+  font-size:clamp(76px,9.4vw,128px);
+  font-weight:600;
+  letter-spacing:.005em;
+  line-height:.82;
+  text-shadow:0 5px 34px #0007;
+}
+.w4-ref-hero h1 em{
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:clamp(48px,6.8vw,88px);
+  font-weight:500;
+  font-style:italic;
+  letter-spacing:-.045em;
+  line-height:1.14;
+  color:#dfc99e;
+  margin-top:.13em;
+}
+.w4-ref-hero .w4-ref-lead{
+  max-width:490px;
+  margin:27px 0 30px;
+  font-family:"DM Sans",sans-serif;
+  font-size:clamp(15px,1.2vw,17px);
+  font-weight:400;
+  line-height:1.95;
+  letter-spacing:0;
+  color:#dedbd4;
+}
+.w4-ref-hero .w4-ref-enter{
+  min-height:60px;
+  font-size:9px;
+  font-weight:400;
+  letter-spacing:.14em;
+}
+.w4-ref-hero .w4-ref-world>span{
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:27px;
+  font-weight:500;
+  font-style:italic;
+}
+.w4-ref-hero .w4-ref-hero-foot{
+  font-size:8px;
+  letter-spacing:.13em;
+  color:#b4b8bb;
+}
+@media(max-width:700px){
+  .w4-ref-hero .w4-ref-world{margin-bottom:clamp(90px,15vh,132px)}
+  .w4-ref-hero .w4-ref-kicker{font-size:8px;letter-spacing:.12em;max-width:330px}
+  .w4-ref-hero .w4-ref-eyebrow{font-size:9px;letter-spacing:.14em;margin:25px 0 15px}
+  .w4-ref-hero h1{font-size:clamp(58px,14.5vw,86px);letter-spacing:0;line-height:.86}
+  .w4-ref-hero h1 em{font-size:clamp(40px,10.4vw,62px);letter-spacing:-.045em;line-height:1.13;margin-top:.12em}
+  .w4-ref-hero .w4-ref-lead{max-width:390px;font-size:14px;line-height:1.88;margin:22px 0 25px}
+  .w4-ref-hero .w4-ref-enter{font-size:8px;letter-spacing:.12em;min-height:58px}
+  .w4-ref-hero .w4-ref-hero-foot{font-size:7px;letter-spacing:.09em}
+}
