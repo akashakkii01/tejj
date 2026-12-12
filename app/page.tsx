@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./world-four-hero.css";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -32,13 +32,46 @@ const reminders = [
  ["WHEN YOU QUESTION YOURSELF","Remember what is already in you.","You have made it through days you once thought would be difficult. Give yourself credit for the things you have learned and the person you are becoming."],
  ["WHEN THE WORLD GETS LOUD","Trust your own compass.","Listen, learn, and stay open — but do not lose your own voice in the process. Your values, boundaries, hopes, and choices deserve room."]
 ];
-export default function WorldFour(){
+
+function HeroAtmosphere(){
+ const canvasRef=useRef<HTMLCanvasElement|null>(null);
+ useEffect(()=>{
+  const canvas=canvasRef.current;if(!canvas)return;
+  const ctx=canvas.getContext("2d");if(!ctx)return;
+  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const mobile=window.matchMedia("(max-width: 700px)").matches;
+  let width=0,height=0,frame=0,raf=0;
+  const pointer={x:-1000,y:-1000};
+  const stars=Array.from({length:mobile?38:76},()=>({x:Math.random(),y:Math.random(),r:.35+Math.random()*1.25,a:.2+Math.random()*.65,phase:Math.random()*6.28,speed:.25+Math.random()*.8}));
+  const petals=Array.from({length:mobile?5:12},()=>({x:Math.random(),y:Math.random(),size:4+Math.random()*7,rot:Math.random()*6.28,spin:(Math.random()-.5)*.012,fall:.00012+Math.random()*.0002,sway:Math.random()*6.28,depth:.4+Math.random()*.8}));
+  const resize=()=>{const rect=canvas.getBoundingClientRect();width=rect.width;height=rect.height;const dpr=Math.min(window.devicePixelRatio||1,1.5);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)};
+  const move=(e:PointerEvent)=>{const r=canvas.getBoundingClientRect();pointer.x=e.clientX-r.left;pointer.y=e.clientY-r.top};
+  const leave=()=>{pointer.x=-1000;pointer.y=-1000};
+  const draw=()=>{
+   frame++;ctx.clearRect(0,0,width,height);
+   for(const s of stars){const twinkle=reduced?1:.68+.32*Math.sin(frame*.018*s.speed+s.phase);const x=s.x*width,y=s.y*height;const dx=x-pointer.x,dy=y-pointer.y,dist=Math.hypot(dx,dy);const glow=dist<130?1+(1-dist/130)*1.8:1;
+    ctx.beginPath();ctx.fillStyle="rgba(255,239,205,"+(s.a*twinkle)+")";ctx.shadowBlur=dist<130?12*glow:5;ctx.shadowColor="#e9d2a0";ctx.arc(x,y,s.r*glow,0,Math.PI*2);ctx.fill();
+   }
+   ctx.shadowBlur=0;
+   for(const p of petals){p.y+=reduced?0:p.fall*p.depth;p.x+=reduced?0:Math.sin(frame*.008+p.sway)*.00035*p.depth;p.rot+=reduced?0:p.spin;if(p.y>1.04){p.y=-.05;p.x=Math.random()}
+    const x=p.x*width,y=p.y*height;ctx.save();ctx.translate(x,y);ctx.rotate(p.rot);ctx.scale(p.depth,p.depth);
+    const grad=ctx.createLinearGradient(-p.size,-p.size,p.size,p.size);grad.addColorStop(0,"rgba(255,224,205,.72)");grad.addColorStop(1,"rgba(205,151,139,.32)");ctx.fillStyle=grad;
+    ctx.beginPath();ctx.moveTo(0,-p.size);ctx.bezierCurveTo(p.size*1.2,-p.size*.35,p.size*.85,p.size*.75,0,p.size);ctx.bezierCurveTo(-p.size*.85,p.size*.75,-p.size*1.2,-p.size*.35,0,-p.size);ctx.fill();ctx.restore();
+   }
+   if(!reduced)raf=requestAnimationFrame(draw);
+  };
+  resize();draw();if(!reduced){window.addEventListener("resize",resize);canvas.addEventListener("pointermove",move);canvas.addEventListener("pointerleave",leave)}
+  return()=>{cancelAnimationFrame(raf);window.removeEventListener("resize",resize);canvas.removeEventListener("pointermove",move);canvas.removeEventListener("pointerleave",leave)};
+ },[]);
+ return <canvas ref={canvasRef} className="w4-ref-atmosphere" aria-hidden="true"/>;
+}
+\nexport default function WorldFour(){
  const [quality,setQuality]=useState(0),[note,setNote]=useState(0),[star,setStar]=useState(-1),[reminder,setReminder]=useState(0),[personalNote,setPersonalNote]=useState(false),[copied,setCopied]=useState(false);
  const reduced=useReducedMotion();
  const finalText="I made this little world because there are things about you that I genuinely admire and respect. Your maturity, the way you stand for what matters to you, your strength, and the fact that you can feel deeply and still keep being yourself. I hope you never feel that you have to be strong every second. You deserve patience on the difficult days, room to grow, and people who respect every side of you. You do not need a shield to be someone worth admiring. Keep being you. — A little world made with admiration";
  const copy=async()=>{try{await navigator.clipboard.writeText(finalText);setCopied(true)}catch{setCopied(false)}};
  return <main className="w4-ref" id="top">
-  <section className="w4-ref-hero"><Image className="w4-ref-hero-art" src="/Moonlit%20Captain%20America%20Garden.png" alt="" fill priority unoptimized sizes="100vw"/><div className="w4-ref-hero-shade"/><div className="w4-ref-hero-content">
+  <section className="w4-ref-hero"><Image className="w4-ref-hero-art" src="/Moonlit%20Captain%20America%20Garden.png" alt="" fill priority unoptimized sizes="100vw"/><HeroAtmosphere/><div className="w4-ref-hero-shade"/><div className="w4-ref-hero-content">
    <div className="w4-ref-world"><span>04</span><div>WORLD 04<small>THE STRENGTH I SEE IN YOU</small></div></div>
    <p className="w4-ref-kicker">✦ A LETTER IN THE FORM OF A WORLD ✦ FOR TEJASWINNI</p><p className="w4-ref-eyebrow">INSPIRED BY A HERO YOU ADMIRE</p>
    <h1>THE STRENGTH<br/><em>I SEE IN YOU.</em></h1><p className="w4-ref-lead">I didn’t want to send you another ordinary compliment. I wanted to build a place that feels like you deserve to be seen: thoughtful, strong in your own way, and never reduced to just one thing.</p>
