@@ -635,3 +635,98 @@
     letter-spacing:.14em;
   }
 }
+
+
+/* World 04 — respectful, editorial hero invitation. */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600&display=swap');
+
+.w4-ref-hero .w4-ref-enter{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:clamp(24px,4vw,58px);
+  min-width:min(310px,100%);
+  min-height:62px;
+  padding:8px 10px 8px 24px;
+  border:1px solid rgba(218,195,151,.72);
+  border-radius:2px;
+  background:linear-gradient(110deg,rgba(224,205,169,.96),rgba(197,166,116,.94));
+  color:#0a1a2a;
+  box-shadow:0 10px 34px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.4);
+  font-family:"Space Grotesk",sans-serif;
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:.17em;
+  transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s,background .45s,border-color .45s;
+}
+.w4-ref-hero .w4-ref-enter span{
+  display:grid;
+  place-items:center;
+  width:42px;
+  height:42px;
+  flex:0 0 42px;
+  border:1px solid rgba(10,26,42,.25);
+  border-radius:50%;
+  background:rgba(10,26,42,.07);
+  color:#102338;
+  transition:transform .45s,background .45s,color .45s;
+}
+.w4-ref-hero .w4-ref-enter:hover{
+  transform:translateY(-3px);
+  background:linear-gradient(110deg,#f0e6d1,#d7bd8e);
+  border-color:#f0dfbd;
+  box-shadow:0 16px 42px rgba(0,0,0,.3),0 0 28px rgba(218,195,151,.16);
+}
+.w4-ref-hero .w4-ref-enter:hover span{
+  transform:translateY(3px);
+  background:#102338;
+  color:#e8d7b7;
+}
+.w4-ref-hero .w4-ref-hero-foot{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:10px clamp(18px,3vw,38px);
+  margin-top:28px;
+}
+.w4-ref-hero .w4-ref-hero-foot span:first-child{
+  font-family:"DM Mono",monospace;
+  font-size:8px;
+  font-weight:400;
+  letter-spacing:.12em;
+  line-height:1.8;
+  color:#c9b58f;
+}
+.w4-ref-hero .w4-ref-hero-foot span:last-child{
+  font-family:"Cormorant Garamond",serif;
+  font-size:clamp(18px,1.55vw,22px);
+  font-style:italic;
+  font-weight:500;
+  letter-spacing:.015em;
+  line-height:1.25;
+  color:#f0e8da;
+  text-shadow:0 2px 18px rgba(0,0,0,.45);
+}
+@media(max-width:700px){
+  .w4-ref-hero .w4-ref-enter{
+    width:100%;
+    max-width:360px;
+    min-width:0;
+    min-height:58px;
+    padding-left:18px;
+    font-size:9px;
+    letter-spacing:.14em;
+  }
+  .w4-ref-hero .w4-ref-hero-foot{
+    align-items:flex-start;
+    flex-direction:column;
+    gap:7px;
+    margin-top:20px;
+  }
+  .w4-ref-hero .w4-ref-hero-foot span:first-child{font-size:7px;letter-spacing:.1em}
+  .w4-ref-hero .w4-ref-hero-foot span:last-child{font-size:19px;line-height:1.2}
+}
+@media(prefers-reduced-motion:reduce){
+  .w4-ref-hero .w4-ref-enter,.w4-ref-hero .w4-ref-enter span{transition:none!important}
+}
