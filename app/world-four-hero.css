@@ -1126,3 +1126,31 @@
  .w4-ref-steve-seal{right:0!important;top:5%!important}
  .w4-ref-steve-sidecode{right:0!important}
 }
+
+
+/* WORLD 04 / COMPOSITION CORRECTION — force the chapter content into a true centered two-column grid. */
+.w4-ref-steve{display:block!important;padding-left:clamp(24px,6vw,96px)!important;padding-right:clamp(24px,6vw,96px)!important}
+.w4-ref-steve-topline,.w4-ref-steve-footer{width:min(1180px,100%)!important;max-width:1180px!important;margin-left:auto!important;margin-right:auto!important}
+.w4-ref-steve-stage{
+ display:grid!important;
+ grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)!important;
+ gap:clamp(36px,5vw,82px)!important;
+ width:min(1180px,100%)!important;
+ max-width:1180px!important;
+ margin:0 auto!important;
+ padding:0!important;
+ align-items:center!important;
+ justify-items:stretch!important;
+}
+.w4-ref-steve-copy{grid-column:1!important;grid-row:1!important;justify-self:stretch!important;align-self:center!important;width:100%!important;max-width:570px!important;min-width:0!important}
+.w4-ref-steve-copy h2{max-width:570px!important;width:100%!important;font-size:clamp(64px,6.1vw,94px)!important;line-height:.9!important;letter-spacing:-.045em!important;overflow-wrap:normal!important;word-break:normal!important}
+.w4-ref-steve-visual{grid-column:2!important;grid-row:1!important;justify-self:stretch!important;align-self:center!important;width:100%!important;height:clamp(500px,46vw,640px)!important;min-height:0!important;max-height:640px!important;margin:0!important}
+.w4-ref-steve-image-frame{inset:2% 7% 3% 5%!important}
+.w4-ref-steve-image-frame img{object-fit:cover!important;object-position:50% 25%!important}
+@media(max-width:760px){
+ .w4-ref-steve{padding:34px 6% 38px!important}
+ .w4-ref-steve-stage{grid-template-columns:minmax(0,1fr)!important;gap:26px!important;width:100%!important}
+ .w4-ref-steve-copy{grid-column:1!important;grid-row:1!important;max-width:none!important}
+ .w4-ref-steve-copy h2{font-size:clamp(54px,13vw,78px)!important;max-width:100%!important}
+ .w4-ref-steve-visual{grid-column:1!important;grid-row:2!important;width:100%!important;height:clamp(420px,118vw,560px)!important;max-height:560px!important}
+}
