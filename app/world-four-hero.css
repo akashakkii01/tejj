@@ -245,3 +245,50 @@
   animation:none!important;transition:none!important
  }
 }
+
+
+/* World 04 opening typography — match the approved reference composition. */
+.w4-ref-hero .w4-ref-world,
+.w4-ref-hero .w4-ref-world small,
+.w4-ref-hero .w4-ref-kicker,
+.w4-ref-hero .w4-ref-eyebrow,
+.w4-ref-hero .w4-ref-enter,
+.w4-ref-hero .w4-ref-hero-foot{
+ font-family:var(--mono,"DM Mono"),monospace;
+}
+.w4-ref-hero h1{
+ font-family:var(--sans,"DM Sans"),Arial,sans-serif;
+ font-weight:800;
+ letter-spacing:-.065em;
+ line-height:.91;
+}
+.w4-ref-hero h1 em{
+ font-family:var(--serif,"Playfair Display"),Georgia,serif;
+ font-style:italic;
+ font-weight:600;
+ letter-spacing:-.06em;
+ line-height:1.08;
+}
+.w4-ref-hero .w4-ref-lead{
+ font-family:var(--sans,"DM Sans"),Arial,sans-serif;
+ font-weight:400;
+ letter-spacing:-.018em;
+ line-height:1.85;
+}
+.w4-ref-hero .w4-ref-enter{
+ font-weight:500;
+}
+@media(max-width:700px){
+ .w4-ref-hero h1{
+  font-size:clamp(50px,12.6vw,76px);
+  line-height:.94;
+ }
+ .w4-ref-hero h1 em{
+  font-size:clamp(37px,9.8vw,59px);
+  line-height:1.08;
+ }
+ .w4-ref-hero .w4-ref-lead{
+  font-size:clamp(14px,3.8vw,17px);
+  line-height:1.8;
+ }
+}
