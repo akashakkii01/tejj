@@ -37,7 +37,8 @@ export default function WorldFour(){
  const [pointer,setPointer]=useState({x:0,y:0});
  const [menuOpen,setMenuOpen]=useState(false);
  const [collected,setCollected]=useState<number[]>([]);
- const [activeReminder,setActiveReminder]=useState(0);\n const [bouquet,setBouquet]=useState<string[]>([]);
+ const [activeReminder,setActiveReminder]=useState(0);
+ const [bouquet,setBouquet]=useState<string[]>([]);
  const reduced=useReducedMotion();
  const {scrollYProgress}=useScroll();
  const progress=useSpring(scrollYProgress,{stiffness:90,damping:24,mass:.25});
