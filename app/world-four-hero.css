@@ -1202,3 +1202,16 @@
  .w4-ref-steve-touch-prompt{bottom:14%;font-size:6px;letter-spacing:.12em;padding:8px 10px;max-width:90%}
 }
 @media(prefers-reduced-motion:reduce){.w4-ref-steve-touch-glow{animation:none}}
+
+/* World 04 — scratch-to-reveal portrait, tuned for touch screens. */
+.w4-ref-steve-scratch-frame{touch-action:pan-y}
+.w4-ref-steve-scratch-frame>img{pointer-events:none!important;object-fit:cover;object-position:center}
+.w4-ref-steve-scratch-frame .w4-ref-steve-image-shade{z-index:1;pointer-events:none}
+.w4-ref-steve-scratch-canvas{position:absolute;z-index:5;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair;-webkit-user-select:none;user-select:none}
+.w4-ref-steve-scratch-canvas:active{cursor:grabbing}
+.w4-ref-steve-scratch-frame .w4-ref-steve-touch-prompt{z-index:7;bottom:18%;border-color:rgba(229,198,145,.8);background:rgba(7,23,37,.82);box-shadow:0 5px 24px #0006;letter-spacing:.15em}
+.w4-ref-steve-scratch-frame .w4-ref-steve-image-caption{z-index:7}
+@media(max-width:760px){
+ .w4-ref-steve-scratch-frame{min-height:440px}
+ .w4-ref-steve-scratch-frame .w4-ref-steve-touch-prompt{bottom:18%;font-size:7px;max-width:88%;white-space:normal}
+}
