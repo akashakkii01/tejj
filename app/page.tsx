@@ -49,7 +49,7 @@ export default function WorldFour(){
   <motion.div className="w4x-progress" style={{scaleX:progress}}/><div className="w4x-noise"/><div className="w4x-grain"/>
   <header className="w4x-nav">
    <a className="w4x-brand" href="#top"><span className="brand-mark">04</span><span>WORLD <b>04</b><small>THE STRENGTH I SEE IN YOU</small></span></a>
-   <nav className={menuOpen?"w4x-links open":"w4x-links"}><a href="#story" onClick={()=>setMenuOpen(false)}>THE INSPIRATION</a><a href="#constellation" onClick={()=>setMenuOpen(false)}>HER CONSTELLATION</a><a href="#quiet" onClick={()=>setMenuOpen(false)}>THE QUIETER DAYS</a><a href="#finale" onClick={()=>setMenuOpen(false)}>THE DEDICATION</a></nav>
+   <nav className={menuOpen?"w4x-links open":"w4x-links"}><a href="#story" onClick={()=>setMenuOpen(false)}>THE INSPIRATION</a><a href="#garden" onClick={()=>setMenuOpen(false)}>THE LITTLE GARDEN</a><a href="#constellation" onClick={()=>setMenuOpen(false)}>HER CONSTELLATION</a><a href="#quiet" onClick={()=>setMenuOpen(false)}>THE QUIETER DAYS</a><a href="#finale" onClick={()=>setMenuOpen(false)}>THE DEDICATION</a></nav>
    <button className="w4x-menu" onClick={()=>setMenuOpen(v=>!v)} aria-label="Toggle navigation"><Compass size={18}/></button>
   </header>
   <section className="w4x-hero" onPointerMove={handlePointer}>
