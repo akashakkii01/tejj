@@ -1154,3 +1154,18 @@
  .w4-ref-steve-copy h2{font-size:clamp(54px,13vw,78px)!important;max-width:100%!important}
  .w4-ref-steve-visual{grid-column:1!important;grid-row:2!important;width:100%!important;height:clamp(420px,118vw,560px)!important;max-height:560px!important}
 }
+
+
+/* PERSONAL TOUCH — understated details that connect the tribute to her. */
+.w4-ref-steve-copy .w4-ref-overline{color:#e2c58e!important}
+.w4-ref-steve-copy>p:not(.w4-ref-overline):not(.w4-ref-steve-lead){max-width:510px!important}
+.w4-ref-steve-seal{cursor:pointer!important;font-family:inherit!important;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s,background .45s!important}
+.w4-ref-steve-seal:hover{transform:rotate(0deg) scale(1.045)!important}
+.w4-ref-steve-seal.is-lit{transform:rotate(0deg) scale(1.08)!important;background:#d7bd8d!important;color:#0b2031!important;box-shadow:0 0 0 9px #d7bd8d20,0 0 38px #d7bd8d65!important}
+.w4-ref-steve-seal:focus-visible{outline:2px solid #f0dfbd!important;outline-offset:7px}
+.w4-ref-steve-afterword{width:min(1180px,100%);margin:19px auto 0;text-align:center;color:#8fa1a9;font:600 7px/1.8 "Manrope",sans-serif;letter-spacing:.2em}
+.w4-ref-steve-afterword span{display:inline-block;margin:0 12px;color:#d7bd8d;font-size:12px}
+@media(max-width:760px){
+ .w4-ref-steve-afterword{font-size:6px;letter-spacing:.13em;line-height:2.1;margin-top:14px}
+ .w4-ref-steve-afterword span{margin:0 6px}
+}
