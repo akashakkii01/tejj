@@ -65,7 +65,8 @@ function HeroAtmosphere(){
  },[]);
  return <canvas ref={canvasRef} className="w4-ref-atmosphere" aria-hidden="true"/>;
 }
-\nexport default function WorldFour(){
+
+export default function WorldFour(){
  const [quality,setQuality]=useState(0),[note,setNote]=useState(0),[star,setStar]=useState(-1),[reminder,setReminder]=useState(0),[personalNote,setPersonalNote]=useState(false),[copied,setCopied]=useState(false);
  const reduced=useReducedMotion();
  const finalText="I made this little world because there are things about you that I genuinely admire and respect. Your maturity, the way you stand for what matters to you, your strength, and the fact that you can feel deeply and still keep being yourself. I hope you never feel that you have to be strong every second. You deserve patience on the difficult days, room to grow, and people who respect every side of you. You do not need a shield to be someone worth admiring. Keep being you. — A little world made with admiration";
