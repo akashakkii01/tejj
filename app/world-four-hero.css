@@ -1,0 +1,49 @@
+/* World 04 hero polish — effects are intentionally limited to the opening section. */
+.w4-ref-hero{isolation:isolate}
+.w4-ref-hero::before{
+ content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+ background-image:
+ radial-gradient(1.5px 1.5px at 12% 18%,#fff8 45%,transparent 70%),
+ radial-gradient(1px 1px at 44% 12%,#f7e7c9bb 45%,transparent 70%),
+ radial-gradient(1.5px 1.5px at 68% 17%,#fff9 45%,transparent 70%),
+ radial-gradient(1px 1px at 87% 31%,#f7e7c9bb 45%,transparent 70%),
+ radial-gradient(1px 1px at 31% 42%,#fff8 45%,transparent 70%),
+ radial-gradient(1.5px 1.5px at 8% 72%,#f7e7c9aa 45%,transparent 70%),
+ radial-gradient(1px 1px at 58% 78%,#fff8 45%,transparent 70%),
+ radial-gradient(1px 1px at 94% 82%,#f7e7c9aa 45%,transparent 70%);
+ opacity:.48;animation:w4HeroStars 7s ease-in-out infinite alternate
+}
+.w4-ref-hero::after{
+ content:"✧";position:absolute;z-index:1;pointer-events:none;left:47%;top:19%;
+ color:#f2d9a8;font:20px Georgia,serif;text-shadow:0 0 12px #f2d9a8,0 0 30px #f2d9a888;
+ animation:w4HeroDrift 11s ease-in-out infinite
+}
+.w4-ref-hero-content>*{animation:w4HeroReveal .9s both}
+.w4-ref-world{animation-delay:.08s}
+.w4-ref-kicker{animation-delay:.18s}
+.w4-ref-eyebrow{animation-delay:.28s}
+.w4-ref-hero h1{animation-delay:.38s}
+.w4-ref-lead{animation-delay:.5s}
+.w4-ref-enter{animation-delay:.62s;transition:background .3s,color .3s,transform .3s}
+.w4-ref-enter:hover{background:#ddc79d;color:#102338;transform:translateY(-2px)}
+.w4-ref-enter:hover span{background:#102338;color:#ddc79d}
+.w4-ref-hero-art{transform:scale(1.015);animation:w4HeroImage 18s ease-in-out infinite alternate;will-change:transform}
+.w4-ref-hero-shade{background:linear-gradient(90deg,#061321f2 0%,#061321b8 47%,#06132130 100%),linear-gradient(0deg,#061321a8 0%,transparent 58%);pointer-events:none}
+@keyframes w4HeroStars{from{opacity:.25}to{opacity:.68}}
+@keyframes w4HeroDrift{0%,100%{transform:translate3d(0,0,0) rotate(0);opacity:.45}50%{transform:translate3d(22px,34px,0) rotate(35deg);opacity:1}}
+@keyframes w4HeroReveal{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@keyframes w4HeroImage{from{transform:scale(1.015)}to{transform:scale(1.065)}}
+@media(max-width:700px){
+ .w4-ref-hero{min-height:100svh;padding:24px 7% 42px;align-items:flex-start}
+ .w4-ref-hero-art{object-fit:cover;object-position:66% 18%;transform:none;animation:none}
+ .w4-ref-hero-shade{background:linear-gradient(180deg,#06132122 0%,#06132152 28%,#061321df 59%,#061321f5 100%)}
+ .w4-ref-hero::before{opacity:.3}
+ .w4-ref-hero::after{left:82%;top:17%;font-size:17px}
+ .w4-ref-world{margin-bottom:clamp(90px,15vh,132px)}
+ .w4-ref-hero h1{font-size:clamp(50px,12.6vw,76px)}
+ .w4-ref-hero h1 em{font-size:clamp(37px,9.8vw,59px);white-space:normal}
+ .w4-ref-lead{max-width:470px}
+}
+@media(prefers-reduced-motion:reduce){
+ .w4-ref-hero::before,.w4-ref-hero::after,.w4-ref-hero-art,.w4-ref-hero-content>*{animation:none!important}
+}
