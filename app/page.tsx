@@ -106,8 +106,8 @@ export default function WorldFour(){
  const copy=async()=>{try{await navigator.clipboard.writeText(finalText);setCopied(true)}catch{setCopied(false)}};
  return <main className="w4-ref" id="top">
   <section className="w4-ref-hero"><Image className="w4-ref-hero-art" src="/Moonlit%20Captain%20America%20Garden.png" alt="" fill priority unoptimized sizes="100vw"/><HeroAtmosphere/><div className="w4-ref-hero-shade"/><div className="w4-ref-hero-content">
-   <div className="w4-ref-world"><span>04</span><div>WORLD 04<small>THE STRENGTH I SEE IN YOU</small></div></div>
-   <p className="w4-ref-kicker">✦ A LETTER IN THE FORM OF A WORLD ✦ FOR TEJASWINNI</p><p className="w4-ref-eyebrow">INSPIRED BY A HERO YOU ADMIRE</p>
+   <div className="w4-ref-world"><span>04</span><div>WORLD 04<small>A LITTLE TRIBUTE TO YOU</small></div></div>
+   <p className="w4-ref-kicker">A LITTLE WORLD, MADE WITH ADMIRATION</p><p className="w4-ref-eyebrow">INSPIRED BY THE HERO YOU ADMIRE</p>
    <h1><span className="w4-ref-title-main">THE STRENGTH</span><br/><em>I SEE IN YOU.</em></h1><p className="w4-ref-lead">I made this little world because a simple compliment didn’t feel like enough. I wanted to celebrate the person you are — your thoughtful mind, your maturity, your strength, and the quiet ways you stay true to yourself. Not as an ideal to live up to, but as someone worthy of being appreciated exactly as she is.</p>
    <a className="w4-ref-enter" href="#steve">ENTER THIS LITTLE UNIVERSE <span><ArrowDown size={17}/></span></a><div className="w4-ref-hero-foot"><span>MADE ONE DETAIL AT A TIME</span><span>A LITTLE WORLD, JUST FOR YOU</span></div>
   </div></section>
