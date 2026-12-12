@@ -83,6 +83,25 @@ function HeroAtmosphere(){
 export default function WorldFour(){
  const [quality,setQuality]=useState(0),[note,setNote]=useState(0),[star,setStar]=useState(-1),[reminder,setReminder]=useState(0),[personalNote,setPersonalNote]=useState(false),[copied,setCopied]=useState(false);
  const reduced=useReducedMotion();
+ useEffect(()=>{
+  const root=document.querySelector(".w4-ref");if(!root)return;
+  const sections=Array.from(root.querySelectorAll<HTMLElement>("section"));
+  const observer=new IntersectionObserver(entries=>{
+   entries.forEach(entry=>{
+    if(entry.isIntersecting){entry.target.classList.add("w4-in-view");observer.unobserve(entry.target)}
+   });
+  },{threshold:.12,rootMargin:"0px 0px -7% 0px"});
+  sections.forEach(section=>observer.observe(section));
+  const onPointer=(event:PointerEvent)=>{
+   if(window.matchMedia("(pointer:fine)").matches){
+    const bounds=root.getBoundingClientRect();
+    root.style.setProperty("--w4-pointer-x",((event.clientX-bounds.left)/Math.max(bounds.width,1)*100)+"%");
+    root.style.setProperty("--w4-pointer-y",((event.clientY-bounds.top)/Math.max(bounds.height,1)*100)+"%");
+   }
+  };
+  root.addEventListener("pointermove",onPointer,{passive:true});
+  return()=>{observer.disconnect();root.removeEventListener("pointermove",onPointer)};
+ },[]);
  const finalText="I made this little world because there are things about you that I genuinely admire and respect. Your maturity, the way you stand for what matters to you, your strength, and the fact that you can feel deeply and still keep being yourself. I hope you never feel that you have to be strong every second. You deserve patience on the difficult days, room to grow, and people who respect every side of you. You do not need a shield to be someone worth admiring. Keep being you. — A little world made with admiration";
  const copy=async()=>{try{await navigator.clipboard.writeText(finalText);setCopied(true)}catch{setCopied(false)}};
  return <main className="w4-ref" id="top">
