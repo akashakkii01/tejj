@@ -84,7 +84,7 @@ export default function WorldFour(){
  const [quality,setQuality]=useState(0),[note,setNote]=useState(0),[star,setStar]=useState(-1),[reminder,setReminder]=useState(0),[personalNote,setPersonalNote]=useState(false),[copied,setCopied]=useState(false);
  const reduced=useReducedMotion();
  useEffect(()=>{
-  const root=document.querySelector(".w4-ref");if(!root)return;
+  const root=document.querySelector<HTMLElement>(".w4-ref");if(!root)return;
   const sections=Array.from(root.querySelectorAll<HTMLElement>("section"));
   const observer=new IntersectionObserver(entries=>{
    entries.forEach(entry=>{
