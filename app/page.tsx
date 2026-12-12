@@ -39,31 +39,45 @@ function HeroAtmosphere(){
   const canvas=canvasRef.current;if(!canvas)return;
   const ctx=canvas.getContext("2d");if(!ctx)return;
   const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const mobile=window.matchMedia("(max-width: 700px)").matches;
-  let width=0,height=0,frame=0,raf=0;
-  const pointer={x:-1000,y:-1000};
-  const stars=Array.from({length:mobile?38:76},()=>({x:Math.random(),y:Math.random(),r:.35+Math.random()*1.25,a:.2+Math.random()*.65,phase:Math.random()*6.28,speed:.25+Math.random()*.8}));
-  const petals=Array.from({length:mobile?5:12},()=>({x:Math.random(),y:Math.random(),size:4+Math.random()*7,rot:Math.random()*6.28,spin:(Math.random()-.5)*.012,fall:.00012+Math.random()*.0002,sway:Math.random()*6.28,depth:.4+Math.random()*.8}));
-  const resize=()=>{const rect=canvas.getBoundingClientRect();width=rect.width;height=rect.height;const dpr=Math.min(window.devicePixelRatio||1,1.5);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)};
-  const move=(e:PointerEvent)=>{const r=canvas.getBoundingClientRect();pointer.x=e.clientX-r.left;pointer.y=e.clientY-r.top};
-  const leave=()=>{pointer.x=-1000;pointer.y=-1000};
+  let width=0,height=0,frame=0,raf=0,dpr=1;
+  const pointer={x:-1000,y:-1000,tx:-1000,ty:-1000};
+  const rand=(a:number,b:number)=>a+Math.random()*(b-a);
+  const stars=Array.from({length:window.innerWidth<700?92:170},()=>({x:Math.random(),y:Math.random(),r:rand(.35,1.5),a:rand(.18,.82),phase:rand(0,6.28),speed:rand(.35,1.4)}));
+  const motes=Array.from({length:window.innerWidth<700?34:68},()=>({x:Math.random(),y:Math.random(),r:rand(1,3.2),vx:rand(-.00022,.00022),vy:rand(-.00042,-.00008),phase:rand(0,6.28),hue:Math.random()>.5?38:345}));
+  const petals=Array.from({length:window.innerWidth<700?13:25},()=>({x:Math.random(),y:Math.random(),size:rand(3,8),rot:rand(0,6.28),spin:rand(-.014,.014),fall:rand(.00016,.00042),sway:rand(0,6.28),depth:rand(.45,1.2)}));
+  const comets=Array.from({length:3},()=>({x:rand(-.4,.8),y:rand(.05,.55),life:rand(0,1),speed:rand(.002,.004),len:rand(55,125)}));
+  const resize=()=>{const r=canvas.getBoundingClientRect();width=r.width;height=r.height;dpr=Math.min(devicePixelRatio||1,1.6);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)};
+  const move=(e:PointerEvent)=>{const r=canvas.getBoundingClientRect();pointer.tx=e.clientX-r.left;pointer.ty=e.clientY-r.top};
+  const leave=()=>{pointer.tx=-1000;pointer.ty=-1000};
   const draw=()=>{
-   frame++;ctx.clearRect(0,0,width,height);
-   for(const s of stars){const twinkle=reduced?1:.68+.32*Math.sin(frame*.018*s.speed+s.phase);const x=s.x*width,y=s.y*height;const dx=x-pointer.x,dy=y-pointer.y,dist=Math.hypot(dx,dy);const glow=dist<130?1+(1-dist/130)*1.8:1;
-    ctx.beginPath();ctx.fillStyle="rgba(255,239,205,"+(s.a*twinkle)+")";ctx.shadowBlur=dist<130?12*glow:5;ctx.shadowColor="#e9d2a0";ctx.arc(x,y,s.r*glow,0,Math.PI*2);ctx.fill();
+   frame++;pointer.x+=(pointer.tx-pointer.x)*.045;pointer.y+=(pointer.ty-pointer.y)*.045;ctx.clearRect(0,0,width,height);
+   // Fine star field with connected glints near the pointer.
+   const points:{x:number,y:number}[]=[];
+   for(const s of stars){const x=s.x*width,y=s.y*height,tw=reduced?1:.58+.42*Math.sin(frame*.022*s.speed+s.phase),dx=x-pointer.x,dy=y-pointer.y,d=Math.hypot(dx,dy),boost=d<155?1+(1-d/155)*2.5:1;
+    ctx.beginPath();ctx.fillStyle="rgba(255,239,211,"+(s.a*tw)+")";ctx.shadowBlur=5*boost;ctx.shadowColor="#f4d8a6";ctx.arc(x,y,s.r*boost,0,Math.PI*2);ctx.fill();if(d<145)points.push({x,y});
    }
    ctx.shadowBlur=0;
-   for(const p of petals){p.y+=reduced?0:p.fall*p.depth;p.x+=reduced?0:Math.sin(frame*.008+p.sway)*.00035*p.depth;p.rot+=reduced?0:p.spin;if(p.y>1.04){p.y=-.05;p.x=Math.random()}
-    const x=p.x*width,y=p.y*height;ctx.save();ctx.translate(x,y);ctx.rotate(p.rot);ctx.scale(p.depth,p.depth);
-    const grad=ctx.createLinearGradient(-p.size,-p.size,p.size,p.size);grad.addColorStop(0,"rgba(255,224,205,.72)");grad.addColorStop(1,"rgba(205,151,139,.32)");ctx.fillStyle=grad;
-    ctx.beginPath();ctx.moveTo(0,-p.size);ctx.bezierCurveTo(p.size*1.2,-p.size*.35,p.size*.85,p.size*.75,0,p.size);ctx.bezierCurveTo(-p.size*.85,p.size*.75,-p.size*1.2,-p.size*.35,0,-p.size);ctx.fill();ctx.restore();
+   if(points.length>1){for(let i=0;i<Math.min(points.length,18);i++){const a=points[i],b=points[(i+5)%points.length];ctx.beginPath();ctx.strokeStyle="rgba(236,211,166,.12)";ctx.lineWidth=.7;ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}}
+   // Floating fireflies and warm drifting embers.
+   for(const m of motes){if(!reduced){m.x+=m.vx+Math.sin(frame*.012+m.phase)*.00012;m.y+=m.vy;if(m.y<-.03||m.x<-.03||m.x>1.03){m.x=Math.random();m.y=1.03}}
+    const x=m.x*width,y=m.y*height,pulse=.45+.55*Math.sin(frame*.035+m.phase),g=ctx.createRadialGradient(x,y,0,x,y,m.r*8);g.addColorStop(0,m.hue===38?"rgba(255,221,151,.95)":"rgba(255,190,202,.8)");g.addColorStop(1,"rgba(255,207,160,0)");ctx.fillStyle=g;ctx.globalAlpha=.35+pulse*.55;ctx.beginPath();ctx.arc(x,y,m.r*8,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
    }
+   // Petals float at different depths with a gentle spiral.
+   for(const p of petals){if(!reduced){p.y+=p.fall*p.depth;p.x+=Math.sin(frame*.009+p.sway)*.00048*p.depth;p.rot+=p.spin;if(p.y>1.06){p.y=-.06;p.x=Math.random()}}
+    const x=p.x*width,y=p.y*height;ctx.save();ctx.translate(x,y);ctx.rotate(p.rot);ctx.scale(p.depth,p.depth);const grad=ctx.createLinearGradient(-p.size,-p.size,p.size,p.size);grad.addColorStop(0,"rgba(255,231,213,.9)");grad.addColorStop(1,"rgba(196,132,145,.25)");ctx.fillStyle=grad;ctx.shadowBlur=9;ctx.shadowColor="#f4c5bc";ctx.beginPath();ctx.moveTo(0,-p.size);ctx.bezierCurveTo(p.size*1.25,-p.size*.35,p.size*.85,p.size*.75,0,p.size);ctx.bezierCurveTo(-p.size*.85,p.size*.75,-p.size*1.25,-p.size*.35,0,-p.size);ctx.fill();ctx.restore();
+   }
+   // Occasional shooting stars sweep diagonally across the sky.
+   for(const c of comets){if(!reduced){c.life+=c.speed;if(c.life>1){c.life=0;c.x=rand(-.35,.65);c.y=rand(.04,.5)}}
+    if(c.life>.02&&c.life<.22){const t=(c.life-.02)/.2,x=(c.x+t*.72)*width,y=(c.y+t*.36)*height,alpha=Math.sin(Math.PI*t)*.8;const grad=ctx.createLinearGradient(x-c.len,y-c.len*.5,x,y);grad.addColorStop(0,"rgba(255,224,174,0)");grad.addColorStop(1,"rgba(255,239,207,"+alpha+")");ctx.strokeStyle=grad;ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(x-c.len,y-c.len*.5);ctx.lineTo(x,y);ctx.stroke();ctx.fillStyle="rgba(255,245,220,"+alpha+")";ctx.beginPath();ctx.arc(x,y,2,0,Math.PI*2);ctx.fill()}
+   }
+   // Soft moving light blooms.
+   const bloom=ctx.createRadialGradient(width*(.18+.04*Math.sin(frame*.003)),height*.34,0,width*.2,height*.35,width*.48);bloom.addColorStop(0,"rgba(107,151,184,.11)");bloom.addColorStop(1,"rgba(107,151,184,0)");ctx.fillStyle=bloom;ctx.fillRect(0,0,width,height);
    if(!reduced)raf=requestAnimationFrame(draw);
   };
   resize();draw();if(!reduced){window.addEventListener("resize",resize);canvas.addEventListener("pointermove",move);canvas.addEventListener("pointerleave",leave)}
   return()=>{cancelAnimationFrame(raf);window.removeEventListener("resize",resize);canvas.removeEventListener("pointermove",move);canvas.removeEventListener("pointerleave",leave)};
  },[]);
- return <canvas ref={canvasRef} className="w4-ref-atmosphere" aria-hidden="true"/>;
+ return <><canvas ref={canvasRef} className="w4-ref-atmosphere" aria-hidden="true"/><div className="w4-ref-light-ribbons" aria-hidden="true"><i/><i/><i/></div><div className="w4-ref-moon-halo" aria-hidden="true"/></>;
 }
 
 export default function WorldFour(){
