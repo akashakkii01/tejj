@@ -2,7 +2,7 @@
 /* eslint-disable react/no-unescaped-entities */
 import { useState, useEffect, type PointerEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
-import { ArrowDown, ArrowUpRight, Compass, Heart, Moon, Sun, X } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Compass, Heart, Moon, Sun, X, Flower2, Sparkles } from "lucide-react";
 
 const qualities = [
  {id:"conviction",number:"01",title:"A mind of her own",short:"CONVICTION",symbol:"",line:"There is courage in standing for what matters.",body:"Having your own thoughts, your own principles and the willingness to stand by them is a strength of its own. The way you care about fairness and the voices of women deserves to be celebrated — not because it needs applause, but because it matters."},
@@ -17,6 +17,7 @@ const notes=[
  {label:"WHEN THE WORLD GETS LOUD",title:"Keep room for your own voice.",body:"Listen to the world, but leave space for your own thoughts. The things you believe in, the boundaries you set and the choices you make deserve to be heard."}
 ];
 const littleReminders=[{icon:"",title:"I notice that you have your own point of view.",body:"You do not seem interested in borrowing opinions just to fit in. I respect that."},{icon:"",title:"I admire what you choose to stand for.",body:"The way you care about fairness and women being heard is something I genuinely respect."},{icon:"",title:"Your maturity stands out.",body:"It is not about having every answer. It is about being thoughtful, seeing different sides and continuing to grow."},{icon:"",title:"You are allowed to be a work in progress.",body:"You do not owe anyone a perfectly sorted version of yourself. You get to learn at your own pace."},{icon:"",title:"You do not have to be strong on command.",body:"A difficult day does not take away from the person you are. You deserve room to just be human."},{icon:"",title:"Please do not lose what makes you you.",body:"Your voice, your choices and your individuality are worth holding on to."}];
+const gardenFlowers=[{id:"rose",name:"A soft rose",meaning:"For the warmth you bring.",tone:"rose"},{id:"daisy",name:"A little daisy",meaning:"For the light in ordinary days.",tone:"daisy"},{id:"lavender",name:"Lavender",meaning:"For calm, even on busy days.",tone:"lavender"}];
 const stars=[
  {id:"voice",x:18,y:25,label:"Her voice",detail:"The courage to stand for what matters."},
  {id:"mind",x:47,y:13,label:"Her perspective",detail:"The maturity to see beyond the obvious."},
@@ -36,7 +37,7 @@ export default function WorldFour(){
  const [pointer,setPointer]=useState({x:0,y:0});
  const [menuOpen,setMenuOpen]=useState(false);
  const [collected,setCollected]=useState<number[]>([]);
- const [activeReminder,setActiveReminder]=useState(0);
+ const [activeReminder,setActiveReminder]=useState(0);\n const [bouquet,setBouquet]=useState<string[]>([]);
  const reduced=useReducedMotion();
  const {scrollYProgress}=useScroll();
  const progress=useSpring(scrollYProgress,{stiffness:90,damping:24,mass:.25});
@@ -87,7 +88,14 @@ export default function WorldFour(){
 <div className="love-notes-heading"><p className="kicker">A NOTE I WANTED TO WRITE PROPERLY</p><h2>I hope you remember<br/><em>these little things.</em></h2><p>I kept coming back to the same things: the way you form your own opinions, the values you stand by, how thoughtfully you see things, and the fact that you are allowed to be soft as well as strong. I wanted each note to say something real, not just sound pretty.</p><div className="personal-signature">A SMALL COLLECTION OF THOUGHTS<br/>WRITTEN WITH YOU IN MIND</div></div>
 <div className="petal-board"><div className="petal-board-top"><span>THINGS I WANTED YOU TO KNOW</span><span>{collected.length.toString().padStart(2,"0")} / 06 GATHERED</span></div><div className="petal-grid">{littleReminders.map((item,i)=><motion.button key={item.title} className={"petal-note "+(collected.includes(i)?"gathered":"")} onClick={()=>{setActiveReminder(i);setCollected(old=>old.includes(i)?old:[...old,i])}} whileHover={reduced?undefined:{y:-8,rotate:i%2?2:-2,scale:1.035}} whileTap={{scale:.96}}><span className="petal-number">0{i+1}</span><span className="petal-icon">{String(i+1).padStart(2,"0")}</span><b>{collected.includes(i)?"SAVED FOR YOU":"A THOUGHT I HAD"}</b><small>{item.title}</small></motion.button>)}</div><AnimatePresence mode="wait"><motion.div className="petal-unfold" key={activeReminder} initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-8}} transition={{duration:.35}}><span className="note-index">{String(activeReminder+1).padStart(2,"0")}</span><div><b>{littleReminders[activeReminder].title}</b><p>{littleReminders[activeReminder].body}</p></div></motion.div></AnimatePresence><div className="petal-board-foot">SIX THOUGHTS · WRITTEN WITH YOU IN MIND</div></div>
 </motion.section>
-<section className="w4x-constellation" id="constellation">
+
+  <section className="w4x-garden" id="garden">
+   <div className="garden-backdrop"/><div className="garden-heading"><p className="kicker">A SMALL GARDEN, JUST BECAUSE</p><h2>Pick a little<br/><em>something lovely.</em></h2><p>There is no occasion needed for flowers. Choose a few, and watch a tiny bouquet come together.</p></div>
+   <div className="garden-workbench"><div className="garden-bouquet" aria-live="polite"><div className="bouquet-ribbon">FOR TEJASWINNI</div><div className="bouquet-stems">{bouquet.length===0?<div className="bouquet-empty"><Flower2 size={26}/><span>YOUR BOUQUET WILL GROW HERE</span></div>:bouquet.map((id,i)=>{const flower=gardenFlowers.find(f=>f.id===id)!;return <motion.div key={i} className={"bouquet-flower "+flower.tone} initial={{opacity:0,y:35,scale:.4,rotate:-18}} animate={{opacity:1,y:0,scale:1,rotate:(i%2?9:-9)}} transition={{type:"spring",stiffness:180,damping:13}}><span className="bloom-core"/></motion.div>})}</div><p className="bouquet-caption">{bouquet.length===0?"A little space waiting for colour":bouquet.length===1?"One flower, chosen with care":bouquet.length+" little flowers, gathered just for you"}</p></div>
+    <div className="garden-picker"><div className="garden-picker-top"><span>THE FLOWER TABLE</span><span>{bouquet.length} / 9 PICKED</span></div><p>Tap a flower to add it to the bouquet.</p><div className="flower-choices">{gardenFlowers.map(f=><button key={f.id} className={"flower-choice "+f.tone} onClick={()=>setBouquet(old=>old.length<9?[...old,f.id]:old)} disabled={bouquet.length>=9}><span className={"choice-bloom "+f.tone}><i/></span><b>{f.name}</b><small>{f.meaning}</small><em>ADD TO BOUQUET <span>+</span></em></button>)}</div><div className="garden-actions"><span>{bouquet.length>=9?"A full little bouquet.":"You can add up to nine flowers."}</span><button onClick={()=>setBouquet([])} disabled={!bouquet.length}>START AGAIN</button></div></div></div>
+   <div className="garden-footnote"><Sparkles size={13}/> NO REASON NEEDED. JUST A LITTLE JOY.</div>
+  </section>
+\n  <section className="w4x-constellation" id="constellation">
    <div className="constellation-copy"><p className="kicker">03 / A MAP OF THE THINGS THAT MATTER</p><h2>A constellation<br/>all <em>her own.</em></h2><p>Five points. Five little reminders. Explore each star to reveal a quality that deserves its own place in the sky.</p>
     <div className="star-detail" aria-live="polite">{activeStar?<><span>DISCOVERED · {String(revealedStars.length).padStart(2,"0")} / 05</span><h3>{stars.find(s=>s.id===activeStar)?.label}</h3><p>{stars.find(s=>s.id===activeStar)?.detail}</p></>:<><span>THE SKY IS WAITING</span><h3>Choose a star.</h3><p>Tap any point of light to reveal its meaning.</p></>}</div><div className="constellation-progress"><span style={{width:(revealedStars.length*20)+"%"}}/></div>
    </div>
