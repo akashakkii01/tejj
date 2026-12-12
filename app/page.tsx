@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import "./world-four-hero.css";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowRight, Check, Heart, X } from "lucide-react";
