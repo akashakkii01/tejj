@@ -308,26 +308,25 @@
 }
 
 
-/* WORLD 04 — original little guardian character */
-.hero-art{isolation:isolate;overflow:visible}
-.hero-art:before{
- content:"";position:absolute;inset:-5% -2% -8% 0;z-index:1;
- background:url('/world04-guardian.svg') center 58%/contain no-repeat;
- filter:drop-shadow(0 28px 42px #0008);
- animation:guardianFloat 6.5s ease-in-out infinite;
- pointer-events:none;
+
+/* WORLD 04 — use Akash's exact cinematic hero artwork */
+.hero-image{
+ background-image:
+  linear-gradient(90deg,rgba(5,13,23,.20) 0%,rgba(5,13,23,.08) 48%,rgba(5,13,23,.02) 100%),
+  url('/Moonlit%20Captain%20America%20Garden.png') !important;
+ background-size:cover !important;
+ background-position:center 44% !important;
 }
-.hero-art .shield-aura,.hero-art .shield-orbit,.hero-art .shield-core,
-.hero-art .shield-label,.hero-art .hero-side-note{display:none!important}
-.hero-art:after{
- content:"A LITTLE GUARDIAN";position:absolute;z-index:2;right:4%;bottom:4%;
- font:8px var(--tech);letter-spacing:.2em;color:#e3c99a;
- padding:10px 13px;border:1px solid #d8bd8b55;background:#0815229c;
- backdrop-filter:blur(8px);
-}
-@keyframes guardianFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.hero-image:after{background:linear-gradient(90deg,#06111d18,transparent 78%) !important}
+.hero-atmosphere{opacity:.22}
+.hero-grid{opacity:.04}
+.hero-art{display:none !important}
 @media(max-width:700px){
- .hero-art{width:min(88vw,440px)!important;right:2%!important;bottom:60px!important;top:auto!important}
- .hero-art:before{inset:0}
+ .hero-image{
+  background-image:
+   linear-gradient(180deg,rgba(5,13,23,.72) 0%,rgba(5,13,23,.50) 46%,rgba(5,13,23,.76) 100%),
+   url('/Moonlit%20Captain%20America%20Garden.png') !important;
+  background-position:65% center !important;
+ }
+ .hero-art{display:none !important}
 }
-@media(prefers-reduced-motion:reduce){.hero-art:before{animation:none}}
