@@ -52,3 +52,78 @@
 @media(max-width:850px){.w4x-love-notes{grid-template-columns:1fr;gap:40px;padding:105px 7%}.flower-orbit{width:100px;height:100px;margin:28px 0 0 12px}.flower-orbit span{font-size:42px}.petal-board{padding:20px}.petal-note{min-height:128px}.admiration-gallery{gap:14px}.admire-piece{grid-template-columns:1fr;grid-template-rows:190px auto}.admire-piece.piece-large{grid-template-columns:1fr;grid-template-rows:230px auto}.piece-copy{padding:23px}.piece-copy h3{font-size:29px}.admiration-signoff p{font-size:21px}}
 @media(max-width:560px){.hero-sticker{display:none}.w4x-love-notes{padding:88px 6%}.love-notes-heading h2,.admiration-heading h2{font-size:clamp(48px,12vw,68px)}.petal-grid{grid-template-columns:repeat(2,1fr);gap:9px}.petal-note{min-height:125px}.petal-note small{font-size:13px}.petal-unfold{padding:13px;gap:12px}.petal-unfold b{font-size:19px}.admiration-gallery{grid-template-columns:1fr}.admire-piece,.admire-piece.piece-large{grid-column:auto;grid-template-columns:.82fr 1fr;grid-template-rows:1fr;min-height:245px}.piece-art{min-height:245px}.piece-copy{padding:17px}.piece-copy h3{font-size:24px}.piece-copy p{font-size:9px}.art-orbit,.art-moon{font-size:65px}.art-heart-shape{font-size:82px}.art-flower{font-size:75px}.admiration-signoff{gap:12px;margin-top:40px}.admiration-signoff p{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.hero-petal-field i,.hero-sticker,.flower-orbit,.flower-orbit span,.piece-art:before,.piece-art:after,.art-orbit,.art-moon,.art-heart-shape,.art-flower{animation:none!important}}
+
+
+/* WORLD 04 — personal editorial redesign */
+.w4x{--blush:#c59b91;--petal:#d9c4ae}
+.hero-petal-field,.hero-sticker{display:none!important}
+.w4x-hero{background:#101b25}
+.hero-image{filter:saturate(.62) brightness(.66);background-position:center 48%}
+.hero-atmosphere{opacity:.38}
+.hero-grid{opacity:.12}
+.hero-copy{width:min(58%,760px)}
+.hero-copy h1{font-size:clamp(72px,9vw,132px);letter-spacing:-.075em;line-height:.83}
+.hero-sub{max-width:490px;font-size:13px;line-height:2.05;color:#d1d0c9}
+.hero-overline{letter-spacing:.22em}
+.hero-art{width:34vw;right:7%;top:24%;height:56%;display:flex;align-items:flex-end;justify-content:flex-start}
+.hero-art .shield-aura,.hero-art .shield-orbit,.hero-art .shield-core,.hero-art .shield-label,.hero-art .hero-side-note{display:none!important}
+.hero-personal-caption{width:min(100%,380px);padding:26px 28px;border-left:1px solid #c8ad8a;background:linear-gradient(110deg,#111d28df,#111d2866);backdrop-filter:blur(3px);color:#eee8dc;animation:captionReveal 1.1s .45s both}
+.hero-personal-caption>span,.hero-personal-caption small{font:8px var(--tech);letter-spacing:.16em;color:#c5a77f}
+.hero-personal-caption p{font:italic 25px/1.3 var(--display);margin:18px 0 22px;max-width:330px}
+.hero-personal-caption small{color:#a9b0b3}
+.brand-mark{font:11px var(--tech)!important;border:1px solid #c5a77f!important;border-radius:0!important;width:33px!important;height:33px!important;display:grid;place-items:center}
+.eyebrow{letter-spacing:.17em}
+.w4x-prologue{background:#e9e4da}
+.prologue-content h2,.section-heading h2,.constellation-copy h2,.quiet-content h2,.voice-content h2,.field-head h2{letter-spacing:-.055em}
+.prologue-art .art-star{font:500 84px var(--display);color:#d1b58a}
+.quality-list button i,.quality-symbol{display:none!important}
+.quality-list button{grid-template-columns:42px 1fr!important}
+.quality-list button>span{font:10px var(--tech)!important;color:#b69a72!important}
+.quality-reveal{background:linear-gradient(135deg,#142536,#0b1722)!important;border:1px solid #b89d7544!important}
+.quality-watermark{font:clamp(130px,20vw,250px) var(--display)!important;color:#ffffff08!important}
+.quality-reveal h3{font-size:clamp(40px,5vw,64px)!important}
+.w4x-love-notes{background:#e9e4da;grid-template-columns:.85fr 1.15fr;gap:8%;padding-top:125px;padding-bottom:125px}
+.love-notes-heading h2{font-size:clamp(58px,6.5vw,92px);letter-spacing:-.065em}
+.love-notes-heading h2 em{color:#9a655c}
+.personal-signature{margin-top:38px;padding-top:16px;border-top:1px solid #b9aa98;width:max-content;max-width:100%;font:8px/1.9 var(--tech);letter-spacing:.16em;color:#8c756b}
+.flower-orbit{display:none!important}
+.petal-board{padding:0;background:transparent;border:0;border-top:1px solid #a99a88;border-bottom:1px solid #a99a88;box-shadow:none;transform:none}
+.petal-board-top{padding:16px 0;color:#8b6f67}
+.petal-grid{gap:0;margin:0;grid-template-columns:1fr 1fr}
+.petal-note,.petal-note:nth-child(2n),.petal-note:nth-child(3n){min-height:135px;transform:none!important;background:transparent;border:0;border-bottom:1px solid #c7bbae;box-shadow:none;display:grid;grid-template-columns:35px 1fr;grid-template-rows:auto auto;align-content:center;justify-items:start;text-align:left;padding:18px 12px;gap:7px 12px}
+.petal-note:nth-child(odd){border-right:1px solid #c7bbae}
+.petal-note .petal-number{display:none}
+.petal-note .petal-icon{grid-row:1/3;align-self:center;font:17px var(--tech);color:#a47769;filter:none}
+.petal-note>b{font:7px var(--tech);letter-spacing:.13em;color:#a47769}
+.petal-note small{font:21px/1.15 var(--display);color:#263a47;text-align:left}
+.petal-note:hover,.petal-note.gathered{background:#e0d8cc;box-shadow:none;border-color:#a47769}
+.petal-note:hover .petal-icon,.petal-note.gathered .petal-icon{transform:none}
+.petal-unfold{margin:22px 0;background:#ded7cb;border:0;border-left:2px solid #a47769;min-height:105px}
+.petal-unfold>span{font:10px var(--tech);color:#a47769}
+.petal-unfold b{font:25px var(--display)}
+.petal-board-foot{font-size:7px;color:#8b7b70}
+.admiration-gallery{gap:1px;background:#b9aa98;border:1px solid #b9aa98}
+.admire-piece,.admire-piece.piece-large{box-shadow:none;transition:background .35s;min-height:300px}
+.admire-piece:hover{transform:none;box-shadow:none;background:#f7f2e8}
+.piece-art:before,.piece-art:after{display:none}
+.piece-art>div{font:500 88px var(--display)!important;text-shadow:none!important;color:#fff0e6!important;animation:none!important}
+.art-voice{background:linear-gradient(155deg,#b5a28d,#6e7b83 65%,#253847)}
+.art-wisdom{background:linear-gradient(155deg,#b9b1a7,#777b83 65%,#303e4a)}
+.art-heart{background:linear-gradient(155deg,#c5a39a,#927b7a 65%,#493f48)}
+.art-growth{background:linear-gradient(155deg,#b2b49b,#7d9386 65%,#354c4b)}
+.admiration-signoff>span{display:none}
+.admiration-signoff .signoff-rule{display:block;width:54px;height:1px;background:#bda77f}
+.finale-emblem{border-radius:0!important;width:54px;height:54px;font:11px var(--tech);animation:none}
+.paper-star{font:8px var(--tech);letter-spacing:.16em}
+@keyframes captionReveal{from{opacity:0;transform:translateY(18px);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+@media(max-width:700px){
+ .hero-copy{width:100%}
+ .hero-art{right:7%;top:auto;bottom:85px;width:86%;height:auto;justify-content:flex-end}
+ .hero-personal-caption{width:100%;padding:18px 20px}
+ .hero-personal-caption p{font-size:22px}
+ .w4x-love-notes{grid-template-columns:1fr;gap:36px}
+ .petal-grid{grid-template-columns:1fr}
+ .petal-note:nth-child(odd){border-right:0}
+ .admire-piece,.admire-piece.piece-large{grid-template-columns:.8fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){.hero-personal-caption{animation:none}}
