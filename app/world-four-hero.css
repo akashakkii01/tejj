@@ -562,3 +562,76 @@
     line-height:1.7;
   }
 }
+
+
+/* World 04 title + masthead: echo the shield's deeper, weathered crimson. */
+.w4-ref-hero h1 .w4-ref-title-main{
+  color:#963640;
+  text-shadow:0 3px 28px rgba(105,25,34,.30);
+}
+.w4-ref-hero .w4-ref-world{
+  align-items:center;
+  gap:14px;
+}
+.w4-ref-hero .w4-ref-world>span{
+  color:#e0cda8;
+  font-family:"Playfair Display",Georgia,serif;
+  font-style:italic;
+  font-size:29px;
+}
+.w4-ref-hero .w4-ref-world>div{
+  font-family:"DM Sans",sans-serif;
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:.2em;
+  line-height:1.5;
+  color:#eee4d1;
+}
+.w4-ref-hero .w4-ref-world small{
+  display:block;
+  margin-top:5px;
+  font-family:"Lora",Georgia,serif;
+  font-size:10px;
+  font-weight:400;
+  font-style:italic;
+  letter-spacing:.055em;
+  line-height:1.5;
+  color:#d8c7ae;
+}
+.w4-ref-hero .w4-ref-kicker{
+  max-width:480px;
+  font-family:"Lora",Georgia,serif;
+  font-size:clamp(13px,1.05vw,15px);
+  font-style:italic;
+  font-weight:400;
+  line-height:1.6;
+  letter-spacing:.035em;
+  color:#e6d6bc;
+  text-shadow:0 2px 14px rgba(0,0,0,.55);
+}
+.w4-ref-hero .w4-ref-eyebrow{
+  font-family:"DM Sans",sans-serif;
+  font-size:9px;
+  font-weight:600;
+  letter-spacing:.19em;
+  line-height:1.8;
+  color:#e4dcd0;
+}
+@media(max-width:700px){
+  .w4-ref-hero h1 .w4-ref-title-main{
+    color:#963640;
+  }
+  .w4-ref-hero .w4-ref-world>span{font-size:26px}
+  .w4-ref-hero .w4-ref-world>div{font-size:9px;letter-spacing:.16em}
+  .w4-ref-hero .w4-ref-world small{font-size:9px;letter-spacing:.035em}
+  .w4-ref-hero .w4-ref-kicker{
+    max-width:330px;
+    font-size:12px;
+    line-height:1.55;
+    letter-spacing:.025em;
+  }
+  .w4-ref-hero .w4-ref-eyebrow{
+    font-size:8px;
+    letter-spacing:.14em;
+  }
+}
