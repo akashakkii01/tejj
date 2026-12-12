@@ -72,3 +72,36 @@
 @media(prefers-reduced-motion:reduce){
  .w4-ref-hero-content,.w4-ref-world,.w4-ref-kicker,.w4-ref-eyebrow,.w4-ref-hero h1,.w4-ref-lead,.w4-ref-enter{animation:none!important}
 }
+
+
+/* World 04: visibly layered cinematic motion, without changing the approved artwork. */
+.w4-ref-hero{isolation:isolate;overflow:hidden;perspective:1000px}
+.w4-ref-atmosphere{z-index:2;opacity:1;mix-blend-mode:screen}
+.w4-ref-hero-shade{z-index:3}
+.w4-ref-hero-content{z-index:5}
+.w4-ref-light-ribbons{position:absolute;z-index:1;inset:-25%;overflow:hidden;pointer-events:none;mix-blend-mode:screen}
+.w4-ref-light-ribbons i{position:absolute;display:block;width:65%;height:42%;left:15%;top:20%;border-radius:50%;filter:blur(42px);opacity:.17;transform:rotate(-22deg);background:linear-gradient(90deg,transparent,#9bc5d7 45%,#e8c69a 65%,transparent);animation:w4RibbonFlow 13s ease-in-out infinite alternate}
+.w4-ref-light-ribbons i:nth-child(2){left:48%;top:44%;width:48%;height:26%;opacity:.13;filter:blur(55px);animation-duration:17s;animation-delay:-5s;background:linear-gradient(90deg,transparent,#e8aeb8 45%,#e8d5aa 65%,transparent)}
+.w4-ref-light-ribbons i:nth-child(3){left:-5%;top:65%;width:75%;height:18%;opacity:.11;filter:blur(36px);animation-duration:20s;animation-delay:-9s}
+.w4-ref-moon-halo{position:absolute;z-index:1;pointer-events:none;width:min(55vw,680px);aspect-ratio:1;border-radius:50%;right:3%;top:4%;background:radial-gradient(circle,rgba(189,213,229,.13) 0%,rgba(163,199,220,.07) 34%,rgba(163,199,220,0) 68%);animation:w4HaloPulse 8s ease-in-out infinite}
+.w4-ref-moon-halo:before,.w4-ref-moon-halo:after{content:"";position:absolute;inset:13%;border:1px solid rgba(225,211,181,.14);border-radius:50%;animation:w4HaloOrbit 28s linear infinite}
+.w4-ref-moon-halo:after{inset:22%;border-color:rgba(193,219,231,.12);animation-duration:19s;animation-direction:reverse}
+.w4-ref-hero-art{transform-origin:65% 45%;animation:w4ArtworkFloat 22s ease-in-out infinite alternate;will-change:transform}
+.w4-ref-hero:before{animation:w4HeroStars 4s ease-in-out infinite alternate}
+.w4-ref-hero:after{animation:w4HeroDrift 7s ease-in-out infinite}
+.w4-ref-enter span{animation:w4ArrowBreathe 1.8s ease-in-out infinite}
+@keyframes w4RibbonFlow{0%{transform:translate3d(-8%,-8%,0) rotate(-25deg) scale(.85);opacity:.08}50%{opacity:.22}100%{transform:translate3d(13%,12%,0) rotate(-8deg) scale(1.15);opacity:.14}}
+@keyframes w4HaloPulse{0%,100%{transform:scale(.9);opacity:.55}50%{transform:scale(1.12);opacity:1}}
+@keyframes w4HaloOrbit{to{transform:rotate(360deg)}}
+@keyframes w4ArtworkFloat{0%{transform:scale(1.015) translate3d(0,0,0)}100%{transform:scale(1.085) translate3d(-1.2%,.8%,0)}}
+@keyframes w4ArrowBreathe{0%,100%{transform:translateY(0);box-shadow:0 0 0 0 rgba(225,204,164,0)}50%{transform:translateY(4px);box-shadow:0 0 24px 3px rgba(225,204,164,.18)}}
+@media(max-width:700px){
+ .w4-ref-light-ribbons{inset:-10%;opacity:.75}
+ .w4-ref-light-ribbons i{width:100%;height:25%;filter:blur(32px)}
+ .w4-ref-moon-halo{width:95vw;right:-20%;top:8%;opacity:.75}
+ .w4-ref-hero-art{animation:w4ArtworkFloatMobile 24s ease-in-out infinite alternate;object-position:66% 18%}
+ @keyframes w4ArtworkFloatMobile{0%{transform:scale(1.015) translate3d(0,0,0)}100%{transform:scale(1.07) translate3d(-.5%,.5%,0)}}
+}
+@media(prefers-reduced-motion:reduce){
+ .w4-ref-light-ribbons i,.w4-ref-moon-halo,.w4-ref-moon-halo:before,.w4-ref-moon-halo:after,.w4-ref-hero-art,.w4-ref-enter span{animation:none!important}
+}
