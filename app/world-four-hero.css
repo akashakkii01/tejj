@@ -1007,3 +1007,93 @@
 @media(prefers-reduced-motion:reduce){
  .w4-ref-steve.w4-in-view .w4-ref-steve-chapter-no,.w4-ref-steve.w4-in-view .w4-ref-steve-chapter-rule,.w4-ref-steve.w4-in-view .w4-ref-steve-chapter-text{animation:none!important}
 }
+
+
+/* WORLD 04 / CHAPTER 01 — rebuild as a cinematic character moment */
+.w4-ref-steve{
+  --steve-gold:#d7bd8d;--steve-ink:#071827;
+  min-height:850px;padding:clamp(42px,6vw,86px) clamp(22px,7.2vw,112px) clamp(34px,5vw,68px)!important;
+  color:#f2eee6!important;background:
+   radial-gradient(ellipse at 78% 44%,rgba(61,105,135,.34),transparent 38%),
+   radial-gradient(ellipse at 12% 90%,rgba(127,58,65,.16),transparent 34%),
+   linear-gradient(132deg,#061321 0%,#0b2133 50%,#071725 100%)!important;
+  overflow:hidden;isolation:isolate;
+}
+.w4-ref-steve:before{
+ content:"";position:absolute;z-index:-2;inset:0;opacity:.32;pointer-events:none;
+ background-image:radial-gradient(1px 1px at 13% 18%,#f7e8ca 50%,transparent 100%),radial-gradient(1px 1px at 72% 13%,#f7e8ca 50%,transparent 100%),radial-gradient(1px 1px at 91% 62%,#f7e8ca 50%,transparent 100%),radial-gradient(1px 1px at 43% 82%,#f7e8ca 50%,transparent 100%),radial-gradient(1px 1px at 22% 66%,#f7e8ca 50%,transparent 100%);
+}
+.w4-ref-steve:after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(3,13,23,.38),transparent 48%,rgba(3,13,23,.16))}
+.w4-ref-steve-backdrop{position:absolute;z-index:-1;right:-2%;top:9%;width:58%;height:76%;pointer-events:none;opacity:.1;overflow:hidden}
+.w4-ref-steve-backdrop span{position:absolute;right:0;top:0;writing-mode:vertical-rl;font:500 clamp(90px,13vw,190px)/.8 "Cormorant Garamond",serif;letter-spacing:.05em;color:#e6d2ad}
+.w4-ref-steve-backdrop i,.w4-ref-steve-backdrop b{position:absolute;right:12%;top:10%;width:min(42vw,520px);aspect-ratio:1;border:1px solid #d7bd8d55;border-radius:50%;box-shadow:0 0 0 22px #d7bd8d0b,0 0 0 64px #d7bd8d08}
+.w4-ref-steve-backdrop b{right:22%;top:20%;width:min(25vw,310px);border-style:dashed;animation:w4SteveOrbit 65s linear infinite}
+.w4-ref-steve-topline{position:relative;display:grid;grid-template-columns:auto minmax(35px,8vw) auto 1fr;align-items:center;gap:clamp(12px,2vw,24px);max-width:1120px;margin:0 auto clamp(38px,5vw,70px);padding:0 0 18px;border-bottom:1px solid #d7bd8d42}
+.w4-ref-steve-index{font:italic 500 clamp(40px,5vw,62px)/.8 "Cormorant Garamond",serif;color:var(--steve-gold)}
+.w4-ref-steve-top-rule{height:1px;background:linear-gradient(90deg,#d7bd8d,#d7bd8d00)}
+.w4-ref-steve-topname{font:600 9px/1.6 "Manrope",sans-serif;letter-spacing:.2em;color:#e5d6bb}
+.w4-ref-steve-star{justify-self:end;color:var(--steve-gold);font-size:18px;text-shadow:0 0 22px #d7bd8d88}
+.w4-ref-steve-stage{position:relative;display:grid;grid-template-columns:minmax(0,.92fr) minmax(390px,1.08fr);gap:clamp(34px,6vw,94px);align-items:center;max-width:1120px;margin:0 auto}
+.w4-ref-steve-copy{position:relative;z-index:2;max-width:560px}
+.w4-ref-steve-copy .w4-ref-overline{color:#d8bd8d;font:600 9px/1.8 "Manrope",sans-serif;letter-spacing:.2em;margin:0 0 22px}
+.w4-ref-steve-copy h2{font:500 clamp(66px,7.4vw,104px)/.84 "Cormorant Garamond",Georgia,serif;letter-spacing:-.055em;color:#f3eee5;margin:0 0 28px}
+.w4-ref-steve-copy h2 em{font-weight:500;color:#d6b887}
+.w4-ref-steve-lead{max-width:430px;color:#e7d9c2!important;font:italic 500 clamp(21px,2vw,27px)/1.45 "Cormorant Garamond",serif!important;margin:0 0 18px!important}
+.w4-ref-steve-copy>p:not(.w4-ref-overline):not(.w4-ref-steve-lead){max-width:470px;color:#b8c6ce;font:14px/1.95 "Lora",Georgia,serif;margin:0}
+.w4-ref-steve-quote{position:relative;margin:32px 0 26px;padding:17px 0 17px 20px;border-left:1px solid #d7bd8d8c}
+.w4-ref-steve-quote>span{position:absolute;left:-7px;top:-9px;color:#d7bd8d;background:#0a1d2c;font-size:13px;padding:0 2px}
+.w4-ref-steve-quote blockquote{margin:0;color:#f0e4cf;font:italic 500 28px/1.2 "Cormorant Garamond",serif}
+.w4-ref-steve-quote small{display:block;margin-top:9px;color:#9cabb4;font:8px "Manrope",sans-serif;letter-spacing:.15em}
+.w4-ref-steve-note-trigger{display:flex;align-items:center;justify-content:space-between;gap:20px;width:min(100%,370px);padding:15px 0;border:0;border-top:1px solid #d7bd8d4d;border-bottom:1px solid #d7bd8d4d;background:transparent;color:#e6d4b4;text-align:left;cursor:pointer;font:600 8px "Manrope",sans-serif;letter-spacing:.17em}
+.w4-ref-steve-note-trigger i{display:grid;place-items:center;width:28px;height:28px;border:1px solid #d7bd8d70;border-radius:50%;font:18px Georgia,serif;font-style:normal;transition:transform .35s,background .35s}
+.w4-ref-steve-note-trigger:hover i{transform:rotate(90deg);background:#d7bd8d18}
+.w4-ref-steve-note{display:flex;gap:14px;max-width:390px;padding:18px 0 0;color:#e0d3bd;animation:w4SteveNoteIn .5s ease both}
+.w4-ref-steve-note>span{color:#d7bd8d}
+.w4-ref-steve-note p{margin:0;font:italic 15px/1.8 "Lora",serif}
+.w4-ref-steve-visual{position:relative;min-height:590px;display:grid;place-items:center}
+.w4-ref-steve-image-frame{position:absolute;inset:2% 8% 3% 7%;overflow:hidden;clip-path:polygon(8% 0,100% 0,100% 88%,88% 100%,0 100%,0 12%);border:1px solid #d7bd8d55;background:#102b40;box-shadow:0 30px 90px #0008}
+.w4-ref-steve-image-frame:before{content:"";position:absolute;z-index:2;inset:12px;border:1px solid #f1dfbd42;pointer-events:none}
+.w4-ref-steve-image-frame img{object-fit:cover;object-position:50% 28%;filter:saturate(.78) contrast(1.08) brightness(.8);transform:scale(1.04);transition:transform 1.8s cubic-bezier(.2,.7,.2,1),filter 1.2s}
+.w4-ref-steve.w4-in-view .w4-ref-steve-image-frame img{transform:scale(1);filter:saturate(.95) contrast(1.04) brightness(.92)}
+.w4-ref-steve-image-shade{position:absolute;z-index:1;inset:0;background:linear-gradient(0deg,#061321d9,transparent 42%),linear-gradient(90deg,#06132122,transparent 55%)}
+.w4-ref-steve-image-caption{position:absolute;z-index:3;left:28px;bottom:28px;color:#f0e4cf;font:600 8px "Manrope",sans-serif;letter-spacing:.19em}
+.w4-ref-steve-image-caption i{color:#d7bd8d;font-style:normal;margin:0 7px}
+.w4-ref-steve-orbit{position:absolute;z-index:0;width:94%;aspect-ratio:1;border:1px solid #d7bd8d35;border-radius:50%;pointer-events:none}
+.w4-ref-steve-orbit-a{transform:rotate(-18deg) scaleY(.78);border-style:dashed;animation:w4SteveOrbit 46s linear infinite}
+.w4-ref-steve-orbit-b{width:110%;transform:rotate(22deg) scaleY(.65);border-color:#9db7c44a;animation:w4SteveOrbit 58s linear infinite reverse}
+.w4-ref-steve-seal{position:absolute;z-index:4;right:1%;top:10%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:94px;height:94px;border:1px solid #e0c89c;border-radius:50%;background:#0b2031e8;color:#e0c89c;box-shadow:0 0 0 7px #d7bd8d12,0 12px 35px #0006;transform:rotate(10deg)}
+.w4-ref-steve-seal span{font:600 6px "Manrope",sans-serif;letter-spacing:.17em}
+.w4-ref-steve-seal b{font:27px Georgia,serif}
+.w4-ref-steve-sidecode{position:absolute;right:-3%;bottom:12%;writing-mode:vertical-rl;color:#b5c3ca;font:7px "Manrope",sans-serif;letter-spacing:.2em}
+.w4-ref-steve-footer{display:flex;align-items:center;gap:16px;max-width:1120px;margin:36px auto 0;color:#8297a4;font:7px "Manrope",sans-serif;letter-spacing:.17em}
+.w4-ref-steve-footer i{height:1px;flex:1;background:linear-gradient(90deg,#d7bd8d70,transparent)}
+.w4-ref-steve-footer span:last-child{color:#d2bd98}
+@keyframes w4SteveOrbit{to{transform:rotate(342deg) scaleY(.78)}}
+@keyframes w4SteveNoteIn{from{opacity:0;transform:translateY(10px);filter:blur(3px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@media(max-width:700px){
+ .w4-ref-steve{min-height:0;padding:36px 7% 34px!important}
+ .w4-ref-steve-topline{grid-template-columns:auto 28px 1fr auto;gap:10px;margin-bottom:28px;padding-bottom:14px}
+ .w4-ref-steve-index{font-size:39px}
+ .w4-ref-steve-topname{font-size:7px;letter-spacing:.12em;line-height:1.6}
+ .w4-ref-steve-stage{grid-template-columns:1fr;gap:20px}
+ .w4-ref-steve-copy{order:1}
+ .w4-ref-steve-copy .w4-ref-overline{font-size:7px;letter-spacing:.14em;margin-bottom:17px}
+ .w4-ref-steve-copy h2{font-size:clamp(60px,15vw,82px);line-height:.86;margin-bottom:21px}
+ .w4-ref-steve-lead{font-size:23px!important;line-height:1.38!important}
+ .w4-ref-steve-copy>p:not(.w4-ref-overline):not(.w4-ref-steve-lead){font-size:13px;line-height:1.85}
+ .w4-ref-steve-quote{margin:25px 0 22px}
+ .w4-ref-steve-quote blockquote{font-size:26px}
+ .w4-ref-steve-note-trigger{width:100%;min-height:54px;font-size:8px}
+ .w4-ref-steve-visual{order:2;min-height:clamp(430px,125vw,560px);margin:4px -3% 0}
+ .w4-ref-steve-image-frame{inset:2% 8% 3% 6%}
+ .w4-ref-steve-image-frame img{object-position:50% 24%}
+ .w4-ref-steve-seal{width:78px;height:78px;right:0;top:6%}
+ .w4-ref-steve-sidecode{right:0;bottom:8%;font-size:6px}
+ .w4-ref-steve-footer{gap:9px;margin-top:23px;font-size:6px;letter-spacing:.1em;line-height:1.6}
+ .w4-ref-steve-footer span:last-child{text-align:right}
+ .w4-ref-steve-backdrop{right:-8%;top:28%;width:85%;height:60%}
+ .w4-ref-steve-backdrop span{font-size:90px}
+}
+@media(prefers-reduced-motion:reduce){
+ .w4-ref-steve-backdrop b,.w4-ref-steve-orbit,.w4-ref-steve-image-frame img{animation:none!important;transition:none!important}
+}
