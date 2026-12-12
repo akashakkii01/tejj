@@ -16,6 +16,7 @@ const notes=[
  {label:"WHEN YOU QUESTION YOURSELF",title:"Look at how far you have already come.",body:"You are still learning, still becoming and still allowed not to know everything. One uncertain moment cannot measure the whole of who you are."},
  {label:"WHEN THE WORLD GETS LOUD",title:"Keep room for your own voice.",body:"Listen to the world, but leave space for your own thoughts. The things you believe in, the boundaries you set and the choices you make deserve to be heard."}
 ];
+const littleReminders=[{icon:"✿",title:"You are allowed to bloom slowly.",body:"There is no deadline for becoming who you want to be."},{icon:"♡",title:"Your voice has a place here.",body:"The things you believe in deserve to be heard with respect."},{icon:"✧",title:"Softness belongs with strength.",body:"You can have a brave heart and still ask for a gentle day."},{icon:"❀",title:"Your own path is enough.",body:"You do not need to follow anyone else’s timeline."},{icon:"☼",title:"Rest is part of the journey.",body:"A pause does not undo the distance you have travelled."},{icon:"✦",title:"Keep your individuality.",body:"Your thoughts, choices and boundaries are yours to shape."}];
 const stars=[
  {id:"voice",x:18,y:25,label:"Her voice",detail:"The courage to stand for what matters."},
  {id:"mind",x:47,y:13,label:"Her perspective",detail:"The maturity to see beyond the obvious."},
@@ -34,6 +35,8 @@ export default function WorldFour(){
  const [finalOpen,setFinalOpen]=useState(false);
  const [pointer,setPointer]=useState({x:0,y:0});
  const [menuOpen,setMenuOpen]=useState(false);
+ const [collected,setCollected]=useState<number[]>([]);
+ const [activeReminder,setActiveReminder]=useState(0);
  const reduced=useReducedMotion();
  const {scrollYProgress}=useScroll();
  const progress=useSpring(scrollYProgress,{stiffness:90,damping:24,mass:.25});
@@ -49,7 +52,7 @@ export default function WorldFour(){
    <button className="w4x-menu" onClick={()=>setMenuOpen(v=>!v)} aria-label="Toggle navigation"><Compass size={18}/></button>
   </header>
   <section className="w4x-hero" onPointerMove={handlePointer}>
-   <div className="hero-image"/><div className="hero-atmosphere"/><div className="hero-grid"/>
+   <div className="hero-image"/><div className="hero-atmosphere"/><div className="hero-grid"/><div className="hero-petal-field" aria-hidden="true">{Array.from({length:18},(_,i)=><i key={i} style={{"--petal-index":i} as React.CSSProperties}>{i%3===0?"✦":i%3===1?"✿":"·"}</i>)}</div><div className="hero-sticker sticker-one">a little<br/>reminder <span>♡</span></div><div className="hero-sticker sticker-two">YOU, ALWAYS ✧</div>
    <div className="hero-copy">
     <motion.div className="eyebrow" initial={false} animate={entered?{opacity:1,y:0}:{opacity:0,y:12}} transition={{duration:.8}}><span className="signal-dot"/> A PERSONAL TRANSMISSION <i/> FOR TEJASWINNI</motion.div>
     <motion.p className="hero-overline" initial={false} animate={entered?{opacity:1,y:0}:{opacity:0,y:16}} transition={{delay:.15,duration:.8}}>INSPIRED BY A HERO YOU ADMIRE</motion.p>
@@ -80,7 +83,11 @@ export default function WorldFour(){
    </div><div className="qualities-bottom"><span>EXPLORE AT YOUR OWN PACE</span><span>✳</span><span>EVERY SIDE DESERVES SPACE</span></div>
   </section>
 
-  <section className="w4x-constellation" id="constellation">
+  <motion.section className="w4x-love-notes" id="little-things" initial={{opacity:0}} whileInView={{opacity:1}} viewport={{once:true,amount:.16}} transition={{duration:1}}>
+<div className="love-notes-heading"><p className="kicker">A LITTLE INTERLUDE · MADE OF ADMIRATION</p><h2>Some things deserve<br/><em>their own little flowers.</em></h2><p>Not grand speeches. Just small truths I hope you remember, especially on days when you forget how much you bring to the world around you.</p><div className="flower-orbit" aria-hidden="true"><span>✿</span><i>✧</i><b>♡</b></div></div>
+<div className="petal-board"><div className="petal-board-top"><span>THE POCKET GARDEN</span><span>{collected.length.toString().padStart(2,"0")} / 06 GATHERED</span></div><div className="petal-grid">{littleReminders.map((item,i)=><motion.button key={item.title} className={"petal-note "+(collected.includes(i)?"gathered":"")} onClick={()=>{setActiveReminder(i);setCollected(old=>old.includes(i)?old:[...old,i])}} whileHover={reduced?undefined:{y:-8,rotate:i%2?2:-2,scale:1.035}} whileTap={{scale:.96}}><span className="petal-number">0{i+1}</span><span className="petal-icon">{item.icon}</span><b>{collected.includes(i)?"A NOTE TO KEEP":"OPEN THIS PETAL"}</b><small>{collected.includes(i)?item.title:"tap gently to unfold"}</small></motion.button>)}</div><AnimatePresence mode="wait"><motion.div className="petal-unfold" key={activeReminder} initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-8}} transition={{duration:.35}}><span>{littleReminders[activeReminder].icon}</span><div><b>{littleReminders[activeReminder].title}</b><p>{littleReminders[activeReminder].body}</p></div></motion.div></AnimatePresence><div className="petal-board-foot">A COLLECTION OF GENTLE REMINDERS · KEEP THE ONES YOU NEED</div></div>
+</motion.section>
+<section className="w4x-constellation" id="constellation">
    <div className="constellation-copy"><p className="kicker">03 / A MAP OF THE THINGS THAT MATTER</p><h2>A constellation<br/>all <em>her own.</em></h2><p>Five points. Five little reminders. Explore each star to reveal a quality that deserves its own place in the sky.</p>
     <div className="star-detail" aria-live="polite">{activeStar?<><span>DISCOVERED · {String(revealedStars.length).padStart(2,"0")} / 05</span><h3>{stars.find(s=>s.id===activeStar)?.label}</h3><p>{stars.find(s=>s.id===activeStar)?.detail}</p></>:<><span>THE SKY IS WAITING</span><h3>Choose a star.</h3><p>Tap any point of light to reveal its meaning.</p></>}</div><div className="constellation-progress"><span style={{width:(revealedStars.length*20)+"%"}}/></div>
    </div>
