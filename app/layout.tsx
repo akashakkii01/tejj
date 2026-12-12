@@ -5,21 +5,21 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://tejj.vercel.app"),
   alternates: { canonical: "/" },
   robots: { index: true, follow: true },
-  title: "The Strength Within — World 04 | Tejaswinni",
-  description: "A cinematic Captain America-inspired tribute celebrating Tejaswinni’s courage, kindness, independence and inner strength.",
+  title: "The Strength I See in You — World 04 | Tejaswinni",
+  description: "A cinematic personal universe celebrating Tejaswinni's strength, maturity, convictions, emotional honesty and individuality, inspired by a hero she loves.",
   applicationName: "Tejaswinni · World 04",
   openGraph: {
-    title: "The Strength Within — World 04",
-    description: "A personal Captain America-inspired tribute for Tejaswinni.",
+    title: "The Strength I See in You — World 04",
+    description: "Inspired by a hero she admires. Created with respect and admiration for Tejaswinni.",
     type: "website",
     url: "https://tejj.vercel.app",
     locale: "en_IN",
     siteName: "Tejaswinni · World 04",
   },
   twitter: {
-    card: "summary",
-    title: "The Strength Within — World 04",
-    description: "A personal Captain America-inspired tribute for Tejaswinni.",
+    card: "summary_large_image",
+    title: "The Strength I See in You — World 04",
+    description: "A personal cinematic universe for Tejaswinni.",
   },
 };
 
@@ -27,7 +27,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#071321",
+  themeColor: "#07111c",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
