@@ -121,14 +121,15 @@ export default function WorldFour(){
      <p className="w4-ref-steve-lead">Some heroes stay with us long after the story ends.</p>
      <p>I remembered that Captain America is a character you like, so I wanted him to have a little moment in this world too. I will not pretend to know which part of his story means the most to you. This is simply one small detail I remembered — because the things that make you smile deserve a place here.</p>
      <div className="w4-ref-steve-quote"><span>✧</span><blockquote>“I can do this all day.”</blockquote><small>STEVE ROGERS · A LITTLE NOD TO YOUR FAVOURITE</small></div>
-     <button className="w4-ref-steve-note-trigger" type="button" aria-expanded={steveNote} onClick={()=>setSteveNote(v=>!v)}><span>{steveNote?"CLOSE THIS LITTLE NOTE":"A LITTLE NOTE, JUST FOR YOU"}</span><i>{steveNote?"−":"＋"}</i></button>
-     {steveNote&&<div className="w4-ref-steve-note" role="status"><span>✦</span><p>I did not want to make this just another page with a character on it. I wanted to remember something you like, and give it a place in the world I made with you in mind.</p></div>}
+     <button className="w4-ref-steve-note-trigger" type="button" aria-expanded={steveNote} onClick={()=>setSteveNote(v=>!v)}><span>{steveNote?"CLOSE THIS LITTLE NOTE":"WHY THIS LITTLE CORNER EXISTS"}</span><i>{steveNote?"−":"＋"}</i></button>
+     {steveNote&&<div className="w4-ref-steve-note" role="status"><span>✦</span><p>I remembered you like Captain America. That may seem like a small thing, but I wanted the little things you share and enjoy to matter here too. So I saved a place for him in this world — not because I know your reasons, but because I wanted you to find a familiar favourite waiting for you.</p></div>}
     </div>
     <div className="w4-ref-steve-visual">
      <div className="w4-ref-steve-orbit w4-ref-steve-orbit-a"/><div className="w4-ref-steve-orbit w4-ref-steve-orbit-b"/>
      <div className="w4-ref-steve-image-frame"><Image src="https://cdn.marvel.com/content/1x/003cap_ons_mas_mob_02.jpg" alt="Steve Rogers as Captain America" fill unoptimized sizes="(max-width:700px) 100vw,50vw"/><div className="w4-ref-steve-image-shade"/><span className="w4-ref-steve-image-caption">STEVE ROGERS <i> / </i> CAPTAIN AMERICA</span></div>
      <button className={"w4-ref-steve-seal"+(shieldTapped?" is-lit":"")} type="button" aria-label="Tap the little star" aria-pressed={shieldTapped} onClick={()=>setShieldTapped(v=>!v)}><span>THE</span><b>★</b><span>{shieldTapped?"A DETAIL REMEMBERED":"FIRST AVENGER"}</span></button>
      <div className="w4-ref-steve-sidecode">WORLD 04 <i>—</i> A TRIBUTE IN BLUE & GOLD</div>
+     <AnimatePresence>{shieldTapped&&<motion.div className="w4-ref-steve-discovery" initial={reduced?false:{opacity:0,y:14,filter:"blur(5px)"}} animate={{opacity:1,y:0,filter:"blur(0px)"}} exit={{opacity:0,y:8}} transition={{duration:.45}}><span>✦ &nbsp; A DETAIL I REMEMBERED</span><p>You like Captain America. I remembered — and made sure he had a place here.</p></motion.div>}</AnimatePresence>
     </div>
    </div>
    <div className="w4-ref-steve-footer"><span>FOR THE LITTLE THINGS YOU LIKE</span><i/><span>THOUGHTFULLY PLACED, NEVER ASSUMED</span></div><p className="w4-ref-steve-afterword">A LITTLE THING I REMEMBERED ABOUT YOU <span>✦</span> A LITTLE PLACE FOR IT IN YOUR WORLD</p>
