@@ -105,3 +105,143 @@
 @media(prefers-reduced-motion:reduce){
  .w4-ref-light-ribbons i,.w4-ref-moon-halo,.w4-ref-moon-halo:before,.w4-ref-moon-halo:after,.w4-ref-hero-art,.w4-ref-enter span{animation:none!important}
 }
+
+/* WORLD 04 — full-world motion pass. Preserve the approved artwork and layout. */
+.w4-ref{
+ --w4-pointer-x:50%;--w4-pointer-y:40%;
+ position:relative;isolation:isolate;
+}
+.w4-ref section{position:relative;isolation:isolate;overflow:hidden}
+.w4-ref section:not(.w4-ref-hero)::before{
+ content:"";position:absolute;z-index:-1;inset:-18%;
+ pointer-events:none;opacity:.42;
+ background:
+ radial-gradient(ellipse at var(--w4-pointer-x) var(--w4-pointer-y),rgba(157,190,207,.105),transparent 31%),
+ radial-gradient(ellipse at 78% 24%,rgba(209,174,133,.09),transparent 34%),
+ radial-gradient(ellipse at 18% 82%,rgba(120,157,176,.08),transparent 37%);
+ transform:translate3d(0,0,0);
+ animation:w4WorldBreath 16s ease-in-out infinite alternate;
+}
+.w4-ref section:not(.w4-ref-hero)::after{
+ content:"";position:absolute;z-index:-1;pointer-events:none;
+ width:34vw;height:34vw;min-width:240px;min-height:240px;border-radius:50%;
+ right:-16%;top:8%;border:1px solid rgba(224,205,169,.075);
+ box-shadow:0 0 70px rgba(155,190,207,.045),inset 0 0 70px rgba(155,190,207,.035);
+ animation:w4SlowOrbit 42s linear infinite;
+}
+.w4-ref section.w4-in-view .w4-ref-section-label,
+.w4-ref section.w4-in-view .w4-ref-overline,
+.w4-ref section.w4-in-view h2,
+.w4-ref section.w4-in-view .w4-ref-lead,
+.w4-ref section.w4-in-view .w4-ref-notes-intro,
+.w4-ref section.w4-in-view .w4-ref-portrait-intro{
+ animation:w4SectionArrive 1s cubic-bezier(.2,.72,.2,1) both;
+}
+.w4-ref section.w4-in-view .w4-ref-section-label{animation-delay:.04s}
+.w4-ref section.w4-in-view h2{animation-delay:.13s}
+.w4-ref section.w4-in-view .w4-ref-quality-tabs button,
+.w4-ref section.w4-in-view .w4-ref-notes-list>button,
+.w4-ref section.w4-in-view .w4-ref-reminders>button,
+.w4-ref section.w4-in-view .w4-ref-portrait-grid article,
+.w4-ref section.w4-in-view .w4-ref-keep li{
+ animation:w4ItemRise .85s cubic-bezier(.2,.72,.2,1) both;
+}
+.w4-ref section.w4-in-view .w4-ref-quality-tabs button:nth-child(2),
+.w4-ref section.w4-in-view .w4-ref-notes-list>button:nth-child(2),
+.w4-ref section.w4-in-view .w4-ref-reminders>button:nth-child(2),
+.w4-ref section.w4-in-view .w4-ref-portrait-grid article:nth-child(2),
+.w4-ref section.w4-in-view .w4-ref-keep li:nth-child(2){animation-delay:.09s}
+.w4-ref section.w4-in-view .w4-ref-quality-tabs button:nth-child(3),
+.w4-ref section.w4-in-view .w4-ref-notes-list>button:nth-child(3),
+.w4-ref section.w4-in-view .w4-ref-reminders>button:nth-child(3),
+.w4-ref section.w4-in-view .w4-ref-portrait-grid article:nth-child(3),
+.w4-ref section.w4-in-view .w4-ref-keep li:nth-child(3){animation-delay:.18s}
+.w4-ref section.w4-in-view .w4-ref-notes-list>button:nth-child(4){animation-delay:.27s}
+.w4-ref section.w4-in-view .w4-ref-notes-list>button:nth-child(5){animation-delay:.36s}
+.w4-ref section.w4-in-view .w4-ref-notes-list>button:nth-child(6){animation-delay:.45s}
+
+/* Interactive surfaces respond with light, lift and depth rather than card redesigns. */
+.w4-ref button{ -webkit-tap-highlight-color:transparent }
+.w4-ref button:not(.w4-ref-modal-close):not(.w4-ref-copy){
+ transition:transform .42s cubic-bezier(.2,.8,.2,1),color .35s,border-color .35s,background .35s,filter .35s;
+}
+.w4-ref .w4-ref-quality-tabs button:hover,
+.w4-ref .w4-ref-notes-list>button:hover,
+.w4-ref .w4-ref-reminders>button:hover{transform:translateX(8px);filter:brightness(1.22)}
+.w4-ref .w4-ref-quality-tabs button:active,
+.w4-ref .w4-ref-notes-list>button:active,
+.w4-ref .w4-ref-reminders>button:active{transform:scale(.985)}
+.w4-ref .w4-ref-quality-detail,
+.w4-ref .w4-ref-reminder-detail,
+.w4-ref .w4-ref-star-detail{position:relative}
+.w4-ref .w4-ref-quality-detail:after,
+.w4-ref .w4-ref-reminder-detail:after{
+ content:"";position:absolute;left:0;top:0;width:76px;height:1px;
+ background:linear-gradient(90deg,#e5c99b,transparent);
+ box-shadow:0 0 18px #e5c99b88;
+ animation:w4LineGlow 4s ease-in-out infinite alternate;
+}
+
+/* The constellation becomes a living celestial instrument. */
+.w4-ref-sky{perspective:900px}
+.w4-ref-orbit{transform-origin:center;animation:w4OrbitTurn 36s linear infinite}
+.w4-ref-orbit.orbit-two{animation-duration:52s;animation-direction:reverse}
+.w4-ref-star{transform-origin:center;animation:w4StarFloat 4.5s ease-in-out infinite}
+.w4-ref-star:nth-of-type(2){animation-delay:-1.1s}
+.w4-ref-star:nth-of-type(3){animation-delay:-2.2s}
+.w4-ref-star:nth-of-type(4){animation-delay:-3.3s}
+.w4-ref-star:nth-of-type(5){animation-delay:-.7s}
+.w4-ref-star i{animation:w4StarPulse 2.8s ease-in-out infinite}
+.w4-ref-star.chosen i{animation:w4StarChosen 1.5s ease-in-out infinite}
+.w4-ref-sky-center{animation:w4CenterPulse 6s ease-in-out infinite}
+
+/* A soft cinematic shimmer travels through the portrait and finale moments. */
+.w4-ref-portrait-image{position:relative;overflow:hidden}
+.w4-ref-portrait-image:after{
+ content:"";position:absolute;inset:-80% -35%;pointer-events:none;
+ background:linear-gradient(110deg,transparent 42%,rgba(244,225,190,.16) 49%,transparent 56%);
+ transform:translateX(-65%) rotate(8deg);animation:w4ImageSheen 9s ease-in-out infinite;
+}
+.w4-ref-portrait-grid article:nth-child(2) .w4-ref-portrait-image:after{animation-delay:2.2s}
+.w4-ref-portrait-grid article:nth-child(3) .w4-ref-portrait-image:after{animation-delay:4.4s}
+.w4-ref-final-orbit{animation:w4FinalOrbit 34s linear infinite}
+.w4-ref-final-mark{animation:w4MarkGlow 5s ease-in-out infinite}
+.w4-ref-finale .w4-ref-final-content>button{position:relative;overflow:hidden}
+.w4-ref-finale .w4-ref-final-content>button:after{
+ content:"";position:absolute;inset:0;transform:translateX(-120%);
+ background:linear-gradient(100deg,transparent,rgba(255,255,255,.16),transparent);
+ animation:w4ButtonSweep 5.5s ease-in-out infinite;
+}
+.w4-ref-modal article{animation:w4ModalBloom .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes w4WorldBreath{0%{transform:translate3d(-1.5%,0,0) scale(.96)}100%{transform:translate3d(1.5%,1%,0) scale(1.04)}}
+@keyframes w4SlowOrbit{to{transform:rotate(360deg)}}
+@keyframes w4SectionArrive{from{opacity:0;transform:translate3d(0,24px,0);filter:blur(4px)}to{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}}
+@keyframes w4ItemRise{from{opacity:0;transform:translate3d(0,18px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes w4LineGlow{from{opacity:.35;transform:scaleX(.65);transform-origin:left}to{opacity:1;transform:scaleX(1);transform-origin:left}}
+@keyframes w4OrbitTurn{to{transform:rotate(360deg)}}
+@keyframes w4StarFloat{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@keyframes w4StarPulse{0%,100%{filter:drop-shadow(0 0 3px rgba(237,213,165,.5))}50%{filter:drop-shadow(0 0 13px rgba(237,213,165,1))}}
+@keyframes w4StarChosen{0%,100%{transform:scale(1);filter:drop-shadow(0 0 8px #f4d69c)}50%{transform:scale(1.6);filter:drop-shadow(0 0 22px #f4d69c)}}
+@keyframes w4CenterPulse{0%,100%{opacity:.58;letter-spacing:.18em}50%{opacity:1;letter-spacing:.25em}}
+@keyframes w4ImageSheen{0%,20%{transform:translateX(-65%) rotate(8deg)}55%,100%{transform:translateX(65%) rotate(8deg)}}
+@keyframes w4FinalOrbit{to{transform:rotate(-360deg)}}
+@keyframes w4MarkGlow{0%,100%{text-shadow:0 0 10px #e7ce9b55}50%{text-shadow:0 0 32px #e7ce9bcc,0 0 70px #a8c8d855}}
+@keyframes w4ButtonSweep{0%,35%{transform:translateX(-120%)}70%,100%{transform:translateX(120%)}}
+@keyframes w4ModalBloom{from{opacity:0;transform:translateY(18px) scale(.97);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@media(max-width:700px){
+ .w4-ref section:not(.w4-ref-hero)::after{width:65vw;height:65vw;right:-32%;opacity:.6}
+ .w4-ref .w4-ref-quality-tabs button:hover,
+ .w4-ref .w4-ref-notes-list>button:hover,
+ .w4-ref .w4-ref-reminders>button:hover{transform:translateX(3px)}
+ .w4-ref-sky{transform:scale(.94);transform-origin:center}
+ .w4-ref-portrait-image:after{animation-duration:12s}
+}
+@media(prefers-reduced-motion:reduce){
+ .w4-ref section:before,.w4-ref section:after,
+ .w4-ref section.w4-in-view *,
+ .w4-ref-orbit,.w4-ref-star,.w4-ref-star i,.w4-ref-sky-center,
+ .w4-ref-portrait-image:after,.w4-ref-final-orbit,.w4-ref-final-mark,
+ .w4-ref-finale .w4-ref-final-content>button:after,.w4-ref-modal article{
+  animation:none!important;transition:none!important
+ }
+}
