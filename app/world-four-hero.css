@@ -47,3 +47,28 @@
 @media(prefers-reduced-motion:reduce){
  .w4-ref-hero::before,.w4-ref-hero::after,.w4-ref-hero-art,.w4-ref-hero-content>*{animation:none!important}
 }
+
+/* Advanced cinematic atmosphere: layered canvas particles + pointer-reactive starlight. */
+.w4-ref-hero{isolation:isolate;overflow:hidden}
+.w4-ref-atmosphere{position:absolute;z-index:1;inset:0;width:100%;height:100%;pointer-events:auto;mix-blend-mode:screen;opacity:.9}
+.w4-ref-hero-shade{z-index:0}
+.w4-ref-hero-content{z-index:2}
+.w4-ref-hero-art{will-change:transform;transition:filter 1.2s ease}
+.w4-ref-hero:hover .w4-ref-hero-art{filter:saturate(.95) contrast(1.1) brightness(1.04)}
+.w4-ref-hero-content{animation:w4HeroFocus 1.1s cubic-bezier(.2,.75,.25,1) both}
+.w4-ref-world{animation:w4HeroFocus .8s .08s both}
+.w4-ref-kicker{animation:w4HeroFocus .9s .22s both}
+.w4-ref-eyebrow{animation:w4HeroFocus .9s .34s both}
+.w4-ref-hero h1{animation:w4HeroFocus 1s .45s both;text-shadow:0 3px 35px #0005}
+.w4-ref-lead{animation:w4HeroFocus 1s .58s both}
+.w4-ref-enter{animation:w4HeroFocus 1s .7s both;box-shadow:0 0 0 0 #d8bd8e00;transition:box-shadow .45s,background .35s,transform .35s}
+.w4-ref-enter:hover{box-shadow:0 0 32px #d8bd8e38;transform:translateY(-3px)}
+@keyframes w4HeroFocus{from{opacity:0;filter:blur(5px);transform:translateY(22px)}to{opacity:1;filter:blur(0);transform:translateY(0)}}
+@media(max-width:700px){
+ .w4-ref-atmosphere{opacity:.68;pointer-events:none}
+ .w4-ref-hero-art{object-position:66% 18%}
+ .w4-ref-hero-content{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+ .w4-ref-hero-content,.w4-ref-world,.w4-ref-kicker,.w4-ref-eyebrow,.w4-ref-hero h1,.w4-ref-lead,.w4-ref-enter{animation:none!important}
+}
