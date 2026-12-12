@@ -1097,3 +1097,32 @@
 @media(prefers-reduced-motion:reduce){
  .w4-ref-steve-backdrop b,.w4-ref-steve-orbit,.w4-ref-steve-image-frame img{animation:none!important;transition:none!important}
 }
+
+
+/* WORLD 04 / FIX: contain the Captain America artwork inside its editorial column.
+   Explicit sizing prevents global image rules from letting the artwork cover the section. */
+.w4-ref-steve{position:relative!important;width:100%;box-sizing:border-box}
+.w4-ref-steve-topline,.w4-ref-steve-stage,.w4-ref-steve-footer{position:relative!important;z-index:2!important;width:100%;max-width:1120px;margin-left:auto!important;margin-right:auto!important}
+.w4-ref-steve-stage{display:grid!important;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)!important;align-items:center!important;gap:clamp(28px,5vw,76px)!important}
+.w4-ref-steve-copy{position:relative!important;z-index:3!important;display:block!important;min-width:0!important;visibility:visible!important;opacity:1!important}
+.w4-ref-steve-visual{position:relative!important;display:block!important;width:100%!important;height:clamp(500px,48vw,660px)!important;min-height:0!important;max-height:660px!important;overflow:visible!important;isolation:isolate}
+.w4-ref-steve-image-frame{position:absolute!important;display:block!important;inset:2% 8% 3% 7%!important;width:auto!important;height:auto!important;max-width:none!important;max-height:none!important;overflow:hidden!important}
+.w4-ref-steve-image-frame img{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:50% 28%!important}
+.w4-ref-steve-image-shade,.w4-ref-steve-image-caption{position:absolute!important}
+.w4-ref-steve-orbit{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%) rotate(-18deg) scaleY(.78)!important;pointer-events:none!important}
+.w4-ref-steve-orbit-b{transform:translate(-50%,-50%) rotate(22deg) scaleY(.65)!important}
+.w4-ref-steve-seal,.w4-ref-steve-sidecode{position:absolute!important;z-index:5!important}
+.w4-ref-steve-backdrop{z-index:0!important}
+.w4-ref-steve .w4-ref-steve-copy h2,
+.w4-ref-steve .w4-ref-steve-copy p,
+.w4-ref-steve .w4-ref-steve-quote,
+.w4-ref-steve .w4-ref-steve-note-trigger{visibility:visible!important;opacity:1}
+@media(max-width:700px){
+ .w4-ref-steve-stage{grid-template-columns:minmax(0,1fr)!important;gap:18px!important}
+ .w4-ref-steve-copy{order:1!important}
+ .w4-ref-steve-visual{order:2!important;width:100%!important;height:clamp(420px,125vw,560px)!important;max-height:560px!important;min-height:0!important;margin:8px 0 0!important}
+ .w4-ref-steve-image-frame{inset:2% 7% 3% 5%!important}
+ .w4-ref-steve-image-frame img{object-position:50% 24%!important}
+ .w4-ref-steve-seal{right:0!important;top:5%!important}
+ .w4-ref-steve-sidecode{right:0!important}
+}
