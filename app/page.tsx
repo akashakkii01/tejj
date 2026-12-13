@@ -6,14 +6,14 @@ import { Check, Heart, X } from "lucide-react";
 import "./world-four-hero.css";
 
 const keepsakes = [
-  ["SAFETY", "You deserve to feel safe.", "Harassment, intimidation and violence are never a woman's fault. She should not have to shrink her life, stay silent or carry the responsibility for someone else's behaviour."],
-  ["TO BE HEARD", "Fear should never silence a voice.", "Women deserve to be listened to and taken seriously. Their experiences should not be dismissed, minimised or turned into arguments about whether they are allowed to feel afraid."],
-  ["DIGNITY", "Respect is not conditional.", "A woman's clothes, choices, relationships, work or independence never decide whether she deserves respect. Her dignity is not something she has to prove."],
+  ["SAFETY", "You deserve to feel safe.", "Harassment, intimidation and violence are never never your fault. You should never have to shrink your life, stay silent or carry responsibility for someone else's behaviour."],
+  ["TO BE HEARD", "Fear should never silence a voice.", "You deserve to be listened to and taken seriously. Your experiences should never be dismissed, minimised or turned into arguments about whether you are allowed to feel afraid."],
+  ["DIGNITY", "Respect is not conditional.", "Your clothes, choices, relationships, work or independence never decide whether you deserve respect. Your dignity is not something you have to prove."],
   ["FREEDOM", "A life that belongs to you.", "The freedom to study, work, travel, say no, change direction and make decisions should not come with fear or an apology."],
   ["SOLIDARITY", "No one should have to stand alone.", "Listening, believing, supporting and making room for one another can help create the kinder, safer world women deserve."]
 ];
 
-const noteText = "I wanted this part of the Dreamverse to be about more than admiration. I wanted to make room for the things you care about: a woman's right to feel safe, to be heard, to make her own choices and to live with dignity. Harassment, disrespect and violence are never something women should have to plan their lives around, and the responsibility never belongs to the person experiencing them. I also hope you remember that your strength does not cancel out your softer side. On days when things feel heavy, or even when your body is hurting, you deserve patience and care. You can take your time with trust, keep your boundaries and choose what feels right for you. You do not have to prove anything to deserve kindness. I hope the world meets you with more gentleness, and that it always leaves room for the things that make you smile — a little adventure, a song you love, a mountain view, and your own kind of hero courage. This is simply a small world made with care, from details I remembered. ♡";
+const noteText = "I wanted this part of the Dreamverse to be about more than admiration. I wanted to make room for the things you care about: your right to feel safe, to be heard, to make your own choices and to live with dignity. Harassment, disrespect and violence are never something women should have to plan their lives around, and the responsibility never belongs to the person experiencing them. I also hope you remember that your strength does not cancel out your softer side. On days when things feel heavy, or even when your body is hurting, you deserve patience and care. You can take your time with trust, keep your boundaries and choose what feels right for you. You do not have to prove anything to deserve kindness. I hope the world meets you with more gentleness, and that it always leaves room for the things that make you smile — a little adventure, a song you love, a mountain view, and your own kind of hero courage. This is simply a small world made with care, from details I remembered. ♡";
 
 export default function WorldFour() {
   const [openKeep, setOpenKeep] = useState(-1);
@@ -38,15 +38,15 @@ export default function WorldFour() {
       <section className="w4-ref-portrait w4-ref-chapter05" id="portrait">
         <div className="w4-ref-atmosphere-petals" aria-hidden="true">{Array.from({ length: 9 }, (_, i) => <i key={i} style={{ "--petal": i } as React.CSSProperties} />)}</div>
         <div className="w4-ref-chapter05-inner">
-          <div className="w4-ref-section-label"><span>05</span> / WHAT SHE STANDS FOR</div>
+          <div className="w4-ref-section-label"><span>05</span> / WHAT YOU STAND FOR</div>
           <div className="w4-ref-chapter05-heading">
-            <p className="w4-ref-overline">THE CONVICTIONS THAT MAKE HER, HER</p>
-            <h2>She knows<br /><em>what matters.</em></h2>
+            <p className="w4-ref-overline">THE CONVICTIONS THAT MATTER TO YOU</p>
+            <h2>You know<br /><em>what matters.</em></h2>
             <p>There is strength in having your own mind, speaking honestly and refusing to become smaller just to make life easier for everyone else. The things you believe in deserve room to be heard.</p>
           </div>
           <div className="w4-ref-chapter05-scenes">
             <motion.article initial={reduced ? false : { opacity: 0, y: 34 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .25 }} transition={{ duration: .7 }}>
-              <span>01 / HER VOICE</span><h3>Say what<br /><em>you believe.</em></h3>
+              <span>01 / YOUR VOICE</span><h3>Say what<br /><em>you believe.</em></h3>
               <p>Your opinions matter. You can question, disagree, set a boundary and change your mind. You never need to apologise for having a voice of your own.</p><b>↗</b>
             </motion.article>
             <motion.article initial={reduced ? false : { opacity: 0, y: 34 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .25 }} transition={{ duration: .7, delay: .12 }}>
@@ -54,12 +54,12 @@ export default function WorldFour() {
               <p>Believing women, listening without dismissing them and making space for their choices are meaningful acts. Support should be more than words; it should show up.</p><b>✧</b>
             </motion.article>
             <motion.article initial={reduced ? false : { opacity: 0, y: 34 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .25 }} transition={{ duration: .7, delay: .24 }}>
-              <span>03 / HER OWN DIRECTION</span><h3>Never ask<br /><em>permission to be you.</em></h3>
+              <span>03 / YOUR OWN DIRECTION</span><h3>Never ask<br /><em>permission to be you.</em></h3>
               <p>Your choices, ambitions and boundaries belong to you. You deserve respect without having to earn it by being agreeable, quiet or convenient.</p><b>✦</b>
             </motion.article>
           </div>
-          <div className="w4-ref-memory-ribbon"><span>HER VOICE MATTERS</span><i>✦</i><span>WOMEN STAND TOGETHER</span><i>✦</i><span>FREEDOM & DIGNITY</span></div>
-          <p className="w4-ref-chapter05-foot">NOT A DEFINITION OF HER — JUST ROOM FOR WHAT MATTERS TO HER.</p>
+          <div className="w4-ref-memory-ribbon"><span>YOUR VOICE MATTERS</span><i>✦</i><span>WOMEN STAND TOGETHER</span><i>✦</i><span>FREEDOM & DIGNITY</span></div>
+          <p className="w4-ref-chapter05-foot">NOT A DEFINITION — JUST ROOM FOR WHAT MATTERS TO YOU.</p>
         </div>
       </section>
 
@@ -69,7 +69,7 @@ export default function WorldFour() {
           <div className="w4-ref-section-label"><span>06</span> / THE WORLD SHOULD BE KINDER</div>
           <p className="w4-ref-overline">SAFETY IS NOT TOO MUCH TO ASK</p>
           <h2>A world<br /><em>without fear.</em></h2>
-          <p className="w4-ref-chapter06-intro">Women should be able to move through ordinary days without planning around harassment, intimidation or the possibility of violence. Safety, dignity and freedom should never feel like privileges.</p>
+          <p className="w4-ref-chapter06-intro">You should be able to move through ordinary days without planning around harassment, intimidation or the possibility of violence. Your safety, dignity and freedom should never feel like privileges.</p>
           <div className="w4-ref-keepsake-list">
             {keepsakes.map((item, i) => (
               <button key={item[0]} className={openKeep === i ? "active" : ""} onClick={() => setOpenKeep(openKeep === i ? -1 : i)} aria-expanded={openKeep === i}>
@@ -81,7 +81,7 @@ export default function WorldFour() {
               </button>
             ))}
           </div>
-          <div className="w4-ref-chapter06-postcard"><span>THE WORLD WE SHOULD KEEP WORKING TOWARDS</span><strong>A world where no woman has to trade her freedom for safety, or her voice for acceptance.</strong><small>SAFETY IS A RIGHT. DIGNITY IS A RIGHT. FREEDOM IS A RIGHT.</small></div>
+          <div className="w4-ref-chapter06-postcard"><span>THE WORLD WE SHOULD KEEP WORKING TOWARDS</span><strong>A world where you never have to trade your freedom for safety, or your voice for acceptance.</strong><small>SAFETY IS A RIGHT. DIGNITY IS A RIGHT. FREEDOM IS A RIGHT.</small></div>
         </div>
       </section>
 
