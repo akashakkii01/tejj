@@ -36,6 +36,7 @@ export default function WorldFour() {
     <main className="w4-ref" id="top">
       <motion.div className="w4-ref-reading-progress" style={{ scaleX: progress }} aria-hidden="true" />
       <section className="w4-ref-portrait w4-ref-chapter05" id="portrait">
+        <div className="w4-ref-atmosphere-petals" aria-hidden="true">{Array.from({ length: 9 }, (_, i) => <i key={i} style={{ "--petal": i } as React.CSSProperties} />)}</div>
         <div className="w4-ref-chapter05-inner">
           <div className="w4-ref-section-label"><span>05</span> / WHAT SHE STANDS FOR</div>
           <div className="w4-ref-chapter05-heading">
@@ -80,7 +81,7 @@ export default function WorldFour() {
               </button>
             ))}
           </div>
-          <div className="w4-ref-chapter06-postcard"><span>A NOTE TO CARRY WITH YOU</span><strong>You deserve respect on your loud days, your quiet days, and every day in between.</strong><small>KEEP YOUR VOICE. KEEP YOUR BOUNDARIES. KEEP YOURSELF.</small></div>
+          <div className="w4-ref-chapter06-postcard"><span>THE WORLD WE SHOULD KEEP WORKING TOWARDS</span><strong>A world where no woman has to trade her freedom for safety, or her voice for acceptance.</strong><small>SAFETY IS A RIGHT. DIGNITY IS A RIGHT. FREEDOM IS A RIGHT.</small></div>
         </div>
       </section>
 
