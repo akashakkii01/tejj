@@ -6,14 +6,14 @@ import { Check, Heart, X } from "lucide-react";
 import "./world-four-hero.css";
 
 const keepsakes = [
-  ["SAFETY", "You deserve to feel safe.", "Harassment, intimidation and violence are never your fault. You should never have to shrink your life, stay silent or carry responsibility for someone else's behaviour."],
-  ["TO BE HEARD", "Fear should never silence a voice.", "You deserve to be listened to and taken seriously. Your experiences should never be dismissed, minimised or turned into arguments about whether you are allowed to feel afraid."],
-  ["DIGNITY", "Respect is not conditional.", "Your clothes, choices, relationships, work or independence never decide whether you deserve respect. Your dignity is not something you have to prove."],
-  ["FREEDOM", "A life that belongs to you.", "The freedom to study, work, travel, say no, change direction and make decisions should not come with fear or an apology."],
-  ["SOLIDARITY", "No one should have to stand alone.", "Listening, believing, supporting and making room for one another can help create the kinder, safer world women deserve."]
+  ["SAFETY", "Freedom should feel safe.", "You should be able to travel, explore, study, work and enjoy ordinary moments without having to plan your life around harassment or intimidation. The responsibility for harmful behaviour never belongs to you."],
+  ["TO BE HEARD", "Your voice deserves space.", "Your opinions, experiences and questions matter. You can speak up, disagree and be taken seriously without having to make your words smaller for someone else's comfort."],
+  ["DIGNITY", "Respect is never conditional.", "Your clothes, choices, ambitions, relationships and independence do not decide whether you deserve respect. You never have to prove your worth by being quiet or agreeable."],
+  ["FREEDOM", "Your life. Your direction.", "You get to choose your own path, change your mind, set boundaries, discover new places and decide what a fulfilling life looks like to you."],
+  ["SOLIDARITY", "Equality means standing together.", "Listening to women, respecting their choices and making room for their voices should be part of everyday life — not something they have to keep asking for."]
 ];
 
-const noteText = "I wanted this part of the Dreamverse to be about more than admiration. I wanted to make room for the things you care about: your right to feel safe, to be heard, to make your own choices and to live with dignity. Harassment, disrespect and violence are never something women should have to plan their lives around, and the responsibility never belongs to the person experiencing them. I also hope you remember that your strength does not cancel out your softer side. On days when things feel heavy, or even when your body is hurting, you deserve patience and care. You can take your time with trust, keep your boundaries and choose what feels right for you. You do not have to prove anything to deserve kindness. I hope the world meets you with more gentleness, and that it always leaves room for the things that make you smile — a little adventure, a song you love, a mountain view, and your own kind of hero courage. This is simply a small world made with care, from details I remembered. ♡";
+const noteText = "I wanted these last moments of this little world to hold more than one side of you. The part that knows her own mind, makes her own choices and wants the freedom to discover life in her own way. The part that believes women deserve equality, safety, dignity and a voice that is heard. And the part that can find happiness in a journey, a mountain view, a new place or a song that arrives at just the right moment. I hope you never feel you have to become smaller to fit someone else's expectations. Keep your independence, your opinions, your curiosity and your boundaries. And remember that being strong doesn't mean you have to be strong every single day; you deserve kindness and room to rest, too. May there always be new roads to explore, beautiful places to see and music to make the journey better. This is simply a small world made with care, from details I remembered. ♡";
 
 export default function WorldFour() {
   const [openKeep, setOpenKeep] = useState(-1);
@@ -42,23 +42,23 @@ export default function WorldFour() {
           <div className="w4-ref-chapter05-heading">
             <p className="w4-ref-overline">THE CONVICTIONS THAT MATTER TO YOU</p>
             <h2>You know<br /><em>what matters.</em></h2>
-            <p>There is strength in having your own mind, speaking honestly and refusing to become smaller just to make life easier for everyone else. The things you believe in deserve room to be heard.</p>
+            <p>You have your own mind, your own direction and the right to decide what your life becomes. Your independence, curiosity and convictions deserve space — not permission.</p>
           </div>
           <div className="w4-ref-chapter05-scenes">
             <motion.article initial={reduced ? false : { opacity: 0, y: 34 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .25 }} transition={{ duration: .7 }}>
-              <span>01 / YOUR VOICE</span><h3>Say what<br /><em>you believe.</em></h3>
-              <p>Your opinions matter. You can question, disagree, set a boundary and change your mind. You never need to apologise for having a voice of your own.</p><b>↗</b>
+              <span>01 / YOUR VOICE</span><h3>Never make<br /><em>yourself smaller.</em></h3>
+              <p>Your opinions matter. You can question, disagree, set a boundary and stand by what you believe. You don't have to soften your voice to deserve respect.</p><b>↗</b>
             </motion.article>
             <motion.article initial={reduced ? false : { opacity: 0, y: 34 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .25 }} transition={{ duration: .7, delay: .12 }}>
-              <span>02 / SOLIDARITY</span><h3>Stand beside<br /><em>one another.</em></h3>
-              <p>Believing women, listening without dismissing them and making space for their choices are meaningful acts. Support should be more than words; it should show up.</p><b>✧</b>
+              <span>02 / EQUALITY</span><h3>Respect is<br /><em>for everyone.</em></h3>
+              <p>Women's freedom, safety and choices should never be treated as negotiable. Listening, believing and standing beside one another makes respect real.</p><b>✧</b>
             </motion.article>
             <motion.article initial={reduced ? false : { opacity: 0, y: 34 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .25 }} transition={{ duration: .7, delay: .24 }}>
-              <span>03 / YOUR OWN DIRECTION</span><h3>Never ask<br /><em>permission to be you.</em></h3>
-              <p>Your choices, ambitions and boundaries belong to you. You deserve respect without having to earn it by being agreeable, quiet or convenient.</p><b>✦</b>
+              <span>03 / YOUR OWN DIRECTION</span><h3>Make a life<br /><em>that feels like yours.</em></h3>
+              <p>Choose your own path. Take the trip, find the mountain view, explore somewhere new and follow the things that make you feel alive. Your life belongs to you.</p><b>✦</b>
             </motion.article>
           </div>
-          <div className="w4-ref-memory-ribbon"><span>YOUR VOICE MATTERS</span><i>✦</i><span>WOMEN STAND TOGETHER</span><i>✦</i><span>FREEDOM & DIGNITY</span></div>
+          <div className="w4-ref-memory-ribbon"><span>YOUR VOICE MATTERS</span><i>✦</i><span>YOUR OWN PATH</span><i>✦</i><span>FREEDOM & DIGNITY</span></div>
           <p className="w4-ref-chapter05-foot">NOT A DEFINITION — JUST ROOM FOR WHAT MATTERS TO YOU.</p>
         </div>
       </section>
@@ -69,7 +69,7 @@ export default function WorldFour() {
           <div className="w4-ref-section-label"><span>06</span> / THE WORLD SHOULD BE KINDER</div>
           <p className="w4-ref-overline">SAFETY IS NOT TOO MUCH TO ASK</p>
           <h2>A world<br /><em>without fear.</em></h2>
-          <p className="w4-ref-chapter06-intro">You should be able to move through ordinary days without planning around harassment, intimidation or the possibility of violence. Your safety, dignity and freedom should never feel like privileges.</p>
+          <p className="w4-ref-chapter06-intro">A kinder world is one where you can move freely, make your own choices and be heard without fear. Safety, equality and dignity should be ordinary parts of life — never privileges you have to earn.</p>
           <div className="w4-ref-keepsake-list">
             {keepsakes.map((item, i) => (
               <button key={item[0]} className={openKeep === i ? "active" : ""} onClick={() => setOpenKeep(openKeep === i ? -1 : i)} aria-expanded={openKeep === i}>
@@ -81,7 +81,7 @@ export default function WorldFour() {
               </button>
             ))}
           </div>
-          <div className="w4-ref-chapter06-postcard"><span>THE WORLD WE SHOULD KEEP WORKING TOWARDS</span><strong>A world where you never have to trade your freedom for safety, or your voice for acceptance.</strong><small>SAFETY IS A RIGHT. DIGNITY IS A RIGHT. FREEDOM IS A RIGHT.</small></div>
+          <div className="w4-ref-chapter06-postcard"><span>THE WORLD WE SHOULD KEEP WORKING TOWARDS</span><strong>A world where your freedom is respected, your voice is heard and you never have to trade one for the other.</strong><small>SAFETY IS A RIGHT. DIGNITY IS A RIGHT. FREEDOM IS A RIGHT.</small></div>
         </div>
       </section>
 
@@ -93,8 +93,8 @@ export default function WorldFour() {
           <span className="w4-ref-final-mark">✦</span>
           <p className="w4-ref-overline">STRENGTH AND SOFTNESS CAN LIVE TOGETHER</p>
           <h2>Even strong hearts<br /><em>need somewhere to rest.</em></h2>
-          <p>You do not have to be fearless every day. You are allowed to have difficult days, to feel uncertain, to need reassurance and to take your time. Being strong does not mean pretending that nothing hurts.</p>
-          <p>Even when a day is physically difficult, you deserve patience and gentleness. You do not owe anyone trust before it feels safe, and you never have to rush your heart to meet somebody else&apos;s expectations. I hope the people around you make it easier to be yourself — strong when you feel strong, soft when you need softness. And I hope life keeps its little wonders: a mountain somewhere ahead, a song that finds you at the right time, and a little Captain America courage when you need it.</p>
+          <p>You can be independent, sure of your choices and strong in your beliefs — and still have days when you feel tired, uncertain or simply need a little quiet. Those things don't contradict each other. You never have to prove your strength every day.</p>
+          <p>I hope you keep choosing your own direction: the places you want to see, the mountains that call you, the songs you return to and the things you believe in. May you always have the freedom to explore, the confidence to speak your mind and people around you who respect your boundaries. And when life gets heavy, I hope it gives you space to rest, too. A little reminder that strength can be gentle, and independence can still make room for care.</p>
           <button onClick={() => { setCopied(false); setPersonalNote(true); }}>OPEN YOUR LITTLE NOTE <span><Heart size={16} /></span></button>
         </div>
         <footer><span>WORLD 04 · THE STRENGTH I SEE IN YOU</span><span>MADE WITH RESPECT & ADMIRATION</span><a href="#portrait">BACK TO THE BEGINNING ↑</a></footer>
