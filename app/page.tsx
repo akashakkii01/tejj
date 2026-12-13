@@ -6,14 +6,14 @@ import { Check, Heart, X } from "lucide-react";
 import "./world-four-hero.css";
 
 const keepsakes = [
-  ["YOUR MIND", "Curiosity with a point of view.", "Keep asking questions, exploring ideas, and forming opinions that are genuinely your own."],
-  ["YOUR VOICE", "The courage to speak honestly.", "Your thoughts deserve to be heard. You can be considerate of others without silencing yourself."],
-  ["YOUR HEART", "Kindness with boundaries.", "Care deeply, but remember that your own peace and feelings deserve the same care you give to others."],
-  ["YOUR COURAGE", "The strength to begin again.", "You do not need to have every step figured out. Small steps, difficult choices, and fresh starts all count."],
-  ["YOUR PATH", "A life that feels like yours.", "There is no single timeline you have to follow. Let your choices reflect your values, hopes, and the person you want to become."]
+  ["YOUR OWN VOICE", "Never lose the way you see the world.", "Listen, learn, and stay open to new ideas — but let your decisions still sound like you. Your perspective deserves room."],
+  ["YOUR KIND HEART", "Let kindness include you, too.", "Care for people, but never forget that your peace, boundaries, and feelings deserve care as well."],
+  ["YOUR SENSE OF WONDER", "Keep finding reasons to look closer.", "Let little things still make you smile. Keep noticing, asking, laughing, and discovering what makes an ordinary day feel special."],
+  ["YOUR OPEN ROAD", "There are still so many places waiting.", "May there always be another view to discover, another road to wander, and another mountain morning that makes you pause."],
+  ["YOUR OWN DIRECTION", "A life that feels like yours.", "There is no single timeline you have to follow. Take the turns that feel right, change direction when you need to, and make the journey your own."]
 ];
 
-const noteText = "I made this because I wanted to celebrate the things I admire about you — your own perspective, your values, your kindness, and the way you keep becoming yourself. I hope life gives you beautiful places to discover, reasons to laugh, people who listen, and the freedom to choose a path that feels right to you. And on difficult days, remember that you do not have to be strong every second. You deserve the same patience you give to others. Keep being wonderfully, unapologetically you. ♡";
+const noteText = "I made this little world by remembering the details you have shared — the places you would love to explore, the music I wanted to choose thoughtfully for you, and even a little corner for Captain America. I hope the world keeps surprising you with beautiful journeys, mountain views, songs that find the right moment, and people who make you feel understood. Keep your own voice, your kindness, and the freedom to choose a life that feels like yours. And on the days when everything feels heavy, please remember you do not have to be strong every second. You deserve gentleness, too. This is simply a little reminder that the details you share can matter. ♡";
 
 export default function WorldFour() {
   const [openKeep, setOpenKeep] = useState(-1);
@@ -38,23 +38,24 @@ export default function WorldFour() {
           <div className="w4-ref-chapter05-heading">
             <p className="w4-ref-overline">NO ONE IS JUST ONE THING</p>
             <h2>Not a perfect picture.<br /><em>A real person.</em></h2>
-            <p>You get to be all of it — curious, thoughtful, brave, uncertain, growing. You never have to fit inside one description.</p>
+            <p>You are more than a list of qualities. You are also the little details you share, the places that call to you, the stories you love, and all the versions of yourself still waiting to unfold.</p>
           </div>
           <div className="w4-ref-chapter05-scenes">
             <motion.article initial={reduced ? false : { opacity: 0, y: 34 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .25 }} transition={{ duration: .7 }}>
-              <span>01 / YOUR VOICE</span><h3>A mind<br /><em>of your own.</em></h3>
-              <p>Keep asking questions. Keep forming opinions. Your perspective deserves room to grow.</p><b>✳</b>
+              <span>01 / THE PLACES THAT CALL</span><h3>Somewhere<br /><em>new awaits.</em></h3>
+              <p>May the roads you take lead to mountain air, beautiful views, and places that make you want to stay a little longer.</p><b>↗</b>
             </motion.article>
             <motion.article initial={reduced ? false : { opacity: 0, y: 34 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .25 }} transition={{ duration: .7, delay: .12 }}>
-              <span>02 / YOUR HEART</span><h3>Softness<br /><em>is strength, too.</em></h3>
-              <p>You can care deeply and still have boundaries. You can be strong and still need comfort.</p><b>✧</b>
+              <span>02 / THE LITTLE DETAILS</span><h3>Things remembered<br /><em>matter, too.</em></h3>
+              <p>A song, a passing mention, a favourite story. Sometimes the smallest details are the ones worth keeping.</p><b>✧</b>
             </motion.article>
             <motion.article initial={reduced ? false : { opacity: 0, y: 34 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .25 }} transition={{ duration: .7, delay: .24 }}>
-              <span>03 / YOUR JOURNEY</span><h3>Always<br /><em>becoming.</em></h3>
-              <p>Change, learn, begin again. There is no deadline for becoming who you want to be.</p><b>↗</b>
+              <span>03 / YOUR KIND OF HERO</span><h3>Keep your<br /><em>own kind of courage.</em></h3>
+              <p>A little Captain America corner made it in here, because I remembered he is one of your favourites.</p><b>✦</b>
             </motion.article>
           </div>
-          <p className="w4-ref-chapter05-foot">YOUR VOICE · YOUR CHOICES · YOUR OWN PACE</p>
+          <div className="w4-ref-memory-ribbon"><span>REMEMBERED WITH CARE</span><i>✦</i><span>THE MOUNTAINS YOU WANT TO SEE</span><i>✦</i><span>THE SONGS CHOSEN FOR YOU</span><i>✦</i><span>CAPTAIN AMERICA</span></div>
+          <p className="w4-ref-chapter05-foot">NOT JUST A WORLD OF WORDS — A WORLD MADE OF LITTLE DETAILS.</p>
         </div>
       </section>
 
@@ -63,7 +64,7 @@ export default function WorldFour() {
           <div className="w4-ref-section-label"><span>06</span> / THINGS WORTH KEEPING CLOSE</div>
           <p className="w4-ref-overline">A FEW THINGS I HOPE LIFE NEVER MAKES YOU FORGET</p>
           <h2>Keep what makes<br /><em>you, you.</em></h2>
-          <p className="w4-ref-chapter06-intro">Little reminders for whenever you need them. Choose one to open.</p>
+          <p className="w4-ref-chapter06-intro">A few things I hope you carry with you — wherever the next road takes you. Open the one you need today.</p>
           <div className="w4-ref-keepsake-list">
             {keepsakes.map((item, i) => (
               <button key={item[0]} className={openKeep === i ? "active" : ""} onClick={() => setOpenKeep(openKeep === i ? -1 : i)} aria-expanded={openKeep === i}>
@@ -75,7 +76,7 @@ export default function WorldFour() {
               </button>
             ))}
           </div>
-          <p className="w4-ref-chapter06-end">Keep your values close. Keep your wonder alive. And never make yourself smaller to fit somewhere.</p>
+          <div className="w4-ref-chapter06-postcard"><span>POSTCARD FROM THE ROAD AHEAD</span><strong>More mountains. More music. More moments that feel like yours.</strong><small>UNTIL THE NEXT BEAUTIFUL PLACE — KEEP GOING AT YOUR OWN PACE.</small></div>
         </div>
       </section>
 
@@ -86,8 +87,8 @@ export default function WorldFour() {
           <span className="w4-ref-final-mark">✦</span>
           <p className="w4-ref-overline">WHEREVER LIFE TAKES YOU</p>
           <h2>May it feel<br /><em>like your own.</em></h2>
-          <p>I hope the road ahead brings places that take your breath away, people who make you feel understood, and opportunities that make you excited for what comes next.</p>
-          <p>Keep your independent mind, your kind heart, and the courage to choose what feels right for you. You do not have to be perfect. Just keep being yourself.</p>
+          <p>May there be mountain mornings, unfamiliar streets, songs that arrive at exactly the right moment, and little adventures that become favourite memories.</p>
+          <p>May you always have the freedom to change, the courage to choose your own direction, and people beside you who make the journey feel lighter. You do not have to become anyone else. There is already so much ahead for you to discover as yourself.</p>
           <button onClick={() => { setCopied(false); setPersonalNote(true); }}>OPEN YOUR LITTLE NOTE <span><Heart size={16} /></span></button>
         </div>
         <footer><span>WORLD 04 · THE STRENGTH I SEE IN YOU</span><span>MADE WITH RESPECT & ADMIRATION</span><a href="#portrait">BACK TO THE BEGINNING ↑</a></footer>
