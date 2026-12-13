@@ -170,7 +170,7 @@ export default function WorldFour(){
     <h2>Keep what makes<br/><em>you, you.</em></h2>
     <p className="w4-ref-chapter06-intro">A little reminder for the days when the world gets loud.</p>
     <div className="w4-ref-keepsake-list">
-     {stars.map((item,i)=><button key={item[0]} className={star===i?"active":""} onClick={()=>setStar(star===i?-1:i)} aria-expanded={star===i}><span className="w4-ref-keepsake-number">0{i+1}</span><span className="w4-ref-keepsake-copy"><small>{item[0]}</small><b>{item[1]}</b>{star===i&&<motion em initial={{opacity:0,y:8}} animate={{opacity:1,y:0}}>{item[2]}</motion>}</span><i>{star===i?"−":"＋"}</i></button>)}
+     {stars.map((item,i)=><button key={item[0]} className={star===i?"active":""} onClick={()=>setStar(star===i?-1:i)} aria-expanded={star===i}><span className="w4-ref-keepsake-number">0{i+1}</span><span className="w4-ref-keepsake-copy"><small>{item[0]}</small><b>{item[1]}</b>{star===i&&<motion.em initial={{opacity:0,y:8}} animate={{opacity:1,y:0}}>{item[2]}</motion.em>}</span><i>{star===i?"−":"＋"}</i></button>)}
     </div>
     <p className="w4-ref-chapter06-end">Keep your values close. Keep your wonder alive. And never make yourself smaller to fit somewhere.</p>
    </div>
