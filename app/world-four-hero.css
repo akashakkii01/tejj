@@ -1319,3 +1319,73 @@
  .w4-ref-chapter07 footer{padding:20px 0;gap:12px;flex-direction:column;text-align:center}
 }
 @media(prefers-reduced-motion:reduce){.w4-ref-chapter07-glow,.w4-ref-chapter07 .w4-ref-final-mark{animation:none!important}}
+
+
+/* WORLD 04 — final visual polish for chapters 05, 06 and 07. */
+.w4-ref-chapter05,
+.w4-ref-chapter06,
+.w4-ref-chapter07{scroll-margin-top:18px}
+.w4-ref-chapter05-inner,
+.w4-ref-chapter06-inner{max-width:1160px}
+.w4-ref-chapter05-heading h2{font-size:clamp(64px,8.4vw,116px);line-height:.88}
+.w4-ref-chapter05-heading>p:last-child{font-size:clamp(15px,1.35vw,18px);line-height:1.95}
+.w4-ref-chapter05-scenes article{
+ min-height:365px;padding-top:36px;
+ background:linear-gradient(155deg,rgba(255,255,255,.025),transparent 62%);
+ transition:background .55s,transform .55s,border-color .55s;
+}
+.w4-ref-chapter05-scenes article:hover{
+ background:linear-gradient(155deg,rgba(215,189,141,.09),rgba(255,255,255,.015) 70%);
+ transform:translateY(-5px);
+}
+.w4-ref-chapter05-scenes article>span{font-size:9px}
+.w4-ref-chapter05-scenes h3{font-size:clamp(38px,4vw,56px);line-height:.94}
+.w4-ref-chapter05-scenes article p{font-size:14px;line-height:1.95}
+.w4-ref-chapter05-foot{font-size:9px}
+.w4-ref-chapter06{background-image:radial-gradient(ellipse at 90% 12%,rgba(255,255,255,.48),transparent 32%),radial-gradient(ellipse at 10% 75%,#a8784b20,transparent 34%),linear-gradient(130deg,#eee9df,#d9d8d0 62%,#eee9df)!important}
+.w4-ref-chapter06 h2{font-size:clamp(64px,8vw,108px);line-height:.88}
+.w4-ref-chapter06-intro{font-size:clamp(17px,1.5vw,20px)}
+.w4-ref-keepsake-list button{min-height:88px;position:relative}
+.w4-ref-keepsake-copy b{font-size:clamp(23px,2.5vw,30px)}
+.w4-ref-keepsake-copy em{font-size:14px;line-height:1.9}
+.w4-ref-keepsake-list button>i{width:34px;height:34px;font-size:20px}
+.w4-ref-chapter06-end{font-size:18px;line-height:1.9}
+.w4-ref-chapter07{background-image:radial-gradient(ellipse at 50% 40%,rgba(55,91,116,.34),transparent 45%),linear-gradient(135deg,#061321,#102c40 55%,#061321)!important}
+.w4-ref-chapter07 .w4-ref-final-content{max-width:760px}
+.w4-ref-chapter07 h2{font-size:clamp(76px,10vw,128px);line-height:.86}
+.w4-ref-chapter07 .w4-ref-final-content>p:not(.w4-ref-overline){font-size:clamp(16px,1.45vw,18px);line-height:2.05}
+.w4-ref-chapter07 .w4-ref-final-content button{min-height:58px;padding:12px 17px 12px 24px;font-size:9px}
+.w4-ref-chapter07 .w4-ref-final-content button span{width:34px;height:34px}
+.w4-ref-chapter07 footer{font-size:8px;line-height:1.8}
+.w4-ref-chapter07 .w4-ref-modal article{border-radius:2px}
+.w4-ref-chapter07 .w4-ref-modal article h3{font-size:clamp(40px,5vw,52px)}
+.w4-ref-chapter07 .w4-ref-modal article p{font-size:15px;line-height:1.95}
+.w4-ref-chapter07 .w4-ref-modal .w4-ref-copy{min-height:46px;display:inline-flex;align-items:center;gap:9px}
+.w4-ref-chapter05 button:focus-visible,
+.w4-ref-chapter06 button:focus-visible,
+.w4-ref-chapter07 button:focus-visible,
+.w4-ref-chapter07 a:focus-visible{outline:2px solid #b68a5c;outline-offset:5px}
+@media(max-width:760px){
+ .w4-ref-chapter05-heading h2,.w4-ref-chapter06 h2{font-size:clamp(56px,14vw,82px);line-height:.9}
+ .w4-ref-chapter05-heading>p:last-child{font-size:15px;line-height:1.9}
+ .w4-ref-chapter05-scenes article{padding:27px 0 30px;min-height:0}
+ .w4-ref-chapter05-scenes h3{font-size:clamp(40px,10vw,52px)}
+ .w4-ref-chapter05-scenes article p{font-size:14px;line-height:1.85}
+ .w4-ref-chapter05-foot{font-size:8px;line-height:1.8}
+ .w4-ref-chapter06-intro{font-size:17px}
+ .w4-ref-keepsake-list button{min-height:82px;grid-template-columns:34px minmax(0,1fr) 30px;gap:10px}
+ .w4-ref-keepsake-copy b{font-size:clamp(21px,5.8vw,25px);line-height:1.22}
+ .w4-ref-keepsake-copy em{font-size:13px;line-height:1.8}
+ .w4-ref-chapter06-end{font-size:16px;line-height:1.8}
+ .w4-ref-chapter07 h2{font-size:clamp(66px,17vw,94px)}
+ .w4-ref-chapter07 .w4-ref-final-content>p:not(.w4-ref-overline){font-size:14px;line-height:1.9}
+ .w4-ref-chapter07 footer{font-size:7px;letter-spacing:.12em}
+ .w4-ref-chapter07 .w4-ref-modal article p{font-size:14px}
+}
+@media(hover:none){
+ .w4-ref-chapter05-scenes article:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .w4-ref-chapter05-scenes article{transition:none}
+ .w4-ref-chapter05-scenes article:hover{transform:none}
+}
