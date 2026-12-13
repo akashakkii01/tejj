@@ -6,14 +6,14 @@ import { Check, Heart, X } from "lucide-react";
 import "./world-four-hero.css";
 
 const keepsakes = [
-  ["YOUR OWN VOICE", "Never lose the way you see the world.", "Listen, learn, and stay open to new ideas — but let your decisions still sound like you. Your perspective deserves room."],
-  ["YOUR KIND HEART", "Let kindness include you, too.", "Care for people, but never forget that your peace, boundaries, and feelings deserve care as well."],
-  ["YOUR SENSE OF WONDER", "Keep finding reasons to look closer.", "Let little things still make you smile. Keep noticing, asking, laughing, and discovering what makes an ordinary day feel special."],
-  ["YOUR OPEN ROAD", "There are still so many places waiting.", "May there always be another view to discover, another road to wander, and another mountain morning that makes you pause."],
-  ["YOUR OWN DIRECTION", "A life that feels like yours.", "There is no single timeline you have to follow. Take the turns that feel right, change direction when you need to, and make the journey your own."]
+  ["YOUR VOICE", "Never make yourself smaller to be heard.", "Your thoughts deserve space. Keep asking questions, speaking honestly, and standing by what matters to you — even when it would be easier to stay quiet."],
+  ["WOMEN STANDING TOGETHER", "A little support can mean a lot.", "Keep making room for women's voices, choices, safety and opportunities. Respect should never depend on how loudly someone has to ask for it."],
+  ["YOUR FREEDOM", "Your life. Your choices. Your pace.", "You deserve to move through the world without having to apologise for your independence. Choose what feels right for you, set your boundaries, and change your mind whenever you need."],
+  ["YOUR SOFTER DAYS", "You don't have to be strong every minute.", "Strength can look like speaking up. It can also look like resting, asking for help, saying no, or letting someone care for you. You deserve gentleness, too."],
+  ["YOUR OPEN ROAD", "Keep a little wonder for yourself.", "May there always be another mountain view, another song for the journey, and another place that reminds you how wide and beautiful life can be."]
 ];
 
-const noteText = "I wanted this part of the world to feel a little more like you — so I kept thinking about the places you would love to see, the mountains and open roads, the songs that deserved a place here, and of course, a little Captain America touch. None of this is meant to tell you who to be. It is just a collection of small things I remembered and wanted to bring together. I hope life gives you new places to explore, music for every kind of day, unexpected little adventures, and people who make you feel comfortable being completely yourself. Keep choosing your own path, at your own pace. And never forget to save a little kindness for yourself, too. I hope this makes you smile. ♡";
+const noteText = "I wanted this world to hold more than pretty places and favourite songs. I wanted it to leave room for the things that matter to you — having your own voice, standing up for women, and believing that every woman deserves safety, dignity and the freedom to make her own choices. You should never have to make yourself smaller to make others comfortable. And you should never have to be strong every second, either. I hope you find people who listen, respect your boundaries, celebrate your independence and make it easy to be yourself. I also hope there are always mountains to wander towards, songs for every kind of day, and little adventures waiting around the corner. This is simply a small world made with care, from details I remembered. ♡";
 
 export default function WorldFour() {
   const [openKeep, setOpenKeep] = useState(-1);
@@ -37,7 +37,7 @@ export default function WorldFour() {
       <motion.div className="w4-ref-reading-progress" style={{ scaleX: progress }} aria-hidden="true" />
       <section className="w4-ref-portrait w4-ref-chapter05" id="portrait">
         <div className="w4-ref-chapter05-inner">
-          <div className="w4-ref-section-label"><span>05</span> / THE MANY PARTS THAT MAKE YOU YOU</div>
+          <div className="w4-ref-section-label"><span>05</span> / STRENGTH, VOICE & THE RIGHT TO BE YOURSELF</div>
           <div className="w4-ref-chapter05-heading">
             <p className="w4-ref-overline">NO ONE IS JUST ONE THING</p>
             <h2>Not a perfect picture.<br /><em>A real person.</em></h2>
@@ -57,8 +57,8 @@ export default function WorldFour() {
               <p>And yes, Captain America gets his own little moment here. Some favourites deserve more than just a passing mention.</p><b>✦</b>
             </motion.article>
           </div>
-          <div className="w4-ref-memory-ribbon"><span>REMEMBERED WITH CARE</span><i>✦</i><span>THE MOUNTAINS YOU WANT TO SEE</span><i>✦</i><span>THE SONGS CHOSEN FOR YOU</span><i>✦</i><span>CAPTAIN AMERICA</span></div>
-          <p className="w4-ref-chapter05-foot">NOT JUST A WORLD OF WORDS — A WORLD MADE OF LITTLE DETAILS.</p>
+          <div className="w4-ref-memory-ribbon"><span>HER VOICE MATTERS</span><i>✦</i><span>WOMEN DESERVE SAFETY</span><i>✦</i><span>FREEDOM & DIGNITY</span><i>✦</i><span>STRENGTH WITH SOFTNESS</span></div>
+          <p className="w4-ref-chapter05-foot">NOT A DEFINITION OF HER — A LITTLE SPACE THAT RESPECTS WHO SHE IS.</p>
         </div>
       </section>
 
@@ -80,14 +80,14 @@ export default function WorldFour() {
               </button>
             ))}
           </div>
-          <div className="w4-ref-chapter06-postcard"><span>POSTCARD FROM THE ROAD AHEAD</span><strong>More mountains. More music. More moments that feel like yours.</strong><small>UNTIL THE NEXT BEAUTIFUL PLACE — KEEP GOING AT YOUR OWN PACE.</small></div>
+          <div className="w4-ref-chapter06-postcard"><span>A NOTE TO CARRY WITH YOU</span><strong>You deserve respect on your loud days, your quiet days, and every day in between.</strong><small>KEEP YOUR VOICE. KEEP YOUR BOUNDARIES. KEEP YOURSELF.</small></div>
         </div>
       </section>
 
       <section className="w4-ref-finale w4-ref-chapter07" id="finale">
         <div className="w4-ref-chapter07-glow" aria-hidden="true" />
         <div className="w4-ref-finale-stars" aria-hidden="true">{Array.from({ length: 18 }, (_, i) => <i key={i} style={{ "--star": i } as React.CSSProperties} />)}</div>
-        <div className="w4-ref-section-label"><span>07</span> / A LITTLE WISH FOR THE ROAD AHEAD</div>
+        <div className="w4-ref-section-label"><span>07</span> / A WORLD THAT MAKES ROOM FOR YOU</div>
         <div className="w4-ref-final-content">
           <span className="w4-ref-final-mark">✦</span>
           <p className="w4-ref-overline">WHEREVER LIFE TAKES YOU</p>
