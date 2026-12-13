@@ -1996,3 +1996,10 @@
  .w4-ref-memory-ribbon span{font-size:7px!important;letter-spacing:.1em!important}
  .w4-ref-chapter05-foot{font-size:7px!important;letter-spacing:.1em!important}
 }
+
+
+/* Keep the Uttarakhand postmark clear of the oversized mobile headline */
+@media(max-width:760px){
+ .w4-travel-postmark{display:none!important}
+ .w4-journal-caption{margin-top:22px!important}
+}
