@@ -1479,3 +1479,62 @@
 @media(prefers-reduced-motion:reduce){
  .w4-ref-chapter05-scenes article{transition:none}
 }
+
+
+/* WORLD 04 — personal, cinematic finishing pass */
+.w4-ref-reading-progress{position:fixed;z-index:130;left:0;top:0;width:100%;height:3px;transform-origin:0 50%;background:linear-gradient(90deg,#d9b9a2,#e8d8b1,#9fc4d2);box-shadow:0 0 18px #d9b9a277;pointer-events:none}
+.w4-ref-chapter05{isolation:isolate}
+.w4-ref-chapter05-inner,.w4-ref-chapter06-inner{position:relative;isolation:isolate}
+.w4-ref-atmosphere-petals{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.w4-ref-atmosphere-petals i{position:absolute;left:calc((var(--petal)*11.7%) + 2%);top:calc((var(--petal)*13%) - 8%);width:7px;height:13px;border-radius:90% 0 90% 0;background:linear-gradient(145deg,#e6c9b9aa,#f6e5c655);filter:blur(.2px);opacity:0;animation:w4PetalFloat calc(13s + var(--petal)*1.2s) calc(var(--petal)*-1.6s) ease-in-out infinite}
+.w4-ref-chapter05-scenes article{position:relative;overflow:hidden;transition:transform .65s cubic-bezier(.2,.75,.2,1),border-color .5s,background .5s}
+.w4-ref-chapter05-scenes article:before{content:"";position:absolute;inset:-1px;pointer-events:none;background:linear-gradient(115deg,transparent 20%,#ffffff16 48%,transparent 68%);transform:translateX(-130%);transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.w4-ref-chapter05-scenes article:hover{transform:translateY(-9px)}
+.w4-ref-chapter05-scenes article:hover:before{transform:translateX(130%)}
+.w4-ref-chapter05-scenes article b{display:inline-block;transition:transform .45s,color .45s}
+.w4-ref-chapter05-scenes article:hover b{transform:translate(5px,-5px) rotate(12deg);color:#e4c69c}
+.w4-ref-memory-ribbon{animation:w4RibbonBreathe 7s ease-in-out infinite}
+.w4-ref-chapter06{isolation:isolate}
+.w4-ref-chapter06-glimmer{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.w4-ref-chapter06-glimmer i{position:absolute;width:3px;height:3px;border-radius:50%;left:calc(var(--star, 0)*17%);top:calc((var(--star, 0)*19%) + 5%);background:#bd8c86;box-shadow:0 0 12px 3px #bd8c8644;animation:w4Glimmer 4.5s calc(var(--star, 0)*-.7s) ease-in-out infinite}
+.w4-ref-keepsake-list button{position:relative;overflow:hidden;transition:padding .45s cubic-bezier(.2,.75,.2,1),background .4s,border-color .4s}
+.w4-ref-keepsake-list button:after{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(#b77e7c,#c8a977);transform:scaleY(0);transform-origin:bottom;transition:transform .45s}
+.w4-ref-keepsake-list button:hover,.w4-ref-keepsake-list button.active{padding-left:22px}
+.w4-ref-keepsake-list button:hover:after,.w4-ref-keepsake-list button.active:after{transform:scaleY(1)}
+.w4-ref-keepsake-list button>i{transition:transform .35s,color .35s}
+.w4-ref-keepsake-list button:hover>i{transform:rotate(90deg);color:#a56e70}
+.w4-ref-chapter06-postcard{position:relative;overflow:hidden}
+.w4-ref-chapter06-postcard:after{content:"";position:absolute;inset:-40% -60%;pointer-events:none;background:linear-gradient(105deg,transparent 42%,#ffffff55 50%,transparent 58%);transform:translateX(-55%) rotate(8deg);animation:w4PostcardSheen 9s ease-in-out infinite}
+.w4-ref-chapter07{isolation:isolate}
+.w4-ref-chapter07-glow{animation:w4FinalGlow 9s ease-in-out infinite alternate}
+.w4-ref-finale-stars{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.w4-ref-finale-stars i{position:absolute;left:calc((var(--star)*5.3%) + 2%);top:calc((var(--star)*17.3%) + 3%);width:2px;height:2px;border-radius:50%;background:#f0dfbb;box-shadow:0 0 10px 2px #e9d6b477;opacity:.2;animation:w4FinalTwinkle calc(2.7s + var(--star)*.31s) calc(var(--star)*-.43s) ease-in-out infinite}
+.w4-ref-final-mark{animation:w4MarkFloat 5s ease-in-out infinite}
+.w4-ref-final-content>button{position:relative;overflow:hidden;transition:transform .4s,box-shadow .4s,background .4s}
+.w4-ref-final-content>button:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 20%,#ffffff20 50%,transparent 80%);transform:translateX(-120%);transition:transform .8s}
+.w4-ref-final-content>button:hover{transform:translateY(-4px);box-shadow:0 15px 40px #0004}
+.w4-ref-final-content>button:hover:before{transform:translateX(120%)}
+.w4-ref-modal article{box-shadow:0 30px 100px #0007}
+.w4-ref-modal article>p{font-size:clamp(14px,1.3vw,16px);line-height:2}
+.w4-ref-section-label{font-size:10px}
+.w4-ref-overline{font-size:10px}
+.w4-ref-chapter05-heading>p:last-child,.w4-ref-chapter06-intro,.w4-ref-final-content>p{font-size:clamp(15px,1.35vw,18px);line-height:1.9}
+@keyframes w4PetalFloat{0%{transform:translate3d(0,-8vh,0) rotate(0);opacity:0}12%{opacity:.55}55%{transform:translate3d(5vw,42vh,0) rotate(150deg);opacity:.4}100%{transform:translate3d(-3vw,105vh,0) rotate(330deg);opacity:0}}
+@keyframes w4Glimmer{0%,100%{opacity:.1;transform:scale(.7)}50%{opacity:.8;transform:scale(1.7)}}
+@keyframes w4RibbonBreathe{0%,100%{filter:brightness(.92)}50%{filter:brightness(1.18)}}
+@keyframes w4PostcardSheen{0%,68%,100%{transform:translateX(-65%) rotate(8deg)}82%{transform:translateX(65%) rotate(8deg)}}
+@keyframes w4FinalGlow{from{transform:scale(.9);opacity:.55}to{transform:scale(1.12);opacity:1}}
+@keyframes w4FinalTwinkle{0%,100%{opacity:.12;transform:scale(.7)}50%{opacity:.9;transform:scale(1.8)}}
+@keyframes w4MarkFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+@media(max-width:700px){
+ .w4-ref-section-label{font-size:9px;letter-spacing:.12em}
+ .w4-ref-overline{font-size:9px;letter-spacing:.14em}
+ .w4-ref-chapter05-heading>p:last-child,.w4-ref-chapter06-intro,.w4-ref-final-content>p{font-size:15px;line-height:1.85}
+ .w4-ref-chapter05-scenes article{padding:25px 21px}
+ .w4-ref-keepsake-list button:hover,.w4-ref-keepsake-list button.active{padding-left:14px}
+ .w4-ref-atmosphere-petals i{width:5px;height:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ .w4-ref-reading-progress,.w4-ref-atmosphere-petals i,.w4-ref-memory-ribbon,.w4-ref-chapter06-glimmer i,.w4-ref-chapter06-postcard:after,.w4-ref-chapter07-glow,.w4-ref-finale-stars i,.w4-ref-final-mark{animation:none!important}
+ .w4-ref-chapter05-scenes article,.w4-ref-keepsake-list button,.w4-ref-final-content>button{transition:none!important}
+}
