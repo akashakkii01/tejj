@@ -1229,3 +1229,93 @@
 @media(max-width:760px){
  .w4-ref-steve-scratch-name{font-size:clamp(34px,10vw,52px)}
 }
+
+
+/* WORLD 04 / CHAPTERS 05–07 — editorial, cinematic continuation */
+.w4-ref-chapter05{position:relative;overflow:hidden;padding:clamp(76px,10vw,140px) clamp(22px,7vw,110px)!important;background:radial-gradient(ellipse at 82% 16%,#34536a55,transparent 34%),linear-gradient(135deg,#091b2a,#102b3c 58%,#091725)!important;color:#f2eee6!important}
+.w4-ref-chapter05:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.24;background:linear-gradient(115deg,transparent 0 49.9%,#d7bd8d24 50%,transparent 50.1%)}
+.w4-ref-chapter05-inner{position:relative;z-index:1;width:min(1160px,100%);margin:auto}
+.w4-ref-chapter05 .w4-ref-section-label,.w4-ref-chapter06 .w4-ref-section-label,.w4-ref-chapter07 .w4-ref-section-label{display:flex;align-items:center;gap:14px;color:#c4b18b;font:600 9px/1.6 "Manrope",sans-serif;letter-spacing:.18em}
+.w4-ref-chapter05 .w4-ref-section-label span,.w4-ref-chapter06 .w4-ref-section-label span,.w4-ref-chapter07 .w4-ref-section-label span{font:italic 500 38px/.8 "Cormorant Garamond",serif;color:#e1c58e}
+.w4-ref-chapter05-heading{max-width:800px;margin:clamp(48px,7vw,86px) 0 62px}
+.w4-ref-chapter05-heading .w4-ref-overline,.w4-ref-chapter06>.w4-ref-overline,.w4-ref-chapter07 .w4-ref-overline{color:#d7bd8d;font:700 9px/1.7 "Manrope",sans-serif;letter-spacing:.2em}
+.w4-ref-chapter05-heading h2,.w4-ref-chapter06 h2,.w4-ref-chapter07 h2{margin:18px 0 24px;color:#f5f0e7;font:500 clamp(54px,7.6vw,104px)/.91 "Cormorant Garamond",Georgia,serif;letter-spacing:-.045em}
+.w4-ref-chapter05-heading h2 em,.w4-ref-chapter06 h2 em,.w4-ref-chapter07 h2 em{color:#d8bd8d;font-weight:500}
+.w4-ref-chapter05-heading>p:last-child{max-width:560px;color:#c0cbd1;font:15px/1.9 "Lora",Georgia,serif}
+.w4-ref-chapter05-scenes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #d7bd8d55;border-bottom:1px solid #d7bd8d55}
+.w4-ref-chapter05-scenes article{position:relative;min-height:340px;padding:30px 30px 38px 0;border-right:1px solid #d7bd8d35;overflow:hidden}
+.w4-ref-chapter05-scenes article+article{padding-left:30px}
+.w4-ref-chapter05-scenes article:last-child{border-right:0}
+.w4-ref-chapter05-scenes article>span{color:#c7b58f;font:700 8px "Manrope",sans-serif;letter-spacing:.16em}
+.w4-ref-chapter05-scenes h3{margin:44px 0 18px;color:#f0e8da;font:500 clamp(32px,3.6vw,49px)/.98 "Cormorant Garamond",serif}
+.w4-ref-chapter05-scenes h3 em{color:#d8bd8d}
+.w4-ref-chapter05-scenes article p{max-width:270px;color:#b9c5cc;font:13px/1.9 "Lora",Georgia,serif}
+.w4-ref-chapter05-scenes article>b{position:absolute;right:20px;bottom:4px;color:#d7bd8d66;font:50px Georgia,serif;transition:transform .5s,color .5s}
+.w4-ref-chapter05-scenes article:hover>b{transform:translateY(-7px) rotate(12deg);color:#d7bd8d}
+.w4-ref-chapter05-foot{margin:26px 0 0;color:#8fa1aa;font:700 8px "Manrope",sans-serif;letter-spacing:.2em}
+.w4-ref-chapter06{position:relative;overflow:hidden;padding:clamp(78px,10vw,142px) clamp(22px,7vw,110px)!important;background:radial-gradient(ellipse at 10% 75%,#a8784b20,transparent 34%),linear-gradient(130deg,#e9e4d8,#d9d8d0 62%,#e9e4d8)!important;color:#142a3c!important}
+.w4-ref-chapter06-inner{width:min(920px,100%);margin:auto}
+.w4-ref-chapter06 .w4-ref-section-label{color:#65717a}
+.w4-ref-chapter06 .w4-ref-section-label span{color:#9a6c4e}
+.w4-ref-chapter06>.w4-ref-overline{margin-top:65px;color:#9a6548}
+.w4-ref-chapter06 h2{color:#172d40}
+.w4-ref-chapter06 h2 em{color:#9a6548}
+.w4-ref-chapter06-intro{margin:-5px 0 38px;color:#5b6870;font:italic 18px/1.7 "Lora",Georgia,serif}
+.w4-ref-keepsake-list{border-top:1px solid #9b8d7b88}
+.w4-ref-keepsake-list button{display:grid;grid-template-columns:52px 1fr 32px;align-items:center;gap:18px;width:100%;padding:22px 8px;border:0;border-bottom:1px solid #9b8d7b88;background:transparent;color:#1b3042;text-align:left;cursor:pointer;transition:padding .3s,background .3s}
+.w4-ref-keepsake-list button:hover,.w4-ref-keepsake-list button.active{padding-left:17px;background:#ffffff45}
+.w4-ref-keepsake-number{align-self:start;padding-top:4px;color:#a36e4e;font:italic 22px "Cormorant Garamond",serif}
+.w4-ref-keepsake-copy{display:flex;flex-direction:column;gap:6px}
+.w4-ref-keepsake-copy small{color:#9a6548;font:700 8px "Manrope",sans-serif;letter-spacing:.18em}
+.w4-ref-keepsake-copy b{font:500 clamp(20px,2.5vw,27px)/1.3 "Cormorant Garamond",serif}
+.w4-ref-keepsake-copy em{max-width:620px;margin-top:7px;color:#5b6870;font:13px/1.8 "Lora",Georgia,serif;font-style:normal}
+.w4-ref-keepsake-list button>i{display:grid;place-items:center;width:28px;height:28px;border:1px solid #9a654866;border-radius:50%;color:#9a6548;font:normal 18px Georgia,serif;transition:transform .3s}
+.w4-ref-keepsake-list button.active>i{transform:rotate(180deg);background:#9a654814}
+.w4-ref-chapter06-end{max-width:650px;margin:38px 0 0;color:#53616b;font:italic 17px/1.8 "Lora",Georgia,serif}
+.w4-ref-chapter07{position:relative;isolation:isolate;overflow:hidden;padding:clamp(90px,12vw,160px) 24px 0!important;background:radial-gradient(ellipse at 50% 36%,#294b6540,transparent 42%),linear-gradient(135deg,#071522,#0d2638 55%,#071522)!important;color:#f2eee6!important}
+.w4-ref-chapter07-glow{position:absolute;z-index:-1;left:50%;top:18%;width:min(75vw,760px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,#d6b98712,transparent 68%);filter:blur(12px);animation:w4ChapterGlow 7s ease-in-out infinite alternate}
+.w4-ref-chapter07 .w4-ref-section-label{justify-content:center}
+.w4-ref-chapter07 .w4-ref-final-content{position:relative;z-index:1;width:min(720px,100%);margin:65px auto 110px;text-align:center}
+.w4-ref-chapter07 .w4-ref-final-mark{width:58px;height:58px;display:grid;place-items:center;margin:0 auto 35px;border:1px solid #d7bd8d88;border-radius:50%;color:#e4c995;font:25px Georgia,serif;box-shadow:0 0 0 9px #d7bd8d10,0 0 50px #d7bd8d20;animation:w4ChapterMark 4s ease-in-out infinite}
+.w4-ref-chapter07 .w4-ref-overline{margin:0}
+.w4-ref-chapter07 h2{font-size:clamp(64px,9vw,112px);margin:20px 0 32px}
+.w4-ref-chapter07 .w4-ref-final-content>p:not(.w4-ref-overline){max-width:590px;margin:0 auto 17px;color:#c0cbd2;font:15px/2 "Lora",Georgia,serif}
+.w4-ref-chapter07 .w4-ref-final-content button{display:inline-flex;align-items:center;gap:22px;margin-top:25px;padding:13px 16px 13px 22px;border:1px solid #d7bd8d99;background:#d7bd8d0b;color:#ead8b5;font:700 8px "Manrope",sans-serif;letter-spacing:.18em;cursor:pointer;transition:background .3s,transform .3s}
+.w4-ref-chapter07 .w4-ref-final-content button:hover{transform:translateY(-3px);background:#d7bd8d20}
+.w4-ref-chapter07 .w4-ref-final-content button span{display:grid;place-items:center;width:30px;height:30px;background:#d7bd8d;color:#102334}
+.w4-ref-chapter07 footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:25px clamp(20px,6vw,80px);border-top:1px solid #d7bd8d35;color:#92a3ac;font:700 7px "Manrope",sans-serif;letter-spacing:.15em}
+.w4-ref-chapter07 footer span:nth-child(2){color:#c5b18b}
+.w4-ref-chapter07 footer a{color:#e1c58e}
+.w4-ref-chapter07 .w4-ref-modal{z-index:90}
+.w4-ref-chapter07 .w4-ref-modal article{width:min(100%,560px);max-height:min(82vh,760px);overflow:auto;padding:clamp(30px,6vw,54px);background:#eee9dc;color:#1a3043;border-top:3px solid #a77850;box-shadow:0 30px 100px #0009}
+.w4-ref-chapter07 .w4-ref-modal article>small{color:#9a6548;font:700 8px "Manrope",sans-serif;letter-spacing:.18em}
+.w4-ref-chapter07 .w4-ref-modal article h3{margin:22px 0 18px;font:500 42px "Cormorant Garamond",serif}
+.w4-ref-chapter07 .w4-ref-modal article p{color:#53616b;font:14px/1.9 "Lora",Georgia,serif}
+.w4-ref-chapter07 .w4-ref-modal article>em{display:block;margin-top:22px;color:#98684c;font:italic 16px "Lora",serif}
+.w4-ref-chapter07 .w4-ref-modal .w4-ref-copy{margin-top:24px;border:1px solid #9a6548;background:transparent;color:#263b4d;padding:12px 16px;font:700 8px "Manrope",sans-serif;letter-spacing:.15em;cursor:pointer}
+@keyframes w4ChapterGlow{to{opacity:.55;transform:translateX(-50%) scale(1.12)}}
+@keyframes w4ChapterMark{50%{box-shadow:0 0 0 13px #d7bd8d0b,0 0 65px #d7bd8d35;transform:scale(1.04)}}
+@media(max-width:760px){
+ .w4-ref-chapter05{padding:66px 7%!important}
+ .w4-ref-chapter05-heading{margin:44px 0 38px}
+ .w4-ref-chapter05-heading h2,.w4-ref-chapter06 h2{font-size:clamp(50px,13vw,74px)}
+ .w4-ref-chapter05-heading>p:last-child{font-size:14px}
+ .w4-ref-chapter05-scenes{grid-template-columns:1fr}
+ .w4-ref-chapter05-scenes article,.w4-ref-chapter05-scenes article+article{min-height:0;padding:24px 0 27px;border-right:0;border-bottom:1px solid #d7bd8d35}
+ .w4-ref-chapter05-scenes article:last-child{border-bottom:0}
+ .w4-ref-chapter05-scenes h3{margin:22px 0 10px;font-size:38px}
+ .w4-ref-chapter05-scenes article p{max-width:330px;margin-bottom:0}
+ .w4-ref-chapter05-scenes article>b{right:8px;bottom:18px;font-size:38px}
+ .w4-ref-chapter06{padding:68px 7%!important}
+ .w4-ref-chapter06>.w4-ref-overline{margin-top:48px}
+ .w4-ref-keepsake-list button{grid-template-columns:34px 1fr 28px;gap:11px;padding:18px 2px}
+ .w4-ref-keepsake-list button:hover,.w4-ref-keepsake-list button.active{padding-left:8px}
+ .w4-ref-keepsake-copy b{font-size:22px}
+ .w4-ref-keepsake-copy em{font-size:12px}
+ .w4-ref-chapter07{padding:70px 7% 0!important}
+ .w4-ref-chapter07 .w4-ref-final-content{margin:52px auto 78px}
+ .w4-ref-chapter07 h2{font-size:clamp(62px,16vw,88px)}
+ .w4-ref-chapter07 .w4-ref-final-content>p:not(.w4-ref-overline){font-size:13px;line-height:1.85}
+ .w4-ref-chapter07 footer{padding:20px 0;gap:12px;flex-direction:column;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){.w4-ref-chapter07-glow,.w4-ref-chapter07 .w4-ref-final-mark{animation:none!important}}
