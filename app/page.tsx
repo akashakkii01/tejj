@@ -94,7 +94,7 @@ export default function WorldFour() {
           <p className="w4-ref-overline">STRENGTH AND SOFTNESS CAN LIVE TOGETHER</p>
           <h2>Even strong hearts<br /><em>need somewhere to rest.</em></h2>
           <p>You do not have to be fearless every day. You are allowed to have difficult days, to feel uncertain, to need reassurance and to take your time. Being strong does not mean pretending that nothing hurts.</p>
-          <p>Even when a day is physically difficult, you deserve patience and gentleness. You do not owe anyone trust before it feels safe, and you never have to rush your heart to meet somebody else's expectations. I hope the people around you make it easier to be yourself — strong when you feel strong, soft when you need softness. And I hope life keeps its little wonders: a mountain somewhere ahead, a song that finds you at the right time, and a little Captain America courage when you need it.</p>
+          <p>Even when a day is physically difficult, you deserve patience and gentleness. You do not owe anyone trust before it feels safe, and you never have to rush your heart to meet somebody else&apos;s expectations. I hope the people around you make it easier to be yourself — strong when you feel strong, soft when you need softness. And I hope life keeps its little wonders: a mountain somewhere ahead, a song that finds you at the right time, and a little Captain America courage when you need it.</p>
           <button onClick={() => { setCopied(false); setPersonalNote(true); }}>OPEN YOUR LITTLE NOTE <span><Heart size={16} /></span></button>
         </div>
         <footer><span>WORLD 04 · THE STRENGTH I SEE IN YOU</span><span>MADE WITH RESPECT & ADMIRATION</span><a href="#portrait">BACK TO THE BEGINNING ↑</a></footer>
