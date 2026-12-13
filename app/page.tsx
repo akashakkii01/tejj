@@ -39,22 +39,22 @@ export default function WorldFour() {
         <div className="w4-ref-chapter05-inner">
           <div className="w4-ref-section-label"><span>05</span> / STRENGTH, VOICE & THE RIGHT TO BE YOURSELF</div>
           <div className="w4-ref-chapter05-heading">
-            <p className="w4-ref-overline">NO ONE IS JUST ONE THING</p>
-            <h2>Not a perfect picture.<br /><em>A real person.</em></h2>
-            <p>There is no one-line description that could capture a person. So this part is made from little things instead — places you want to see, stories and songs you enjoy, and the things that make this world feel a bit more familiar.</p>
+            <p className="w4-ref-overline">A QUIET KIND OF COURAGE. A VOICE THAT MATTERS.</p>
+            <h2>Strong in her own way.<br /><em>Free to be herself.</em></h2>
+            <p>Strength is not about being fearless every day. Sometimes it is speaking up, standing beside other women, setting a boundary, or simply refusing to let the world decide how small you should be.</p>
           </div>
           <div className="w4-ref-chapter05-scenes">
             <motion.article initial={reduced ? false : { opacity: 0, y: 34 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .25 }} transition={{ duration: .7 }}>
-              <span>01 / THE PLACES THAT CALL</span><h3>Somewhere<br /><em>new awaits.</em></h3>
-              <p>Here is to the mountain views, winding roads, fresh air, and all those new places that make you stop for a moment and take it all in.</p><b>↗</b>
+              <span>01 / A VOICE THAT DESERVES SPACE</span><h3>Never make<br /><em>yourself smaller.</em></h3>
+              <p>Keep speaking with honesty. Your opinions, boundaries and ambitions deserve to be taken seriously — without you having to apologise for having them.</p><b>↗</b>
             </motion.article>
             <motion.article initial={reduced ? false : { opacity: 0, y: 34 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .25 }} transition={{ duration: .7, delay: .12 }}>
-              <span>02 / THE LITTLE DETAILS</span><h3>Things remembered<br /><em>matter, too.</em></h3>
-              <p>A song mentioned in passing, a story you love, a tiny detail someone remembers. Those little things can make a place feel less like a template and more like it was made with care.</p><b>✧</b>
+              <span>02 / WOMEN STANDING TOGETHER</span><h3>Support should<br /><em>show up.</em></h3>
+              <p>Women deserve to be heard, believed, respected and safe. Standing up for one another is not a small thing; it helps make room for a fairer, kinder world.</p><b>✧</b>
             </motion.article>
             <motion.article initial={reduced ? false : { opacity: 0, y: 34 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .25 }} transition={{ duration: .7, delay: .24 }}>
-              <span>03 / YOUR KIND OF HERO</span><h3>Keep your<br /><em>own kind of courage.</em></h3>
-              <p>And yes, Captain America gets his own little moment here. Some favourites deserve more than just a passing mention.</p><b>✦</b>
+              <span>03 / FREEDOM WITHOUT APOLOGY</span><h3>Your life.<br /><em>Your direction.</em></h3>
+              <p>You deserve to make choices, travel, dream, say no, change your mind and take up space. Respect should not come with conditions.</p><b>✦</b>
             </motion.article>
           </div>
           <div className="w4-ref-memory-ribbon"><span>HER VOICE MATTERS</span><i>✦</i><span>WOMEN DESERVE SAFETY</span><i>✦</i><span>FREEDOM & DIGNITY</span><i>✦</i><span>STRENGTH WITH SOFTNESS</span></div>
@@ -66,9 +66,9 @@ export default function WorldFour() {
         <div className="w4-ref-chapter06-inner">
           <div className="w4-ref-chapter06-glimmer" aria-hidden="true"><i /><i /><i /><i /><i /></div>
           <div className="w4-ref-section-label"><span>06</span> / THINGS WORTH KEEPING CLOSE</div>
-          <p className="w4-ref-overline">A FEW THINGS I HOPE LIFE NEVER MAKES YOU FORGET</p>
-          <h2>Keep what makes<br /><em>you, you.</em></h2>
-          <p className="w4-ref-chapter06-intro">Not advice, not expectations — just a few gentle reminders. Tap one and keep whichever feels right today.</p>
+          <p className="w4-ref-overline">FOR THE DAYS YOU NEED A REMINDER</p>
+          <h2>Never lose<br /><em>yourself.</em></h2>
+          <p className="w4-ref-chapter06-intro">Your independence and your softness can exist together. Open a note — not because you need advice, but because everyone deserves to hear these things sometimes.</p>
           <div className="w4-ref-keepsake-list">
             {keepsakes.map((item, i) => (
               <button key={item[0]} className={openKeep === i ? "active" : ""} onClick={() => setOpenKeep(openKeep === i ? -1 : i)} aria-expanded={openKeep === i}>
@@ -90,10 +90,10 @@ export default function WorldFour() {
         <div className="w4-ref-section-label"><span>07</span> / A WORLD THAT MAKES ROOM FOR YOU</div>
         <div className="w4-ref-final-content">
           <span className="w4-ref-final-mark">✦</span>
-          <p className="w4-ref-overline">WHEREVER LIFE TAKES YOU</p>
-          <h2>May it feel<br /><em>like your own.</em></h2>
-          <p>May your camera roll fill with mountain mornings, unfamiliar streets, little cafés, beautiful views, and the kind of small adventures you end up remembering for years.</p>
-          <p>May there always be a new song for the journey, a place worth getting lost in, and people around whom you can laugh without thinking twice. Take your time, change your mind, choose your own direction. The best parts of your story are still yours to write.</p>
+          <p className="w4-ref-overline">YOU DESERVE TO FEEL SAFE, HEARD & FREE</p>
+          <h2>Never dim<br /><em>your own light.</em></h2>
+          <p>May you live in a world where women can walk without fear, speak without being dismissed, dream without being limited, and make choices without having to defend their right to make them.</p>
+          <p>May you always have people who stand beside you, respect your boundaries and celebrate the person you are. And when you are tired of being strong, may you find the comfort to rest. Your voice matters. Your freedom matters. You matter — exactly as you are. May there still be mountains to explore, music for the journey, and a little Captain America courage along the way.</p>
           <button onClick={() => { setCopied(false); setPersonalNote(true); }}>OPEN YOUR LITTLE NOTE <span><Heart size={16} /></span></button>
         </div>
         <footer><span>WORLD 04 · THE STRENGTH I SEE IN YOU</span><span>MADE WITH RESPECT & ADMIRATION</span><a href="#portrait">BACK TO THE BEGINNING ↑</a></footer>
