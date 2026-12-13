@@ -1891,3 +1891,84 @@
 @media(prefers-reduced-motion:reduce){
   .w4-ref-chapter05-scenes article,.w4-ref-keepsake-list button,.w4-ref-final-content>button{transition:none!important}
 }
+
+
+/* Personal details: a quiet travel-journal thread through sections 05–07 */
+.w4-ref-chapter05{position:relative!important;overflow:hidden!important}
+.w4-ref-chapter05:before{
+  content:"";position:absolute;inset:auto -5% 0;height:180px;pointer-events:none;opacity:.22;
+  background:linear-gradient(180deg,transparent,#b9c8b7 95%);clip-path:polygon(0 70%,10% 46%,18% 63%,29% 22%,39% 57%,49% 34%,59% 66%,70% 18%,81% 55%,91% 28%,100% 57%,100% 100%,0 100%);
+}
+.w4-ref-chapter05-inner{position:relative!important;z-index:1!important}
+.w4-ref-chapter05-heading{position:relative!important}
+.w4-journal-caption{display:flex!important;align-items:center!important;gap:12px!important;margin-top:27px!important;color:#8b776b!important;font:600 8px "DM Mono",monospace!important;letter-spacing:.15em!important}
+.w4-journal-caption i{color:#b47e76!important;font-style:normal!important}
+.w4-travel-postmark{
+  position:absolute!important;right:clamp(8px,5vw,70px)!important;top:clamp(110px,13vw,180px)!important;
+  width:116px!important;height:116px!important;border:1px solid #a8757080!important;border-radius:50%!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  gap:7px!important;color:#a87570!important;transform:rotate(11deg)!important;background:#f4eee588!important;
+  box-shadow:inset 0 0 0 5px #f4eee555!important;
+}
+.w4-travel-postmark span,.w4-travel-postmark small{font:600 7px "DM Mono",monospace!important;letter-spacing:.13em!important}
+.w4-travel-postmark b{font:24px "Instrument Serif",serif!important;font-weight:400!important}
+.w4-ref-chapter05-scenes article{position:relative!important}
+.w4-ref-chapter05-scenes article:before{
+ content:"";position:absolute;left:-9px;top:50%;width:3px;height:0;background:#b47e76;transition:height .45s ease;transform:translateY(-50%);
+}
+.w4-ref-chapter05-scenes article:hover:before{height:54%}
+.w4-ref-chapter05-scenes article>span{letter-spacing:.18em!important}
+.w4-ref-chapter05-scenes h3 em{font-style:italic!important}
+.w4-ref-memory-ribbon{border-top:1px dashed #a8757044!important;border-bottom:1px dashed #a8757044!important}
+
+.w4-ref-chapter06{position:relative!important;overflow:hidden!important}
+.w4-ref-chapter06:before{
+ content:"";position:absolute;left:-4%;right:-4%;bottom:0;height:170px;opacity:.13;pointer-events:none;
+ background:#a9c0c2;clip-path:polygon(0 78%,8% 55%,17% 71%,28% 30%,37% 64%,47% 42%,57% 73%,67% 26%,77% 62%,88% 38%,100% 68%,100% 100%,0 100%);
+}
+.w4-ref-chapter06-inner{position:relative!important;z-index:1!important}
+.w4-kindness-note{
+ display:flex!important;align-items:center!important;gap:16px!important;margin:30px 0 0!important;
+ padding:15px 0!important;border-top:1px solid #d6aa9e55!important;border-bottom:1px solid #d6aa9e55!important;
+}
+.w4-kindness-note>span{display:grid!important;place-items:center!important;width:38px!important;height:38px!important;
+ border:1px solid #d6aa9e66!important;border-radius:50%!important;color:#e2b5a6!important;font-size:20px!important}
+.w4-kindness-note p{margin:0!important;color:#e8e1d7!important;font:400 17px/1.25 "Instrument Serif",serif!important}
+.w4-kindness-note em{color:#d9a99c!important}
+.w4-ref-chapter06-postcard{position:relative!important;overflow:hidden!important}
+.w4-ref-chapter06-postcard>i{position:absolute!important;right:18px!important;bottom:4px!important;color:#d6aa9e!important;opacity:.22!important;font-size:86px!important;font-style:normal!important;transform:rotate(-15deg)!important}
+.w4-ref-keepsake-list button{position:relative!important}
+.w4-ref-keepsake-list button.active .w4-ref-keepsake-number{transform:translateX(3px)!important}
+.w4-ref-keepsake-number{transition:transform .3s ease!important}
+
+.w4-ref-chapter07{position:relative!important;overflow:hidden!important}
+.w4-ref-chapter07:before{
+ content:"";position:absolute;inset:auto -3% 0;height:240px;pointer-events:none;opacity:.23;
+ background:linear-gradient(180deg,transparent,#c5b8a7 95%);clip-path:polygon(0 76%,12% 48%,21% 68%,33% 27%,44% 62%,54% 39%,65% 70%,76% 24%,87% 58%,100% 35%,100% 100%,0 100%);
+}
+.w4-ref-chapter07 .w4-ref-final-content,.w4-ref-chapter07 footer{position:relative!important;z-index:1!important}
+.w4-finale-keepsake{
+ position:relative!important;grid-column:2!important;grid-row:5!important;
+ display:flex!important;flex-direction:column!important;gap:9px!important;
+ max-width:440px!important;margin:10px 0 0!important;padding:16px 20px!important;
+ border:1px solid #a8757055!important;background:#fff9f044!important;
+}
+.w4-finale-keepsake span{color:#a87570!important;font:600 8px "DM Mono",monospace!important;letter-spacing:.14em!important}
+.w4-finale-keepsake b{color:#33443f!important;font:italic 22px "Instrument Serif",serif!important;font-weight:400!important}
+.w4-finale-keepsake i{position:absolute!important;right:17px!important;top:12px!important;color:#b77e78!important;font-size:19px!important;font-style:normal!important}
+.w4-ref-chapter07 .w4-ref-final-content>button{position:relative!important;z-index:2!important}
+.w4-ref-chapter07 .w4-ref-final-content>button:hover{transform:translateY(-3px)!important;box-shadow:0 12px 28px #5c44351a!important}
+.w4-ref-chapter07 .w4-ref-final-content>p:not(.w4-ref-overline){max-width:490px!important}
+@media(max-width:760px){
+ .w4-travel-postmark{width:78px!important;height:78px!important;right:7%!important;top:105px!important;gap:4px!important}
+ .w4-travel-postmark span,.w4-travel-postmark small{font-size:5px!important}
+ .w4-travel-postmark b{font-size:17px!important}
+ .w4-journal-caption{font-size:6px!important;gap:8px!important;max-width:80%!important;flex-wrap:wrap!important}
+ .w4-kindness-note{margin:22px 0 26px!important}
+ .w4-kindness-note p{font-size:16px!important}
+ .w4-finale-keepsake{margin:14px 0 0!important;max-width:100%!important}
+ .w4-finale-keepsake b{font-size:19px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .w4-ref-chapter05-scenes article:before,.w4-ref-keepsake-number{transition:none!important}
+}
