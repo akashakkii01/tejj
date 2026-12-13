@@ -43,7 +43,9 @@ export default function WorldFour() {
             <p className="w4-ref-overline">THE CONVICTIONS THAT MATTER TO YOU</p>
             <h2>You know<br /><em>what matters.</em></h2>
             <p>You have your own mind, your own direction and the right to decide what your life becomes. Your independence, curiosity and convictions deserve space — not permission.</p>
+            <div className="w4-journal-caption"><span>FIELD NOTES · 01</span><i>✦</i><span>MADE FOR THE ROAD LESS ORDINARY</span></div>
           </div>
+          <div className="w4-travel-postmark" aria-hidden="true"><span>UTTARAKHAND</span><b>♡</b><small>TAKE THE SCENIC ROUTE</small></div>
           <div className="w4-ref-chapter05-scenes">
             <motion.article initial={reduced ? false : { opacity: 0, y: 34 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .25 }} transition={{ duration: .7 }}>
               <span>01 / YOUR VOICE</span><h3>Never make<br /><em>yourself smaller.</em></h3>
@@ -70,6 +72,7 @@ export default function WorldFour() {
           <p className="w4-ref-overline">SAFETY IS NOT TOO MUCH TO ASK</p>
           <h2>A world<br /><em>without fear.</em></h2>
           <p className="w4-ref-chapter06-intro">A kinder world is one where you can move freely, make your own choices and be heard without fear. Safety, equality and dignity should be ordinary parts of life — never privileges you have to earn.</p>
+          <div className="w4-kindness-note"><span>✳</span><p>Not a favour. Not a reward.<br/><em>Something everyone deserves.</em></p></div>
           <div className="w4-ref-keepsake-list">
             {keepsakes.map((item, i) => (
               <button key={item[0]} className={openKeep === i ? "active" : ""} onClick={() => setOpenKeep(openKeep === i ? -1 : i)} aria-expanded={openKeep === i}>
@@ -81,7 +84,7 @@ export default function WorldFour() {
               </button>
             ))}
           </div>
-          <div className="w4-ref-chapter06-postcard"><span>THE WORLD WE SHOULD KEEP WORKING TOWARDS</span><strong>A world where your freedom is respected, your voice is heard and you never have to trade one for the other.</strong><small>SAFETY IS A RIGHT. DIGNITY IS A RIGHT. FREEDOM IS A RIGHT.</small></div>
+          <div className="w4-ref-chapter06-postcard"><span>THE WORLD WE SHOULD KEEP WORKING TOWARDS</span><strong>A world where your freedom is respected, your voice is heard and you never have to trade one for the other.</strong><small>SAFETY IS A RIGHT. DIGNITY IS A RIGHT. FREEDOM IS A RIGHT.</small><i aria-hidden="true">✿</i></div>
         </div>
       </section>
 
@@ -95,6 +98,7 @@ export default function WorldFour() {
           <h2>Even strong hearts<br /><em>need somewhere to rest.</em></h2>
           <p>You can be independent, sure of your choices and strong in your beliefs — and still have days when you feel tired, uncertain or simply need a little quiet. Those things don&apos;t contradict each other. You never have to prove your strength every day.</p>
           <p>I hope you keep choosing your own direction: the places you want to see, the mountains that call you, the songs you return to and the things you believe in. May you always have the freedom to explore, the confidence to speak your mind and people around you who respect your boundaries. And when life gets heavy, I hope it gives you space to rest, too. A little reminder that strength can be gentle, and independence can still make room for care.</p>
+          <div className="w4-finale-keepsake"><span>FOR THE NEXT LITTLE ADVENTURE</span><b>new roads · favourite songs · mountain air</b><i>♡</i></div>
           <button onClick={() => { setCopied(false); setPersonalNote(true); }}>OPEN YOUR LITTLE NOTE <span><Heart size={16} /></span></button>
         </div>
         <footer><span>WORLD 04 · THE STRENGTH I SEE IN YOU</span><span>MADE WITH RESPECT & ADMIRATION</span><a href="#portrait">BACK TO THE BEGINNING ↑</a></footer>
