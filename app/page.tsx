@@ -6,7 +6,7 @@ import { Check, Heart, X } from "lucide-react";
 import "./world-four-hero.css";
 
 const keepsakes = [
-  ["SAFETY", "You deserve to feel safe.", "Harassment, intimidation and violence are never never your fault. You should never have to shrink your life, stay silent or carry responsibility for someone else's behaviour."],
+  ["SAFETY", "You deserve to feel safe.", "Harassment, intimidation and violence are never your fault. You should never have to shrink your life, stay silent or carry responsibility for someone else's behaviour."],
   ["TO BE HEARD", "Fear should never silence a voice.", "You deserve to be listened to and taken seriously. Your experiences should never be dismissed, minimised or turned into arguments about whether you are allowed to feel afraid."],
   ["DIGNITY", "Respect is not conditional.", "Your clothes, choices, relationships, work or independence never decide whether you deserve respect. Your dignity is not something you have to prove."],
   ["FREEDOM", "A life that belongs to you.", "The freedom to study, work, travel, say no, change direction and make decisions should not come with fear or an apology."],
