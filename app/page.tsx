@@ -47,11 +47,11 @@ export default function WorldFour() {
           <div className="w4-ref-chapter05-scenes">
             <motion.article initial={reduced ? false : { opacity: 0, y: 34 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .25 }} transition={{ duration: .7 }}>
               <span>01 / YOUR VOICE</span><h3>Never make<br /><em>yourself smaller.</em></h3>
-              <p>Your opinions matter. You can question, disagree, set a boundary and stand by what you believe. You don't have to soften your voice to deserve respect.</p><b>↗</b>
+              <p>Your opinions matter. You can question, disagree, set a boundary and stand by what you believe. You don&apos;t have to soften your voice to deserve respect.</p><b>↗</b>
             </motion.article>
             <motion.article initial={reduced ? false : { opacity: 0, y: 34 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .25 }} transition={{ duration: .7, delay: .12 }}>
               <span>02 / EQUALITY</span><h3>Respect is<br /><em>for everyone.</em></h3>
-              <p>Women's freedom, safety and choices should never be treated as negotiable. Listening, believing and standing beside one another makes respect real.</p><b>✧</b>
+              <p>Women&apos;s freedom, safety and choices should never be treated as negotiable. Listening, believing and standing beside one another makes respect real.</p><b>✧</b>
             </motion.article>
             <motion.article initial={reduced ? false : { opacity: 0, y: 34 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .25 }} transition={{ duration: .7, delay: .24 }}>
               <span>03 / YOUR OWN DIRECTION</span><h3>Make a life<br /><em>that feels like yours.</em></h3>
@@ -93,7 +93,7 @@ export default function WorldFour() {
           <span className="w4-ref-final-mark">✦</span>
           <p className="w4-ref-overline">STRENGTH AND SOFTNESS CAN LIVE TOGETHER</p>
           <h2>Even strong hearts<br /><em>need somewhere to rest.</em></h2>
-          <p>You can be independent, sure of your choices and strong in your beliefs — and still have days when you feel tired, uncertain or simply need a little quiet. Those things don't contradict each other. You never have to prove your strength every day.</p>
+          <p>You can be independent, sure of your choices and strong in your beliefs — and still have days when you feel tired, uncertain or simply need a little quiet. Those things don&apos;t contradict each other. You never have to prove your strength every day.</p>
           <p>I hope you keep choosing your own direction: the places you want to see, the mountains that call you, the songs you return to and the things you believe in. May you always have the freedom to explore, the confidence to speak your mind and people around you who respect your boundaries. And when life gets heavy, I hope it gives you space to rest, too. A little reminder that strength can be gentle, and independence can still make room for care.</p>
           <button onClick={() => { setCopied(false); setPersonalNote(true); }}>OPEN YOUR LITTLE NOTE <span><Heart size={16} /></span></button>
         </div>
