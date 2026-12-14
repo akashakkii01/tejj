@@ -67,7 +67,7 @@ export default function WorldFour() {
               <h3>Equality<br/><em>and women's rights.</em></h3><p>Women's safety, dignity, freedom, equality and being heard matter to you.</p>
             </motion.article>
           </div>
-          <div className="w4-ref-memory-ribbon"><span>YOUR VOICE MATTERS</span><i>✦</i><span>YOUR OWN PATH</span><i>✦</i><span>FREEDOM & DIGNITY</span></div>
+          <div className="w4-ref-memory-ribbon"><span>NEW PLACES</span><i>✦</i><span>MOUNTAINS</span><i>✦</i><span>MUSIC</span><i>✦</i><span>STEVE ROGERS</span></div>
           <p className="w4-ref-chapter05-foot">NOT A DEFINITION — JUST ROOM FOR WHAT MATTERS TO YOU.</p>
         </div>
       </section>
