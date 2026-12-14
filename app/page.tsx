@@ -24,45 +24,47 @@ export default function TejjChapters() {
   return (
     <main className="w4-agreed-only">
       <section className="w4-agreed-05 w4-art-of-you" id="portrait">
-        <div className="w4-art-of-you-grain" aria-hidden="true" />
-        <div className="w4-art-of-you-wrap">
+        <div className="w4-agreed-wrap w4-art-of-you-wrap">
           <div className="w4-agreed-kicker"><span>05</span><i /> THE ART OF BEING YOU</div>
-          <motion.header className="w4-art-of-you-opening" initial={reduced ? false : { opacity: 0, y: 34 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 1 }}>
-            <p className="w4-art-of-you-overline">NOT A BIOGRAPHY. JUST A FEW DETAILS THAT STAY.</p>
-            <h2>There is a whole<br />world in <em>the little things.</em></h2>
-            <p className="w4-art-of-you-intro">Some things do not need a grand introduction. A favourite kind of place. A song that finds its way into a day. A memory that still feels like home.</p>
-            <a href="#w4-scene-one" className="w4-art-of-you-discover">STEP INTO THE STORY <span>↓</span></a>
+          <motion.header className="w4-art-of-you-opening" initial={reduced ? false : {opacity:0,y:30}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{duration:1}}>
+            <p>THE BEAUTY OF THE LITTLE THINGS</p>
+            <h2>A thousand little things.<br/><em>One unforgettable you.</em></h2>
+            <span>Not a portrait made of perfect words. Just a few moments, places and details that deserve to be remembered.</span>
+            <a href="#w4-scene-one">LET THE STORY UNFOLD <b>↓</b></a>
           </motion.header>
 
-          <div className="w4-art-of-you-film" id="w4-scene-one">
-            <motion.div className="w4-art-scene w4-scene-travel" initial={reduced ? false : { opacity: 0, y: 45 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .25 }} transition={{ duration: .9 }}>
-              <div className="w4-scene-landscape" aria-hidden="true"><i className="w4-scene-sun" /><i className="w4-scene-ridge ridge-back" /><i className="w4-scene-ridge ridge-front" /><i className="w4-scene-road" /></div>
-              <div className="w4-scene-copy"><small>01 — THE CALL OF SOMEWHERE</small><h3>Somewhere<br />you have <em>never been.</em></h3><p>The joy of discovering a new place. The pause when a view takes your words away. The feeling that there is still so much of the world waiting to be seen.</p></div>
-              <span className="w4-scene-side-note">GO A LITTLE FURTHER ↗</span>
-            </motion.div>
+          <motion.article className="w4-photo-scene w4-photo-travel" id="w4-scene-one" initial={reduced?false:{opacity:0}} whileInView={{opacity:1}} viewport={{once:true,amount:.2}} transition={{duration:1}}>
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2200&q=88" alt="A winding road through a vast open landscape"/>
+            <div className="w4-photo-shade"/>
+            <div className="w4-photo-copy"><small>01 / THE JOY OF DISCOVERY</small><h3>There is always<br/>a little more <em>world.</em></h3><p>New roads, unfamiliar streets, views that make you stop for a moment. May there always be somewhere new waiting beyond the horizon.</p></div>
+            <span className="w4-photo-index">01 — GO WHERE THE DAY TAKES YOU</span>
+          </motion.article>
 
-            <motion.div className="w4-art-scene w4-scene-mountain" initial={reduced ? false : { opacity: 0, y: 45 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .25 }} transition={{ duration: .9 }}>
-              <div className="w4-mountain-panorama" aria-hidden="true"><i /><b /><span /></div>
-              <div className="w4-scene-copy"><small>02 — A PLACE TO BREATHE</small><h3>Closer to the<br /><em>mountains. Closer to wonder.</em></h3><p>Open skies, winding roads, quiet valleys and that unmistakable feeling of being somewhere beautiful. A little nod to the mountains and Uttarakhand.</p></div>
-              <span className="w4-scene-side-note">LET THE VIEW SPEAK</span>
-            </motion.div>
+          <motion.article className="w4-photo-scene w4-photo-mountains" initial={reduced?false:{opacity:0}} whileInView={{opacity:1}} viewport={{once:true,amount:.2}} transition={{duration:1}}>
+            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2200&q=88" alt="Snow-covered mountain peaks beneath an open sky"/>
+            <div className="w4-photo-shade"/>
+            <div className="w4-photo-copy"><small>02 / THE PLACES THAT CALL</small><h3>Somewhere between<br/>the clouds and the <em>quiet.</em></h3><p>Mountains, fresh air, winding roads and the kind of views that ask nothing from you except to be present. A little love letter to the places you are drawn to — especially Uttarakhand.</p></div>
+            <span className="w4-photo-index">02 — TAKE THE SCENIC ROUTE</span>
+          </motion.article>
 
-            <motion.div className="w4-art-scene w4-scene-music" initial={reduced ? false : { opacity: 0, y: 45 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .25 }} transition={{ duration: .9 }}>
-              <div className="w4-music-orbit" aria-hidden="true"><i /><b>♫</b><span> SIDE A · SIDE B · REPEAT </span></div>
-              <div className="w4-scene-copy"><small>03 — THE SOUNDTRACK</small><h3>Some days<br />are better <em>with a song.</em></h3><p>For long journeys, slow evenings, unexpected smiles and all the moments that deserve their own soundtrack. Press play on whatever feels like you.</p></div>
-            </motion.div>
+          <motion.article className="w4-photo-scene w4-photo-music" initial={reduced?false:{opacity:0}} whileInView={{opacity:1}} viewport={{once:true,amount:.2}} transition={{duration:1}}>
+            <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=2200&q=88" alt="A musician performing beneath warm stage lights"/>
+            <div className="w4-photo-shade"/>
+            <div className="w4-photo-copy"><small>03 / A SOUNDTRACK OF YOUR OWN</small><h3>Some feelings<br/>arrive <em>as music.</em></h3><p>For the long rides, the quiet evenings, the lyrics that somehow say it better. May you always find a song for every version of the day.</p></div>
+            <span className="w4-photo-index">03 — PRESS PLAY ON LIFE</span>
+          </motion.article>
 
-            <motion.div className="w4-art-scene w4-scene-memory" initial={reduced ? false : { opacity: 0, y: 45 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .25 }} transition={{ duration: .9 }}>
-              <div className="w4-memory-window" aria-hidden="true"><div className="w4-memory-sky" /><div className="w4-memory-fields" /><div className="w4-memory-frame"><i /><b /><span /></div><small>WINDOW SEAT · SOMEWHERE BETWEEN STATIONS</small></div>
-              <div className="w4-scene-copy"><small>04 — THE JOURNEY HOME</small><h3>Some memories<br />never really <em>leave.</em></h3><p>Jaipur to your village. The upper berth you and your sister claimed. Papa arriving with chai and patties at Agra. The waits at Etawah. Amma waiting at home. A journey made of details that still feel close.</p></div>
-            </motion.div>
-          </div>
+          <motion.article className="w4-photo-scene w4-photo-memory" initial={reduced?false:{opacity:0}} whileInView={{opacity:1}} viewport={{once:true,amount:.2}} transition={{duration:1}}>
+            <img src="https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=2200&q=88" alt="Railway tracks stretching into the distance"/>
+            <div className="w4-photo-shade"/>
+            <div className="w4-photo-copy"><small>04 / THE JOURNEY HOME</small><h3>Some memories<br/>never really <em>leave.</em></h3><p>Jaipur to your village. The upper berth you and your sister claimed. Papa arriving with chai and patties at Agra. The waits at Etawah. Amma waiting at home. A whole childhood tucked inside an ordinary train journey.</p></div>
+            <span className="w4-photo-index">04 — WINDOW SEAT, ALWAYS</span>
+          </motion.article>
 
-          <motion.div className="w4-art-of-you-last" initial={reduced ? false : { opacity: 0, y: 25 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: .9 }}>
-            <span>AND THAT IS THE THING ABOUT LITTLE DETAILS…</span>
-            <p>They do not tell the whole story.</p>
-            <h3>They just make<br /><em>the story feel yours.</em></h3>
-            <small>NOT A DEFINITION. NOT THE WHOLE PICTURE. JUST THINGS WORTH REMEMBERING. ♡</small>
+          <motion.div className="w4-art-of-you-last" initial={reduced?false:{opacity:0,y:25}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{duration:.9}}>
+            <span>SOME DETAILS DON'T NEED A FRAME.</span>
+            <h3>They simply make<br/><em>a story feel like yours.</em></h3>
+            <small>NOT THE WHOLE PICTURE. JUST A FEW THINGS WORTH REMEMBERING. ♡</small>
           </motion.div>
         </div>
       </section>
