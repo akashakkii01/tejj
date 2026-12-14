@@ -2334,3 +2334,84 @@
  .w4-agreed-footer{align-items:flex-start;gap:16px;flex-direction:column;font-size:8px}
 }
 @media(prefers-reduced-motion:reduce){.w4-vinyl,.w4-shield,.w4-agreed-stars i{animation:none!important}}
+
+
+/* Section 05 — The Art of Being You: cinematic, continuous story scenes */
+.w4-art-of-you{background:#101f28!important;color:#f3eadb!important;padding:clamp(76px,10vw,140px) 0 100px!important;isolation:isolate}
+.w4-art-of-you:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 78% 13%,#c59c6730,transparent 33%),radial-gradient(ellipse at 8% 58%,#7c9c9c20,transparent 34%),linear-gradient(180deg,#101f28,#172b32 52%,#101e28)}
+.w4-art-of-you-grain{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E")}
+.w4-art-of-you .w4-agreed-wrap{width:min(1160px,calc(100% - 76px))}
+.w4-art-of-you .w4-agreed-kicker{color:#d4b17e}
+.w4-art-of-you-opening{max-width:900px;margin:clamp(66px,9vw,126px) 0 clamp(90px,12vw,160px)}
+.w4-art-of-you-overline,.w4-scene-copy small,.w4-art-of-you-last>span,.w4-art-of-you-last>small{font:600 9px/1.7 "Manrope",sans-serif;letter-spacing:.23em;color:#c9a777}
+.w4-art-of-you-opening h2{font:400 clamp(56px,9.4vw,124px)/.91 Georgia,serif;letter-spacing:-.065em;color:#f4ead9;margin:28px 0}
+.w4-art-of-you-opening h2 em,.w4-scene-copy h3 em,.w4-art-of-you-last h3 em{color:#d4ad78;font-weight:400}
+.w4-art-of-you-intro{max-width:490px;color:#c0c9c5;font:400 15px/1.95 "Manrope",sans-serif}
+.w4-art-of-you-discover{display:inline-flex;align-items:center;gap:26px;margin-top:30px;padding:14px 0;border-bottom:1px solid #c7a475;color:#f0e3cd;text-decoration:none;font:600 9px "Manrope",sans-serif;letter-spacing:.2em}
+.w4-art-of-you-discover span{font-size:17px;color:#d4ad78;animation:w4Discover 1.8s ease-in-out infinite}
+@keyframes w4Discover{50%{transform:translateY(5px)}}
+.w4-art-of-you-film{position:relative}
+.w4-art-scene{position:relative;min-height:590px;display:grid;grid-template-columns:1fr 1fr;align-items:center;overflow:hidden;border-top:1px solid #e6d7bd2b}
+.w4-art-scene:nth-child(even){direction:rtl}
+.w4-art-scene:nth-child(even)>*{direction:ltr}
+.w4-scene-copy{position:relative;z-index:2;padding:76px clamp(20px,5vw,76px);max-width:590px}
+.w4-scene-copy h3{font:400 clamp(43px,5.5vw,72px)/.98 Georgia,serif;letter-spacing:-.045em;color:#f2e8d8;margin:22px 0}
+.w4-scene-copy p{max-width:420px;color:#c1cbc7;font:400 13px/2 "Manrope",sans-serif}
+.w4-scene-side-note{position:absolute;z-index:3;right:26px;bottom:28px;color:#e0c69e;font:600 8px "Manrope",sans-serif;letter-spacing:.2em}
+.w4-scene-landscape,.w4-mountain-panorama,.w4-music-orbit,.w4-memory-window{position:relative;min-height:420px;height:100%;overflow:hidden}
+.w4-scene-travel .w4-scene-landscape{background:linear-gradient(180deg,#9aadb0 0%,#d7c5a6 55%,#b58e6a 100%)}
+.w4-scene-sun{position:absolute;width:130px;height:130px;right:20%;top:13%;border-radius:50%;background:#f2d8a8;box-shadow:0 0 75px 28px #f0d7a455;animation:w4SunDrift 12s ease-in-out infinite alternate}
+.w4-scene-ridge{position:absolute;bottom:0;left:-10%;width:125%;height:62%;clip-path:polygon(0 75%,14% 45%,25% 61%,42% 17%,56% 56%,72% 28%,100% 72%,100% 100%,0 100%);background:#687e75}
+.w4-scene-ridge.ridge-back{bottom:12%;height:57%;background:#9a9a80;opacity:.78;transform:translateX(8%)}
+.w4-scene-ridge.ridge-front{background:linear-gradient(110deg,#344e4a,#71806c)}
+.w4-scene-road{position:absolute;bottom:-12%;left:42%;width:28%;height:46%;background:#d7c3a0;clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);opacity:.78}
+@keyframes w4SunDrift{to{transform:translate(-18px,12px);filter:brightness(1.1)}}
+.w4-scene-mountain .w4-mountain-panorama{background:linear-gradient(180deg,#9eafb0,#e1d7c1 72%,#71857b 72%)}
+.w4-mountain-panorama:before,.w4-mountain-panorama:after{content:"";position:absolute;bottom:18%;left:-8%;width:120%;height:75%;clip-path:polygon(0 100%,17% 39%,29% 64%,48% 0,63% 62%,78% 28%,100% 100%);background:#71857e}
+.w4-mountain-panorama:after{bottom:12%;transform:translateX(22%) scale(.82);background:#435f5c;opacity:.88}
+.w4-mountain-panorama i{position:absolute;z-index:2;top:14%;left:43%;width:90px;height:90px;border-radius:50%;background:#f0d7ac;box-shadow:0 0 55px #f0d7ac88}
+.w4-mountain-panorama b{position:absolute;z-index:3;bottom:0;left:0;width:100%;height:24%;background:linear-gradient(0deg,#263f39,#456458)}
+.w4-mountain-panorama span{position:absolute;z-index:4;bottom:12%;left:0;width:100%;height:1px;background:#e8d6b466}
+.w4-scene-music{background:linear-gradient(110deg,#182b31,#253b3d 55%,#172832)}
+.w4-music-orbit{display:grid;place-items:center;background:radial-gradient(ellipse at center,#b28a5a24,transparent 60%)}
+.w4-music-orbit i{width:min(28vw,260px);aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#18232a 0 2px,#39494a 3px 5px);box-shadow:0 22px 60px #050b0d80;animation:w4RecordSpin 22s linear infinite}
+.w4-music-orbit b{position:absolute;width:65px;height:65px;border-radius:50%;display:grid;place-items:center;background:#c9a16c;color:#26373a;font:32px Georgia}
+.w4-music-orbit span{position:absolute;bottom:14%;font:600 8px "Manrope",sans-serif;letter-spacing:.3em;color:#e2c89e}
+@keyframes w4RecordSpin{to{transform:rotate(360deg)}}
+.w4-scene-memory{background:linear-gradient(115deg,#26343a,#3c4542 60%,#1c2d34)}
+.w4-memory-window{display:flex;align-items:center;justify-content:center;min-height:420px;background:linear-gradient(180deg,#b5b7a7,#d8b88e 65%,#87917c)}
+.w4-memory-sky{position:absolute;inset:0;background:linear-gradient(180deg,#b6c3bd,#e6c99e 70%,transparent)}
+.w4-memory-fields{position:absolute;bottom:0;left:0;width:100%;height:40%;background:linear-gradient(160deg,transparent 10%,#657969 11% 28%,#3e5c4b 29% 100%);clip-path:polygon(0 45%,18% 10%,40% 48%,66% 0,100% 32%,100% 100%,0 100%)}
+.w4-memory-frame{position:relative;width:74%;height:68%;border:12px solid #293b40;box-shadow:0 22px 60px #101b2080;overflow:hidden}
+.w4-memory-frame:before,.w4-memory-frame:after{content:"";position:absolute;background:#293b40;z-index:2}
+.w4-memory-frame:before{width:9px;height:100%;left:50%}
+.w4-memory-frame:after{height:9px;width:100%;top:50%}
+.w4-memory-frame i{position:absolute;inset:0;background:linear-gradient(180deg,#d8c39e,#a9a98c 62%,#596d5c);animation:w4WindowLight 8s ease-in-out infinite alternate}
+.w4-memory-frame b{position:absolute;bottom:-15%;left:0;width:100%;height:62%;background:#536d5c;clip-path:polygon(0 60%,20% 15%,45% 62%,70% 10%,100% 48%,100% 100%,0 100%)}
+.w4-memory-frame span{position:absolute;z-index:1;inset:0;background:linear-gradient(110deg,transparent 35%,#fff5 48%,transparent 62%);transform:translateX(-100%);animation:w4WindowGlint 7s ease-in-out infinite}
+.w4-memory-window>small{position:absolute;bottom:7%;color:#fff1d9;font:600 8px "Manrope",sans-serif;letter-spacing:.18em;text-shadow:0 2px 8px #17252a}
+@keyframes w4WindowLight{to{filter:saturate(1.2) brightness(1.12)}}
+@keyframes w4WindowGlint{45%,100%{transform:translateX(100%)}}
+.w4-art-of-you-last{margin:clamp(90px,12vw,160px) auto 0;text-align:center;max-width:820px;padding:0 16px}
+.w4-art-of-you-last>span{display:block}
+.w4-art-of-you-last>p{margin:35px 0 8px;color:#c5c9c0;font:italic 22px Georgia}
+.w4-art-of-you-last h3{margin:0;color:#f4ead9;font:400 clamp(46px,7vw,84px)/.98 Georgia,serif;letter-spacing:-.05em}
+.w4-art-of-you-last>small{display:block;margin-top:38px;color:#c7a777}
+@media(max-width:700px){
+ .w4-art-of-you{padding:74px 0 76px!important}
+ .w4-art-of-you .w4-agreed-wrap{width:calc(100% - 38px)}
+ .w4-art-of-you-opening{margin:66px 0 84px}
+ .w4-art-of-you-opening h2{font-size:clamp(48px,12.6vw,72px);line-height:.96}
+ .w4-art-of-you-intro{font-size:13px}
+ .w4-art-scene,.w4-art-scene:nth-child(even){display:flex;flex-direction:column;direction:ltr;min-height:0;align-items:stretch;padding:0 0 48px}
+ .w4-scene-copy{padding:30px 4px 24px}
+ .w4-scene-copy h3{font-size:clamp(42px,10.5vw,58px);margin:17px 0}
+ .w4-scene-copy p{font-size:12px;line-height:1.9}
+ .w4-scene-landscape,.w4-mountain-panorama,.w4-music-orbit,.w4-memory-window{width:100%;min-height:300px;height:300px}
+ .w4-scene-side-note{bottom:18px;right:5px;font-size:7px}
+ .w4-music-orbit i{width:190px}
+ .w4-art-of-you-last{margin-top:70px}
+ .w4-art-of-you-last>p{font-size:18px}
+ .w4-art-of-you-last h3{font-size:clamp(43px,11vw,62px)}
+}
+@media(prefers-reduced-motion:reduce){.w4-art-of-you *{animation:none!important;scroll-behavior:auto!important}}
