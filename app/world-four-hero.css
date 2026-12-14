@@ -2415,3 +2415,51 @@
  .w4-art-of-you-last h3{font-size:clamp(43px,11vw,62px)}
 }
 @media(prefers-reduced-motion:reduce){.w4-art-of-you *{animation:none!important;scroll-behavior:auto!important}}
+
+
+/* Section 05 — photographic cinematic editorial redesign */
+.w4-art-of-you{background:#101b20!important;color:#f5efe4!important;padding:clamp(70px,8vw,112px) 0 90px!important}
+.w4-art-of-you .w4-agreed-wrap{width:min(1320px,calc(100% - 80px))}
+.w4-art-of-you .w4-agreed-kicker{color:#d2b27f}
+.w4-art-of-you-opening{max-width:1000px;margin:clamp(62px,8vw,112px) auto clamp(68px,9vw,120px);text-align:center}
+.w4-art-of-you-opening>p{font:600 9px/1.6 "Manrope",sans-serif;letter-spacing:.25em;color:#d0ad78}
+.w4-art-of-you-opening h2{font:400 clamp(48px,8vw,108px)/.98 Georgia,serif;letter-spacing:-.06em;color:#f5eee2;margin:25px 0}
+.w4-art-of-you-opening h2 em{font-weight:400;color:#d6b37d}
+.w4-art-of-you-opening>span{display:block;max-width:540px;margin:0 auto;color:#c4c9c5;font:400 14px/1.9 "Manrope",sans-serif}
+.w4-art-of-you-opening>a{display:inline-flex;gap:22px;align-items:center;margin-top:28px;padding:14px 0;border-bottom:1px solid #c8a777;color:#f2e8d8;text-decoration:none;font:600 9px "Manrope",sans-serif;letter-spacing:.2em}
+.w4-art-of-you-opening>a b{font-size:17px;color:#d6b37d;animation:w4Discover 1.8s ease-in-out infinite}
+.w4-photo-scene{position:relative;isolation:isolate;min-height:clamp(540px,64vw,790px);margin:0 0 22px;overflow:hidden;background:#27363a}
+.w4-photo-scene>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.8s cubic-bezier(.2,.7,.2,1),filter 1s ease;filter:saturate(.78) contrast(1.04)}
+.w4-photo-scene:hover>img{transform:scale(1.035);filter:saturate(.95) contrast(1.06)}
+.w4-photo-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(7,17,21,.86) 0%,rgba(7,17,21,.62) 38%,rgba(7,17,21,.08) 78%),linear-gradient(0deg,rgba(7,17,21,.38),transparent 40%)}
+.w4-photo-copy{position:absolute;left:clamp(28px,8vw,120px);top:50%;transform:translateY(-50%);max-width:min(620px,54%);padding:20px 0}
+.w4-photo-copy small{font:600 9px "Manrope",sans-serif;letter-spacing:.24em;color:#e1c18d}
+.w4-photo-copy h3{font:400 clamp(46px,6.2vw,84px)/.98 Georgia,serif;letter-spacing:-.05em;color:#fff7e9;margin:25px 0}
+.w4-photo-copy h3 em{font-weight:400;color:#e0bb83}
+.w4-photo-copy p{max-width:440px;color:#eee8dd;font:400 14px/1.95 "Manrope",sans-serif;text-shadow:0 1px 8px #0005}
+.w4-photo-index{position:absolute;right:30px;bottom:28px;color:#fff1dc;font:600 8px "Manrope",sans-serif;letter-spacing:.2em;text-shadow:0 2px 8px #0008}
+.w4-photo-mountains .w4-photo-shade{background:linear-gradient(90deg,rgba(8,20,25,.82),rgba(8,20,25,.5) 40%,transparent 82%),linear-gradient(0deg,#09151c66,transparent 45%)}
+.w4-photo-music .w4-photo-shade{background:linear-gradient(90deg,rgba(10,13,18,.86),rgba(10,13,18,.58) 42%,rgba(10,13,18,.08) 85%),linear-gradient(0deg,#0a0d1266,transparent 45%)}
+.w4-photo-memory .w4-photo-shade{background:linear-gradient(90deg,rgba(8,18,22,.88),rgba(8,18,22,.58) 45%,rgba(8,18,22,.08) 90%),linear-gradient(0deg,#09151c88,transparent 55%)}
+.w4-art-of-you-last{margin:clamp(90px,12vw,150px) auto 20px;text-align:center;max-width:850px;padding:0 18px}
+.w4-art-of-you-last>span,.w4-art-of-you-last>small{font:600 9px/1.8 "Manrope",sans-serif;letter-spacing:.22em;color:#d0ad78}
+.w4-art-of-you-last h3{margin:25px 0;color:#f4ecdf;font:400 clamp(46px,7vw,84px)/1 Georgia,serif;letter-spacing:-.05em}
+.w4-art-of-you-last h3 em{font-weight:400;color:#d6b37d}
+.w4-art-of-you-last>small{display:block;margin-top:34px;color:#b9c0bb}
+@media(max-width:700px){
+ .w4-art-of-you{padding:65px 0 70px!important}
+ .w4-art-of-you .w4-agreed-wrap{width:calc(100% - 28px)}
+ .w4-art-of-you-opening{margin:60px auto 64px}
+ .w4-art-of-you-opening h2{font-size:clamp(43px,11.5vw,66px)}
+ .w4-art-of-you-opening>span{font-size:12px}
+ .w4-photo-scene{min-height:620px;margin-bottom:13px}
+ .w4-photo-scene>img{object-position:58% center}
+ .w4-photo-shade,.w4-photo-mountains .w4-photo-shade,.w4-photo-music .w4-photo-shade,.w4-photo-memory .w4-photo-shade{background:linear-gradient(180deg,rgba(6,15,20,.08) 0%,rgba(6,15,20,.18) 25%,rgba(6,15,20,.86) 69%,rgba(6,15,20,.94) 100%)}
+ .w4-photo-copy{left:24px;right:22px;top:auto;bottom:58px;transform:none;max-width:none}
+ .w4-photo-copy h3{font-size:clamp(42px,10.8vw,61px);margin:17px 0}
+ .w4-photo-copy p{font-size:12px;line-height:1.85}
+ .w4-photo-index{right:18px;bottom:19px;font-size:7px}
+ .w4-art-of-you-last{margin:76px auto 10px}
+ .w4-art-of-you-last h3{font-size:clamp(42px,11vw,62px)}
+}
+@media(prefers-reduced-motion:reduce){.w4-art-of-you *,.w4-photo-scene>img{animation:none!important;transition:none!important}}
