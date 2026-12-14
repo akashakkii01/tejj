@@ -151,43 +151,49 @@ export default function WorldFour(){
   <section className="w4-ref-littlenotes" id="little-notes"><p className="w4-ref-overline">SOME THINGS ARE BETTER SAID WITH CARE</p><h2>I hope you<br/>keep these <em>little reminders.</em></h2><p className="w4-ref-notes-intro">These are little thoughts I did not want to leave as passing compliments. Read them whenever you feel like it. Keep the ones that mean something, ignore the ones that do not, and always make your own meaning.</p><div className="w4-ref-notes-rule">LITTLE WORDS, PUT TOGETHER FOR YOU<br/>NO EXPECTATIONS — JUST KINDNESS</div><div className="w4-ref-notes-head"><span>A FEW THINGS I HOPE YOU REMEMBER</span><span>0{note+1} / 06 GATHERED</span></div><div className="w4-ref-notes-list">{notes.map((n,i)=><button key={i} className={note===i?"active":""} onClick={()=>setNote(i)}><span className="w4-ref-note-no">0{i+1}</span><span className="w4-ref-note-content"><small>A THOUGHT FOR YOU</small><b>{n[0]}</b>{note===i&&<motion.p initial={reduced?false:{opacity:0}} animate={{opacity:1}}>{n[1]}</motion.p>}</span><ArrowDown size={16}/></button>)}</div></section>
   <section className="w4-ref-constellation" id="constellation"><div className="w4-ref-section-label"><span>03</span> / FIVE LITTLE THINGS WORTH CELEBRATING</div><div className="w4-ref-constellation-heading"><p className="w4-ref-overline">A LITTLE SKY OF YOUR OWN</p><h2>A constellation<br/><em>all your own.</em></h2><p>Think of these stars as five small reminders. Pick one, take a moment, and see what it has to say.</p></div><div className="w4-ref-sky"><div className="w4-ref-orbit orbit-one"/><div className="w4-ref-orbit orbit-two"/>{stars.map((s,i)=><button key={s[0]} className={"w4-ref-star star-"+(i+1)+(star===i?" chosen":"")} onClick={()=>setStar(i)}><i/><span>{s[0]}</span></button>)}<div className="w4-ref-sky-center">YOUR OWN<br/>LITTLE SKY</div></div><div className="w4-ref-star-detail" aria-live="polite">{star<0?<><small>PICK A LITTLE LIGHT</small><p>Choose whichever star catches your eye. There&apos;s a little thought waiting there.</p></>:<><small>{stars[star][0]}</small><h3>{stars[star][1]}</h3><p>{stars[star][2]}</p></>}</div></section>
   <section className="w4-ref-quiet" id="quiet"><div className="w4-ref-section-label"><span>04</span> / A LITTLE REMINDER FOR THE HARDER DAYS</div><div className="w4-ref-quiet-heading"><p className="w4-ref-overline">YOU CAN TAKE A BREATH HERE</p><h2>Even strong hearts<br/><em>need a little rest.</em></h2><p>If today feels a little too much, you do not have to rush through it. Pause, breathe, and take the time you need. You are allowed to look after yourself, too.</p></div><div className="w4-ref-reminders">{reminders.map((r,i)=><button key={r[0]} className={reminder===i?"active":""} onClick={()=>setReminder(i)}><span>0{i+1}</span><b>{r[0]}</b><ArrowRight size={16}/></button>)}</div><AnimatePresence mode="wait"><motion.article key={reminder} className="w4-ref-reminder-detail" initial={reduced?false:{opacity:0,x:16}} animate={{opacity:1,x:0}} exit={{opacity:0,x:-12}}><small>A MOMENT JUST FOR YOU</small><h3>{reminders[reminder][1]}</h3><p>{reminders[reminder][2]}</p></motion.article></AnimatePresence><p className="w4-ref-quiet-foot">NO RUSH. NO PRESSURE. TAKE CARE OF YOU.</p></section>
-  <section className="w4-ref-portrait w4-ref-chapter05" id="portrait">
-   <div className="w4-ref-chapter05-inner">
-    <div className="w4-ref-section-label"><span>05</span> / THE MANY PARTS THAT MAKE YOU YOU</div>
-    <div className="w4-ref-chapter05-heading"><p className="w4-ref-overline">NO ONE IS JUST ONE THING</p><h2>Not a perfect picture.<br/><em>A real person.</em></h2><p>You get to be all of it — curious, thoughtful, brave, uncertain, growing. You never have to fit inside one description.</p></div>
-    <div className="w4-ref-chapter05-scenes">
-     <motion.article initial={reduced?false:{opacity:0,y:34}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.25}} transition={{duration:.7}}><span>01 / YOUR VOICE</span><h3>A mind<br/><em>of your own.</em></h3><p>Keep asking questions. Keep forming opinions. Your perspective deserves room to grow.</p><b>✳</b></motion.article>
-     <motion.article initial={reduced?false:{opacity:0,y:34}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.25}} transition={{duration:.7,delay:.12}}><span>02 / YOUR HEART</span><h3>Softness<br/><em>is strength, too.</em></h3><p>You can care deeply and still have boundaries. You can be strong and still need comfort.</p><b>✧</b></motion.article>
-     <motion.article initial={reduced?false:{opacity:0,y:34}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.25}} transition={{duration:.7,delay:.24}}><span>03 / YOUR JOURNEY</span><h3>Always<br/><em>becoming.</em></h3><p>Change, learn, begin again. There is no deadline for becoming who you want to be.</p><b>↗</b></motion.article>
+  <section className="w4-agreed-05" id="portrait">
+   <div className="w4-agreed-wrap">
+    <div className="w4-agreed-kicker"><span>05</span><i/> THE DETAILS I REMEMBER</div>
+    <div className="w4-agreed-05-head"><p>A FEW LITTLE THINGS THAT STAYED WITH ME</p><h2>A little world<br/><em>made of your details.</em></h2><span>Not a complete picture of you. Just a handful of things you have shared, and that felt worth remembering.</span></div>
+    <div className="w4-agreed-detail-grid">
+     <article className="w4-agreed-detail w4-detail-travel"><small>01 / THE LOVE OF EXPLORING</small><div className="w4-detail-art"><span>↗</span><b>GO<br/>WHERE<br/>LIFE LEADS</b></div><h3>New places.<br/><em>New little stories.</em></h3><p>You love travelling, discovering places and collecting moments along the way.</p></article>
+     <article className="w4-agreed-detail w4-detail-mountains"><small>02 / THE MOUNTAINS</small><div className="w4-detail-art"><span className="w4-mountain-sun"/><span className="w4-mountain-peak one"/><span className="w4-mountain-peak two"/><b>UTTARAKHAND</b></div><h3>Mountain air<br/><em>and open skies.</em></h3><p>The quiet beauty of nature, the mountains and the places that make you want to pause and look around.</p></article>
+     <article className="w4-agreed-detail w4-detail-music"><small>03 / ALWAYS A SONG</small><div className="w4-detail-art"><div className="w4-vinyl"><i>♫</i></div><b>PLAY<br/>YOUR<br/>FAVOURITE</b></div><h3>Some feelings<br/><em>sound like music.</em></h3><p>A song for the journey, a melody to return to, and music that makes an ordinary moment feel different.</p></article>
+     <article className="w4-agreed-detail w4-detail-hero"><small>04 / A FAMILIAR HERO</small><div className="w4-detail-art"><div className="w4-shield"><i>★</i></div><b>CAPTAIN<br/>AMERICA</b></div><h3>Steve Rogers<br/><em>gets a place here.</em></h3><p>A little nod to Captain America — because I remembered he is one of your favourites.</p></article>
     </div>
-    <p className="w4-ref-chapter05-foot">YOUR VOICE · YOUR CHOICES · YOUR OWN PACE</p>
+    <div className="w4-agreed-memory"><div><small>05 / A MEMORY FROM THE JOURNEY</small><h3>Some journeys<br/><em>stay with you.</em></h3></div><p>Those summer and winter train trips from Jaipur to your village in Uttar Pradesh. You and your sister claiming the upper berth. Papa bringing chai and patties at Agra. The long waits at Etawah. And Amma waiting at home.</p><span>THE LITTLE DETAILS THAT MAKE A MEMORY FEEL LIKE HOME ♡</span></div>
+    <p className="w4-agreed-foot">NOT A DEFINITION OF YOU. JUST DETAILS I DIDN&apos;T WANT TO FORGET.</p>
    </div>
   </section>
-  <section className="w4-ref-keep w4-ref-chapter06" id="keep">
-   <div className="w4-ref-chapter06-inner">
-    <div className="w4-ref-section-label"><span>06</span> / THINGS WORTH KEEPING CLOSE</div>
-    <p className="w4-ref-overline">A FEW THINGS I HOPE LIFE NEVER MAKES YOU FORGET</p>
-    <h2>Keep what makes<br/><em>you, you.</em></h2>
-    <p className="w4-ref-chapter06-intro">A little reminder for the days when the world gets loud.</p>
-    <div className="w4-ref-keepsake-list">
-     {stars.map((item,i)=><button key={item[0]} className={star===i?"active":""} onClick={()=>setStar(star===i?-1:i)} aria-expanded={star===i}><span className="w4-ref-keepsake-number">0{i+1}</span><span className="w4-ref-keepsake-copy"><small>{item[0]}</small><b>{item[1]}</b>{star===i&&<motion.em initial={{opacity:0,y:8}} animate={{opacity:1,y:0}}>{item[2]}</motion.em>}</span><i>{star===i?"−":"＋"}</i></button>)}
+  <section className="w4-agreed-06" id="keep">
+   <div className="w4-agreed-wrap">
+    <div className="w4-agreed-kicker"><span>06</span><i/> WHAT YOU STAND FOR</div>
+    <div className="w4-agreed-06-head"><p>SOME THINGS ARE WORTH STANDING UP FOR</p><h2>Your voice.<br/><em>Your choices.</em><br/>Your dignity.</h2><span>A few values you have spoken about — not a speech on your behalf, just a reminder that they matter.</span></div>
+    <div className="w4-value-list">
+     <div><span>01</span><section><small>SAFETY</small><h3>Freedom should feel safe.</h3><p>You deserve to move through the world without fear being treated as the price of being independent.</p></section><b>✳</b></div>
+     <div><span>02</span><section><small>DIGNITY</small><h3>Respect is not conditional.</h3><p>Your worth is never decided by your clothes, choices, opinions or how comfortable they make someone else.</p></section><b>✧</b></div>
+     <div><span>03</span><section><small>EQUALITY</small><h3>Every voice deserves room.</h3><p>Women should be heard, taken seriously and treated as equals — without having to keep asking for it.</p></section><b>✳</b></div>
+     <div><span>04</span><section><small>FREEDOM</small><h3>Your life. Your direction.</h3><p>You get to make your own decisions, change your mind, set boundaries and choose the path that feels right.</p></section><b>✧</b></div>
     </div>
-    <p className="w4-ref-chapter06-end">Keep your values close. Keep your wonder alive. And never make yourself smaller to fit somewhere.</p>
+    <div className="w4-value-last">NO ONE SHOULD HAVE TO BECOME SMALLER TO BE RESPECTED.</div>
    </div>
   </section>
-  <section className="w4-ref-finale w4-ref-chapter07" id="finale">
-   <div className="w4-ref-chapter07-glow" aria-hidden="true"/>
-   <div className="w4-ref-section-label"><span>07</span> / A LITTLE WISH FOR THE ROAD AHEAD</div>
-   <div className="w4-ref-final-content">
-    <span className="w4-ref-final-mark">✦</span>
-    <p className="w4-ref-overline">WHEREVER LIFE TAKES YOU</p>
-    <h2>May it feel<br/><em>like your own.</em></h2>
-    <p>I hope the road ahead brings places that take your breath away, people who make you feel understood, and opportunities that make you excited for what comes next.</p>
-    <p>Keep your independent mind, your kind heart, and the courage to choose what feels right for you. You do not have to be perfect. Just keep being yourself.</p>
-    <button onClick={()=>{setCopied(false);setPersonalNote(true)}}>OPEN YOUR LITTLE NOTE <span><Heart size={16}/></span></button>
+  <section className="w4-agreed-07" id="finale">
+   <div className="w4-agreed-night-glow"/><div className="w4-agreed-stars" aria-hidden="true">{Array.from({length:22},(_,i)=><i key={i} style={{"--twinkle":i} as React.CSSProperties}/>)}</div>
+   <div className="w4-agreed-wrap">
+    <div className="w4-agreed-kicker"><span>07</span><i/> EVEN THE STRONG DESERVE SOFT DAYS</div>
+    <div className="w4-soft-letter">
+     <p className="w4-soft-eyebrow">A QUIET LITTLE REMINDER</p>
+     <h2>You don&apos;t have<br/>to be <em>strong every day.</em></h2>
+     <p>There can be days when you feel tired, when things do not go as planned, or when you simply do not feel like explaining how you feel. You do not have to turn every difficult moment into a lesson or pretend that everything is fine.</p>
+     <p>I hope life gives you people who listen without rushing to fix everything, patience when you need it, and the freedom to take a step back whenever you need some quiet. You deserve kindness on the days when you feel unstoppable, and just as much on the days when you do not.</p>
+     <p>Keep your voice, your independence, your curiosity and the things that make you who you are. But leave room for softness, too. Rest is not giving up. Asking for understanding is not weakness. And you never have to earn the right to be cared for.</p>
+     <div className="w4-soft-signoff"><span>FOR ALL THE VERSIONS OF YOU</span><b>With warmth, always. <i>♡</i></b></div>
+     <button onClick={()=>{setCopied(false);setPersonalNote(true)}}>OPEN THE LITTLE LETTER <span>↗</span></button>
+    </div>
+    <footer className="w4-agreed-footer"><span>WORLD 04 · THE STRENGTH I SEE IN YOU</span><a href="#top">BACK TO THE BEGINNING ↑</a></footer>
    </div>
-   <footer><span>WORLD 04 · THE STRENGTH I SEE IN YOU</span><span>MADE WITH RESPECT & ADMIRATION</span><a href="#top">BACK TO THE BEGINNING ↑</a></footer>
-   <AnimatePresence>{personalNote&&<motion.div className="w4-ref-modal" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onClick={()=>setPersonalNote(false)}><motion.article initial={{opacity:0,y:24,scale:.98}} animate={{opacity:1,y:0,scale:1}} exit={{opacity:0,y:16}} onClick={e=>e.stopPropagation()}><button className="w4-ref-modal-close" onClick={()=>setPersonalNote(false)} aria-label="Close"><X/></button><small>JUST FOR YOU · TEJASWINNI</small><h3>A little note for you.</h3><p>I made this because I wanted to celebrate the things I admire about you — your own perspective, your values, your kindness, and the way you keep becoming yourself.</p><p>I hope life gives you beautiful places to discover, reasons to laugh, people who listen, and the freedom to choose a path that feels right to you.</p><p>And on the difficult days, I hope you remember that you do not have to be strong every second. You deserve the same patience you give to others.</p><em>Keep being wonderfully, unapologetically you. ♡</em><button className="w4-ref-copy" onClick={copy}>{copied?<><Check size={15}/> COPIED</>:"COPY THIS NOTE"}</button></motion.article></motion.div>}</AnimatePresence>
+   <AnimatePresence>{personalNote&&<motion.div className="w4-ref-modal" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onClick={()=>setPersonalNote(false)}><motion.article initial={{opacity:0,y:24,scale:.98}} animate={{opacity:1,y:0,scale:1}} exit={{opacity:0,y:16}} onClick={e=>e.stopPropagation()}><button className="w4-ref-modal-close" onClick={()=>setPersonalNote(false)} aria-label="Close"><X/></button><small>JUST FOR YOU · TEJASWINNI</small><h3>A little note for you.</h3><p>I hope life gives you beautiful places to discover, music for the long journeys, and people who make you feel heard and understood.</p><p>Keep choosing your own path. Keep the values that matter to you. And on the days when you feel tired, remember that you do not have to be strong every second. You deserve patience, gentleness and room to rest, too.</p><em>For every version of you. ♡</em><button className="w4-ref-copy" onClick={()=>{navigator.clipboard.writeText("I hope life gives you beautiful places to discover, music for the long journeys, and people who make you feel heard and understood. Keep choosing your own path. Keep the values that matter to you. And on the days when you feel tired, remember that you do not have to be strong every second. You deserve patience, gentleness and room to rest, too. ♡");setCopied(true)}}>{copied?<><Check size={15}/> COPIED</>:"COPY THIS NOTE"}</button></motion.article></motion.div>}</AnimatePresence>
   </section>
  </main>;
 }
