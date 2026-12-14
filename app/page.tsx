@@ -40,24 +40,31 @@ export default function WorldFour() {
         <div className="w4-ref-chapter05-inner">
           <div className="w4-ref-section-label"><span>05</span> / WHAT YOU STAND FOR</div>
           <div className="w4-ref-chapter05-heading">
-            <p className="w4-ref-overline">THE CONVICTIONS THAT MATTER TO YOU</p>
-            <h2>You know<br /><em>what matters.</em></h2>
-            <p>You have your own mind, your own direction and the right to decide what your life becomes. Your independence, curiosity and convictions deserve space — not permission.</p>
-            <div className="w4-journal-caption"><span>FIELD NOTES · 01</span><i>✦</i><span>MADE FOR THE ROAD LESS ORDINARY</span></div>
+            <p className="w4-ref-overline">A FEW DETAILS I REMEMBER</p>
+            <h2>A little<br /><em>like you.</em></h2>
+            <p>Places you love, things you enjoy and the ideas that matter to you. A few familiar pieces, brought together in one place.</p>
+            <div className="w4-journal-caption"><span>FIELD NOTES · 01</span><i>✦</i><span>THE DETAILS THAT STAY</span></div>
           </div>
-          <div className="w4-travel-postmark" aria-hidden="true"><span>UTTARAKHAND</span><b>♡</b><small>TAKE THE SCENIC ROUTE</small></div>
-          <div className="w4-ref-chapter05-scenes">
-            <motion.article initial={reduced ? false : { opacity: 0, y: 34 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .25 }} transition={{ duration: .7 }}>
-              <span>01 / YOUR VOICE</span><h3>Never make<br /><em>yourself smaller.</em></h3>
-              <p>Your opinions matter. You can question, disagree, set a boundary and stand by what you believe. You don&apos;t have to soften your voice to deserve respect.</p><b>↗</b>
+          <div className="w4-ref-chapter05-scenes w4-personal-scenes">
+            <motion.article className="w4-personal-travel" initial={reduced ? false : { opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .2 }} transition={{ duration: .65 }}>
+              <span>01 / THE OPEN ROAD</span><div className="w4-personal-art w4-art-travel" aria-hidden="true"><i>↗</i><b>GO<br/>EXPLORE</b></div>
+              <h3>Travelling<br/><em>and new places.</em></h3><p>You love travelling and discovering places.</p>
             </motion.article>
-            <motion.article initial={reduced ? false : { opacity: 0, y: 34 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .25 }} transition={{ duration: .7, delay: .12 }}>
-              <span>02 / EQUALITY</span><h3>Respect is<br /><em>for everyone.</em></h3>
-              <p>Women&apos;s freedom, safety and choices should never be treated as negotiable. Listening, believing and standing beside one another makes respect real.</p><b>✧</b>
+            <motion.article className="w4-personal-mountains" initial={reduced ? false : { opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .2 }} transition={{ duration: .65, delay: .08 }}>
+              <span>02 / THE MOUNTAINS</span><div className="w4-personal-art w4-art-mountain" aria-hidden="true"><i/><b>UTTARAKHAND</b></div>
+              <h3>Mountains<br/><em>and nature.</em></h3><p>Mountain views, nature and Uttarakhand.</p>
             </motion.article>
-            <motion.article initial={reduced ? false : { opacity: 0, y: 34 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .25 }} transition={{ duration: .7, delay: .24 }}>
-              <span>03 / YOUR OWN DIRECTION</span><h3>Make a life<br /><em>that feels like yours.</em></h3>
-              <p>Choose your own path. Take the trip, find the mountain view, explore somewhere new and follow the things that make you feel alive. Your life belongs to you.</p><b>✦</b>
+            <motion.article className="w4-personal-music" initial={reduced ? false : { opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .2 }} transition={{ duration: .65, delay: .16 }}>
+              <span>03 / ON REPEAT</span><div className="w4-personal-art w4-art-music" aria-hidden="true"><i>♫</i><b>♪　♫　♪</b></div>
+              <h3>A love<br/><em>for music.</em></h3><p>Music has a place in the things you enjoy.</p>
+            </motion.article>
+            <motion.article className="w4-personal-captain" initial={reduced ? false : { opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .2 }} transition={{ duration: .65, delay: .24 }}>
+              <span>04 / THE HERO YOU LIKE</span><div className="w4-personal-art w4-art-shield" aria-hidden="true"><i>★</i></div>
+              <h3>Captain America<br/><em>and Steve Rogers.</em></h3><p>A little nod to a hero you admire.</p>
+            </motion.article>
+            <motion.article className="w4-personal-values" initial={reduced ? false : { opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .2 }} transition={{ duration: .65, delay: .32 }}>
+              <span>05 / WHAT MATTERS</span><div className="w4-personal-art w4-art-values" aria-hidden="true"><b>VOICE<br/>· DIGNITY<br/>· FREEDOM</b><i>✳</i></div>
+              <h3>Equality<br/><em>and women's rights.</em></h3><p>Women's safety, dignity, freedom, equality and being heard matter to you.</p>
             </motion.article>
           </div>
           <div className="w4-ref-memory-ribbon"><span>YOUR VOICE MATTERS</span><i>✦</i><span>YOUR OWN PATH</span><i>✦</i><span>FREEDOM & DIGNITY</span></div>
