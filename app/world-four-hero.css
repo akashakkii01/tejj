@@ -2126,3 +2126,94 @@
 @media(prefers-reduced-motion:reduce){
  .w4-ref-chapter05-scenes article,.w4-ref-chapter05-scenes article:after{transition:none!important}
 }
+
+
+/* Section 05 personal-detail gallery */
+.w4-personal-scenes{
+ display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;
+ gap:14px!important;border:0!important;
+}
+.w4-personal-scenes article,
+.w4-personal-scenes article+article{
+ grid-column:span 2!important;min-width:0!important;
+ display:flex!important;flex-direction:column!important;
+ padding:18px!important;border:1px solid #a8757030!important;
+ background:linear-gradient(155deg,#fffaf36b,#e4d7c755)!important;
+ box-shadow:0 12px 34px #4b40300a!important;
+}
+.w4-personal-scenes article:nth-child(4){grid-column:2/span 2!important}
+.w4-personal-scenes article:nth-child(5){grid-column:4/span 2!important}
+.w4-personal-scenes article:after{display:none!important}
+.w4-personal-scenes article:before{display:none!important}
+.w4-personal-scenes article>span{
+ display:block!important;margin:0 0 13px!important;
+ color:#a87570!important;font:600 8px/1.5 "DM Mono",monospace!important;letter-spacing:.15em!important;
+}
+.w4-personal-scenes h3{
+ min-height:0!important;margin:17px 0 9px!important;
+ font:400 clamp(29px,3vw,39px)/.98 "Instrument Serif",serif!important;
+ letter-spacing:-.025em!important;color:#293b36!important;
+}
+.w4-personal-scenes h3 em{color:#a87570!important;font-style:italic!important}
+.w4-personal-scenes article p{
+ max-width:none!important;margin:0!important;color:#5e625c!important;
+ font:400 13px/1.65 "Manrope",sans-serif!important;
+}
+.w4-personal-art{
+ position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;
+ width:100%!important;height:150px!important;overflow:hidden!important;
+ background:#d8d9cb!important;
+}
+.w4-art-travel{background:linear-gradient(145deg,#d9c7b1,#f0e5d7 55%,#b6c1b0)!important}
+.w4-art-travel:before{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(155deg,transparent 45%,#8c9b86 46%,#8c9b86 48%,transparent 49%),
+ linear-gradient(25deg,transparent 50%,#b58b7d 51%,#b58b7d 53%,transparent 54%);
+ opacity:.6;
+}
+.w4-art-travel i{position:absolute;right:22px;top:15px;color:#a87570;font-size:28px;font-style:normal}
+.w4-art-travel b{position:relative;color:#6c665a;font:italic 27px/.85 "Instrument Serif",serif;letter-spacing:.04em}
+.w4-art-mountain{
+ background:linear-gradient(180deg,#d9e1dc 0%,#e9e0d2 70%,#c5cbb9 100%)!important;
+}
+.w4-art-mountain:before,.w4-art-mountain:after{
+ content:"";position:absolute;bottom:0;width:115%;height:78%;
+ clip-path:polygon(0 100%,18% 46%,30% 68%,49% 8%,64% 61%,76% 34%,100% 100%);
+ background:#879b8c;
+}
+.w4-art-mountain:after{height:57%;background:#b1a99a;transform:translateX(18%)}
+.w4-art-mountain i{position:absolute;z-index:2;top:20px;right:22px;width:25px;height:25px;border-radius:50%;background:#f4d8a8}
+.w4-art-mountain b{position:absolute;z-index:3;left:13px;bottom:12px;color:#fff9ee;font:600 8px "DM Mono",monospace;letter-spacing:.2em}
+.w4-art-music{gap:12px;background:linear-gradient(135deg,#d9c6c2,#eaded2 55%,#b7c2b4)!important}
+.w4-art-music i{font:italic 74px/.8 "Instrument Serif",serif;color:#9b6c70}
+.w4-art-music b{font:400 18px "Instrument Serif",serif;letter-spacing:.3em;color:#66766c}
+.w4-art-shield{background:radial-gradient(circle at center,#d8b08b 0 22%,#a94d4c 23% 37%,#e8d4b6 38% 51%,#34536b 52% 72%,#263d50 73%)!important}
+.w4-art-shield:before{content:"";position:absolute;width:92px;height:92px;border:1px solid #f5e6ce88;border-radius:50%}
+.w4-art-shield i{color:#f5e8d2;font-size:49px;font-style:normal;text-shadow:0 2px 6px #24384966}
+.w4-art-values{justify-content:flex-start!important;padding:20px 24px!important;background:linear-gradient(135deg,#e6d7c7,#f1e8dc)!important}
+.w4-art-values b{font:italic 24px/1.15 "Instrument Serif",serif;color:#53675b;letter-spacing:.02em}
+.w4-art-values i{position:absolute;right:22px;bottom:15px;font-size:36px;color:#b47d76;font-style:normal}
+@media(max-width:760px){
+ .w4-personal-scenes{display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px!important}
+ .w4-personal-scenes article,.w4-personal-scenes article+article{
+   grid-column:auto!important;padding:11px!important;border:1px solid #a8757030!important;
+ }
+ .w4-personal-scenes article:nth-child(4){grid-column:auto!important}
+ .w4-personal-scenes article:nth-child(5){grid-column:1/-1!important}
+ .w4-personal-scenes article>span{font-size:7px!important;letter-spacing:.1em!important;margin-bottom:9px!important}
+ .w4-personal-art{height:118px!important}
+ .w4-personal-scenes h3{font-size:clamp(25px,6.8vw,34px)!important;margin:13px 0 7px!important}
+ .w4-personal-scenes article p{font-size:12px!important;line-height:1.6!important}
+ .w4-art-travel b{font-size:22px!important}
+ .w4-art-music i{font-size:59px!important}
+ .w4-art-values{height:108px!important}
+ .w4-art-values b{font-size:22px!important}
+ .w4-ref-memory-ribbon{gap:9px 12px!important}
+}
+@media(max-width:370px){
+ .w4-personal-scenes{gap:8px!important}
+ .w4-personal-scenes article,.w4-personal-scenes article+article{padding:9px!important}
+ .w4-personal-art{height:100px!important}
+ .w4-personal-scenes h3{font-size:25px!important}
+ .w4-personal-scenes article p{font-size:11px!important}
+}
